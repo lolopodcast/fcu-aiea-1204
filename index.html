@@ -479,7 +479,7 @@ function App() {
   const [module, setModule] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [ttsState, setTtsState] = useState('idle');
-  const ttsRef = useRef({ parts: [], idx: 0, gen: 0, pick: null, ulang: 'en-GB' });
+  const ttsRef = useRef({ parts: [], idx: 0, off: 0, gen: 0, pick: null, ulang: 'en-GB' });
   const ttsHalt = () => { ttsRef.current.gen++; try { speechSynthesis.cancel(); } catch (e) {} };
   const [studentInfo, setStudentInfo] = useState(() => loadLS(LS_STU, { group: '', dept: '', id: '', nameEn: '', nameZh: '' }));
   const [analytics, setAnalytics] = useState(() => ({ ...blank(), ...loadLS(LS_KEY, {}) }));
@@ -528,22 +528,25 @@ function App() {
     if (!('speechSynthesis' in window)) return;
     // Pause = cancel and remember the sentence; resume = speak again from that sentence.
     // speechSynthesis.pause()/resume() do not work reliably on mobile browsers.
-    const speakFrom = (start) => {
+    const speakFrom = (start, startOff = 0) => {
       const R = ttsRef.current; R.gen++; const g = R.gen;
       try { speechSynthesis.cancel(); } catch (e) {}
       for (let k = start; k < R.parts.length; k++) {
-        const utt = new SpeechSynthesisUtterance(R.parts[k]);
+        const base = k === start ? startOff : 0;
+        const utt = new SpeechSynthesisUtterance(base ? R.parts[k].slice(base) : R.parts[k]);
         utt.rate = 0.95; utt.lang = R.ulang; if (R.pick) utt.voice = R.pick;
-        utt.onstart = () => { if (g === R.gen) R.idx = k; };
-        if (k === R.parts.length - 1) utt.onend = () => { if (g === R.gen) { R.idx = 0; setTtsState('idle'); } };
+        utt.onstart = () => { if (g === R.gen) { R.idx = k; R.off = base; } };
+        // word boundaries (where the voice reports them) let resume continue from the last word, not the sentence start
+        utt.onboundary = (e) => { if (g === R.gen && e.name !== 'sentence' && typeof e.charIndex === 'number') { R.idx = k; R.off = base + e.charIndex; } };
+        if (k === R.parts.length - 1) utt.onend = () => { if (g === R.gen) { R.idx = 0; R.off = 0; setTtsState('idle'); } };
         utt.onerror = (e) => { if (g === R.gen && k === R.parts.length - 1 && e.error !== 'interrupted' && e.error !== 'canceled') setTtsState('idle'); };
         speechSynthesis.speak(utt);
       }
       setTtsState('playing');
     };
-    if (action === 'stop') { ttsHalt(); ttsRef.current.idx = 0; setTtsState('idle'); return; }
+    if (action === 'stop') { ttsHalt(); ttsRef.current.idx = 0; ttsRef.current.off = 0; setTtsState('idle'); return; }
     if (action === 'pause') { ttsHalt(); setTtsState('paused'); return; }
-    if (ttsState === 'paused' && ttsRef.current.parts.length) { speakFrom(ttsRef.current.idx); return; }
+    if (ttsState === 'paused' && ttsRef.current.parts.length) { speakFrom(ttsRef.current.idx, ttsRef.current.off); return; }
     ttsHalt();
     const sep = lang === 'zh' ? '。 ' : '. ';
     let texts = [];
@@ -568,17 +571,18 @@ function App() {
     }
     const strip = s => String(s).replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '').replace(/[→↺↗]/g, lang === 'zh' ? '，' : ', ');
     const full = texts.filter(Boolean).map(strip).join(sep);
-    // Chrome stops or refuses long utterances, so speak in short sentence chunks
-    const parts = full.split(lang === 'zh' ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/).reduce((acc, p) => {
-      const last = acc[acc.length - 1];
-      if (last !== undefined && (last + p).length < 180) acc[acc.length - 1] = last + (lang === 'zh' ? '' : ' ') + p; else acc.push(p);
-      return acc;
-    }, []).map(p => p.trim()).filter(Boolean);
+    // Chrome stops or refuses long utterances, so speak one sentence at a time (long sentences split at commas)
+    const parts = full.split(lang === 'zh' ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)
+      .flatMap(p => p.length <= 200 ? [p] : p.split(lang === 'zh' ? /(?<=[，、：])/ : /(?<=[,:])\s+/).reduce((acc, q) => {
+        const last = acc[acc.length - 1];
+        if (last !== undefined && (last + q).length < 160) acc[acc.length - 1] = last + (lang === 'zh' ? '' : ' ') + q; else acc.push(q);
+        return acc; }, []))
+      .map(p => p.trim()).filter(Boolean);
     const voices = speechSynthesis.getVoices();
     const pick = lang === 'zh'
       ? (voices.find(v => v.lang === 'zh-TW' && v.name.includes('Yating')) || voices.find(v => v.lang === 'zh-TW') || voices.find(v => v.lang.startsWith('zh')))
       : (voices.find(v => v.lang === 'en-GB' && (v.name.includes('Male') || v.name.includes('Daniel'))) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')));
-    Object.assign(ttsRef.current, { parts, idx: 0, pick, ulang: lang === 'zh' ? 'zh-TW' : 'en-GB' });
+    Object.assign(ttsRef.current, { parts, idx: 0, off: 0, pick, ulang: lang === 'zh' ? 'zh-TW' : 'en-GB' });
     speakFrom(0);
   };
 
