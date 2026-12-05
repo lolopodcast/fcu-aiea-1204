@@ -550,13 +550,26 @@ function App() {
       else if (ta > 0) texts.push(t.analytics_wp_tts_allpass);
     }
     const strip = s => String(s).replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '').replace(/[→↺↗]/g, lang === 'zh' ? '，' : ', ');
-    const utt = new SpeechSynthesisUtterance(texts.filter(Boolean).map(strip).join(sep));
-    utt.rate = 0.95;
+    const full = texts.filter(Boolean).map(strip).join(sep);
+    // Chrome stops or refuses long utterances, so speak in short sentence chunks
+    const parts = full.split(lang === 'zh' ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/).reduce((acc, p) => {
+      const last = acc[acc.length - 1];
+      if (last !== undefined && (last + p).length < 180) acc[acc.length - 1] = last + (lang === 'zh' ? '' : ' ') + p; else acc.push(p);
+      return acc;
+    }, []).map(p => p.trim()).filter(Boolean);
     const voices = speechSynthesis.getVoices();
-    if (lang === 'zh') { const v = voices.find(v => v.lang === 'zh-TW' && v.name.includes('Yating')) || voices.find(v => v.lang === 'zh-TW') || voices.find(v => v.lang.startsWith('zh')); if (v) utt.voice = v; utt.lang = 'zh-TW'; }
-    else { const v = voices.find(v => v.lang === 'en-GB' && (v.name.includes('Male') || v.name.includes('Daniel'))) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')); if (v) utt.voice = v; utt.lang = 'en-GB'; }
-    utt.onend = () => setTtsState('idle'); utt.onerror = () => setTtsState('idle');
-    speechSynthesis.speak(utt); setTtsState('playing');
+    const pick = lang === 'zh'
+      ? (voices.find(v => v.lang === 'zh-TW' && v.name.includes('Yating')) || voices.find(v => v.lang === 'zh-TW') || voices.find(v => v.lang.startsWith('zh')))
+      : (voices.find(v => v.lang === 'en-GB' && (v.name.includes('Male') || v.name.includes('Daniel'))) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')));
+    parts.forEach((p, k) => {
+      const utt = new SpeechSynthesisUtterance(p);
+      utt.rate = 0.95; utt.lang = lang === 'zh' ? 'zh-TW' : 'en-GB';
+      if (pick) utt.voice = pick;
+      if (k === parts.length - 1) { utt.onend = () => setTtsState('idle'); }
+      utt.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled' && k === parts.length - 1) setTtsState('idle'); };
+      speechSynthesis.speak(utt);
+    });
+    setTtsState('playing');
   };
 
   /* ---------- CSV ---------- */
