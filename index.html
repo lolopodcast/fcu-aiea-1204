@@ -479,6 +479,8 @@ function App() {
   const [module, setModule] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [ttsState, setTtsState] = useState('idle');
+  const ttsRef = useRef({ parts: [], idx: 0, gen: 0, pick: null, ulang: 'en-GB' });
+  const ttsHalt = () => { ttsRef.current.gen++; try { speechSynthesis.cancel(); } catch (e) {} };
   const [studentInfo, setStudentInfo] = useState(() => loadLS(LS_STU, { group: '', dept: '', id: '', nameEn: '', nameZh: '' }));
   const [analytics, setAnalytics] = useState(() => ({ ...blank(), ...loadLS(LS_KEY, {}) }));
   const [askRefresh, setAskRefresh] = useState(false);
@@ -510,9 +512,9 @@ function App() {
     const h = e => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
     document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h);
   }, []);
-  useEffect(() => () => { try { speechSynthesis.cancel(); } catch (e) {} }, []);
+  useEffect(() => () => ttsHalt(), []);
 
-  const go = i => { try { speechSynthesis.cancel(); } catch (e) {} setTtsState('idle'); setModule(i); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const go = i => { ttsHalt(); setTtsState('idle'); setModule(i); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const countClick = () => setAnalytics(a => { const c = [...a.clicks]; c[module] += 1; return { ...a, clicks: c }; });
   const handleQuizSubmit = (mid, correct, total, wrongQs, answered) => setAnalytics(a => {
     const qc = [...a.quizCorrect], qt = [...a.quizTotal], qa = [...a.quizAnswered];
@@ -524,10 +526,25 @@ function App() {
   /* ---------- TTS ---------- */
   const handleTTS = (action) => {
     if (!('speechSynthesis' in window)) return;
-    if (action === 'stop') { speechSynthesis.cancel(); setTtsState('idle'); return; }
-    if (action === 'pause') { speechSynthesis.pause(); setTtsState('paused'); return; }
-    if (ttsState === 'paused') { speechSynthesis.resume(); setTtsState('playing'); return; }
-    speechSynthesis.cancel();
+    // Pause = cancel and remember the sentence; resume = speak again from that sentence.
+    // speechSynthesis.pause()/resume() do not work reliably on mobile browsers.
+    const speakFrom = (start) => {
+      const R = ttsRef.current; R.gen++; const g = R.gen;
+      try { speechSynthesis.cancel(); } catch (e) {}
+      for (let k = start; k < R.parts.length; k++) {
+        const utt = new SpeechSynthesisUtterance(R.parts[k]);
+        utt.rate = 0.95; utt.lang = R.ulang; if (R.pick) utt.voice = R.pick;
+        utt.onstart = () => { if (g === R.gen) R.idx = k; };
+        if (k === R.parts.length - 1) utt.onend = () => { if (g === R.gen) { R.idx = 0; setTtsState('idle'); } };
+        utt.onerror = (e) => { if (g === R.gen && k === R.parts.length - 1 && e.error !== 'interrupted' && e.error !== 'canceled') setTtsState('idle'); };
+        speechSynthesis.speak(utt);
+      }
+      setTtsState('playing');
+    };
+    if (action === 'stop') { ttsHalt(); ttsRef.current.idx = 0; setTtsState('idle'); return; }
+    if (action === 'pause') { ttsHalt(); setTtsState('paused'); return; }
+    if (ttsState === 'paused' && ttsRef.current.parts.length) { speakFrom(ttsRef.current.idx); return; }
+    ttsHalt();
     const sep = lang === 'zh' ? '。 ' : '. ';
     let texts = [];
     if (module === 0) {
@@ -561,15 +578,8 @@ function App() {
     const pick = lang === 'zh'
       ? (voices.find(v => v.lang === 'zh-TW' && v.name.includes('Yating')) || voices.find(v => v.lang === 'zh-TW') || voices.find(v => v.lang.startsWith('zh')))
       : (voices.find(v => v.lang === 'en-GB' && (v.name.includes('Male') || v.name.includes('Daniel'))) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')));
-    parts.forEach((p, k) => {
-      const utt = new SpeechSynthesisUtterance(p);
-      utt.rate = 0.95; utt.lang = lang === 'zh' ? 'zh-TW' : 'en-GB';
-      if (pick) utt.voice = pick;
-      if (k === parts.length - 1) { utt.onend = () => setTtsState('idle'); }
-      utt.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled' && k === parts.length - 1) setTtsState('idle'); };
-      speechSynthesis.speak(utt);
-    });
-    setTtsState('playing');
+    Object.assign(ttsRef.current, { parts, idx: 0, pick, ulang: lang === 'zh' ? 'zh-TW' : 'en-GB' });
+    speakFrom(0);
   };
 
   /* ---------- CSV ---------- */
@@ -845,7 +855,7 @@ function App() {
               ? <button onClick={() => handleTTS('pause')} className="p-2 hover:bg-white/10 rounded-lg" aria-label={t.audio_pause} title={t.audio_pause}><IconPause size={18} /></button>
               : <button onClick={() => handleTTS('play')} className="p-2 hover:bg-white/10 rounded-lg flex items-center gap-1" aria-label={t.audio_read} title={t.audio_read}><IconPlay size={18} /><span className="hidden md:inline text-xs">{t.audio_read}</span></button>}
             {ttsState !== 'idle' && <button onClick={() => handleTTS('stop')} className="p-2 hover:bg-white/10 rounded-lg" aria-label={t.audio_stop}><IconSquare size={16} /></button>}
-            <button onClick={() => { try { speechSynthesis.cancel(); } catch (e) {} setTtsState('idle'); setLang(lang === 'en' ? 'zh' : 'en'); }} className="px-3 py-1.5 rounded-lg border border-[#D8C3A5]/50 text-sm font-bold hover:bg-white/10">{t.lang_switch}</button>
+            <button onClick={() => { ttsHalt(); setTtsState('idle'); setLang(lang === 'en' ? 'zh' : 'en'); }} className="px-3 py-1.5 rounded-lg border border-[#D8C3A5]/50 text-sm font-bold hover:bg-white/10">{t.lang_switch}</button>
             <button onClick={() => setIsDark(!isDark)} className="p-2 hover:bg-white/10 rounded-lg" aria-label={isDark ? t.theme_light : t.theme_dark}>{isDark ? <IconSun size={18} /> : <IconMoon size={18} />}</button>
           </div>
         </div>
