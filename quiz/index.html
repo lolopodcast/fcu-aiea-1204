@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>教師即產品經理 · 總複習測驗 · Teachers as Product Managers · Review Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], serif: ['Merriweather','serif'] } } }
+  }
+</script>
+<style>
+  :root {
+    --bcg-green: #004030;
+    --bcg-gold: #D8C3A5;
+    --bcg-cream: #F5EFE6;
+    --bcg-ivory: #FAF6EF;
+    --ink: #1a1a1a;
+    --mute: #6b6b6b;
+    --line: #E3D9C5;
+    --ok: #2f7d4f;
+    --bad: #b3261e;
+  }
+  html, body { background: #f4f4f4; color: var(--ink); font-family: 'Inter', sans-serif; }
+  .dark body { background: #121212; color: #e5e5e5; }
+  .dark { --ink: #ecead8; --mute: #9aa9a3; --line: #2a3d35; --bcg-cream: #1a2520; --bcg-ivory: #14201c; }
+
+  body { selection: bg-[#004030] text-white; }
+  ::selection { background: #004030; color: #fff; }
+  .dark ::selection { background: #D8C3A5; color: #004030; }
+
+  /* Card */
+  .bcg-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .dark .bcg-card { background: #1a2520; border-color: #2a3d35; }
+  .bcg-card-cream { background: var(--bcg-cream); border: 1px solid var(--line); border-radius: 14px; }
+
+  /* Buttons */
+  .bcg-btn { background: var(--bcg-green); color: #fff; border-radius: 10px; padding: 10px 20px; font-weight: 500; transition: all .15s ease; font-family: 'Inter', sans-serif; }
+  .bcg-btn:hover { background: #00604a; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,64,48,.18); }
+  .bcg-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: none; }
+  .dark .bcg-btn { background: var(--bcg-gold); color: var(--bcg-green); }
+  .dark .bcg-btn:hover { background: #E8D6B5; }
+
+  .bcg-btn-ghost { background: transparent; color: var(--bcg-green); border: 1px solid var(--bcg-green); border-radius: 10px; padding: 10px 20px; font-weight: 500; transition: all .15s ease; }
+  .bcg-btn-ghost:hover { background: rgba(0,64,48,.05); }
+  .dark .bcg-btn-ghost { color: var(--bcg-gold); border-color: var(--bcg-gold); }
+  .dark .bcg-btn-ghost:hover { background: rgba(216,195,165,.08); }
+
+  /* Options */
+  .opt { border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all .15s; background: #fff; }
+  .dark .opt { background: #14201c; }
+  .opt:hover { border-color: var(--bcg-green); background: rgba(0,64,48,.04); }
+  .dark .opt:hover { border-color: var(--bcg-gold); background: rgba(216,195,165,.06); }
+  .opt.selected { border-color: var(--bcg-green); background: rgba(0,64,48,.08); }
+  .dark .opt.selected { border-color: var(--bcg-gold); background: rgba(216,195,165,.10); }
+  .opt.correct { border-color: var(--ok); background: rgba(47,125,79,.10); }
+  .opt.wrong { border-color: var(--bad); background: rgba(179,38,30,.08); }
+
+  /* Topic tile */
+  .topic-tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; cursor: pointer; transition: all .25s ease; position: relative; overflow: hidden; }
+  .dark .topic-tile { background: #1a2520; border-color: #2a3d35; }
+  .topic-tile:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,64,48,.10); border-color: var(--bcg-green); }
+  .dark .topic-tile:hover { border-color: var(--bcg-gold); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .topic-tile::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--bcg-green); }
+  .dark .topic-tile::before { background: var(--bcg-gold); }
+
+  /* Badge */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: .5px; font-family: 'Inter', sans-serif; }
+  .badge-green { background: var(--bcg-green); color: #fff; }
+  .badge-gold { background: var(--bcg-gold); color: var(--bcg-green); }
+
+  /* Progress */
+  .progress-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--bcg-green); transition: width .5s ease; }
+  .dark .progress-fill { background: var(--bcg-gold); }
+
+  /* Stat */
+  .stat-num { font-family: 'Merriweather', serif; font-weight: 900; font-size: 28px; color: var(--bcg-green); line-height: 1.1; }
+  .dark .stat-num { color: var(--bcg-gold); }
+
+  /* Table */
+  table.kb { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.kb th, table.kb td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  table.kb th { background: var(--bcg-green); color: var(--bcg-gold); font-weight: 600; font-size: 11.5px; letter-spacing: .3px; text-transform: uppercase; }
+  table.kb tr:hover td { background: rgba(216,195,165,.06); }
+
+  /* Form */
+  input[type=text], input[type=email], select {
+    background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 14px; color: inherit; width: 100%; font-family: 'Inter', sans-serif;
+  }
+  input[type=text]:focus, input[type=email]:focus, select:focus { outline: none; border-color: var(--bcg-green); box-shadow: 0 0 0 3px rgba(0,64,48,.08); }
+  .dark input[type=text]:focus, .dark input[type=email]:focus, .dark select:focus { border-color: var(--bcg-gold); box-shadow: 0 0 0 3px rgba(216,195,165,.10); }
+
+  /* Animation */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+  /* UI decoration — no select */
+  header, footer, button, .ui-decoration { -webkit-user-select: none; user-select: none; }
+  input, textarea, select { -webkit-user-select: text; user-select: text; }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); background: var(--bcg-green); color: var(--bcg-gold); padding: 12px 24px; border-radius: 10px; font-size: 13px; font-family: 'Inter', sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 9999; animation: fadeInUp 0.3s ease-out; }
+
+  /* Serif headings */
+  .serif { font-family: 'Merriweather', serif; }
+  .h-display { font-family: 'Merriweather', serif; font-weight: 900; color: var(--bcg-green); }
+  .dark .h-display { color: var(--bcg-gold); }
+
+  /* Header brand */
+  .brand-mark { font-family: 'Merriweather', serif; font-weight: 900; letter-spacing: 3px; color: var(--bcg-gold); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+window.__PREVIEW = false;
+(function(){ if (window.__PREVIEW) return;
+  var ALLOWED=['lolopodcast.github.io','localhost','127.0.0.1'];
+  if(!ALLOWED.some(function(d){return location.hostname===d||location.hostname.endsWith('.'+d)})){
+    document.body.innerHTML='<div style="text-align:center;padding:60px;font-family:sans-serif"><h1>Access Denied</h1><p>This resource is not authorised on this domain.</p></div>';
+    window.__BLOCKED=true; setTimeout(function(){location.href='https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo'},3000); return; }
+  if(window.self!==window.top){ try{window.top.location.href=window.self.location.href}catch(e){document.body.innerHTML='<div style="text-align:center;padding:60px"><h1>Frame Blocked</h1></div>';window.__BLOCKED=true} }
+})();
+</script>
+<!-- ============= 智慧型前端防護 ============= -->
+<script>
+(function(){
+  // 版權提示 toast
+  let toastTimer = null;
+  window._showCopyrightToast = function(msg) {
+    const existing = document.getElementById('_copyright_toast');
+    if (existing) existing.remove();
+    const el = document.createElement('div');
+    el.id = '_copyright_toast';
+    el.className = 'toast';
+    el.textContent = msg || '© Intellectual Property of Prof. Shihmin Lo';
+    document.body.appendChild(el);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.remove(), 2200);
+  };
+
+  // 智慧型右鍵：有選取文字 → 允許；圖片/SVG/空白處 → 攔截
+  document.addEventListener('contextmenu', function(e) {
+    const selection = window.getSelection().toString().trim();
+    if (selection.length > 0) return true;
+    const isImage = e.target.tagName === 'IMG' || e.target.closest('svg');
+    e.preventDefault();
+    window._showCopyrightToast(isImage ? '© Image protected · Prof. Shihmin Lo' : '© Intellectual Property of Prof. Shihmin Lo');
+  });
+
+  // 快捷鍵：F12 / Ctrl+U / Ctrl+Shift+I/J/C 攔截，Ctrl+P/S 開放
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12') { e.preventDefault(); window._showCopyrightToast(); return; }
+    if (e.ctrlKey && e.key && e.key.toLowerCase() === 'u') { e.preventDefault(); window._showCopyrightToast(); return; }
+    if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes((e.key||'').toLowerCase())) {
+      e.preventDefault(); window._showCopyrightToast(); return;
+    }
+  });
+
+  // 圖片拖曳攔截
+  document.addEventListener('dragstart', function(e) {
+    if (e.target.tagName === 'IMG' || e.target.closest('svg')) e.preventDefault();
+  });
+})();
+</script>
+
+<script type="text/babel">
+const { useState, useEffect, useMemo, useRef } = React;
+
+// ============================================================
+// 答案混淆（XOR + Base64）
+// ============================================================
+const _SALT = 'AIEA1204_QUIZ';
+const _e = (s, n) => {
+  const p = s + ':' + n;
+  let r = '';
+  for (let i = 0; i < p.length; i++)
+    r += String.fromCharCode(p.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF));
+  return btoa(r);
+};
+const _d = (token) => {
+  try {
+    const decoded = atob(token);
+    let r = '';
+    for (let i = 0; i < decoded.length; i++)
+      r += String.fromCharCode(decoded.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF));
+    return parseInt(r.split(':')[1], 10);
+  } catch (e) { return -1; }
+};
+const _A0 = _e(_SALT, 0), _A1 = _e(_SALT, 1), _A2 = _e(_SALT, 2), _A3 = _e(_SALT, 3);
+const A = [_A0, _A1, _A2, _A3];
+
+// ============================================================
+// Sanitize helpers
+// ============================================================
+const sanitizeStudentId = (v) => String(v||'').replace(/[^0-9A-Za-z]/g, '').slice(0, 12);
+const sanitizeName = (v) => String(v||'').replace(/[<>"'&\\]/g, '').slice(0, 50);
+
+// ============================================================
+// 題庫 — 6 主題 × 33 題（答案經過 XOR + Base64 混淆）
+// ============================================================
+const TOPICS = [
+ {
+  id: "why",
+  titleZh: "第 2 章 為何做：理念與目標",
+  titleEn: "Ch. 2 Why: Philosophy & Goals",
+  descZh: "做中學、學習者分布、三語教學與產品思維。",
+  descEn: "Learning by doing, learner distribution, three languages and product thinking.",
+  questions: [
+   {
+    qZh: "工作坊所說的「學習＝學＋習」，最直接的課程設計意涵是什麼？",
+    qEn: "What does 'learning = learn + practise' most directly imply for course design?",
+    optsZh: [
+     "讓學生在課堂中實際動手完成任務",
+     "把每週課堂上的講課時間盡量拉長",
+     "以期末一次大考衡量學習成果",
+     "將所有教材改為線上影片播放"
+    ],
+    optsEn: [
+     "Students actually carry out tasks in class",
+     "Lecture time is extended every week",
+     "One final exam measures everything that was learned",
+     "All materials are moved to online videos"
+    ],
+    ans: A[0],
+    expZh: "KB 2.1：學習的重點是讓學生「做」，三種途徑為 PBL、TBL、SDL。",
+    expEn: "KB 2.1: the point is for students to do; the three routes are PBL, TBL and SDL."
+   },
+   {
+    qZh: "在 PBL／PjBL 的做法中，期末專案（TP）被看成什麼？",
+    qEn: "In PBL/PjBL, what is the term project (TP) regarded as?",
+    optsZh: [
+     "一份總結性的期末考卷",
+     "教師示範用的完整範例",
+     "一個最小可行產品（MVP）",
+     "同儕評量網站的測試資料"
+    ],
+    optsEn: [
+     "A summative final exam paper",
+     "A complete model made by the teacher",
+     "A minimum viable product (MVP)",
+     "Test data for the peer-review site"
+    ],
+    ans: A[2],
+    expZh: "KB 2.1：期末專案本身就是一個 MVP，呼應產品思維。",
+    expEn: "KB 2.1: the term project is itself an MVP, matching product thinking."
+   },
+   {
+    qZh: "教師的精力被比喻成什麼，用來說明為何聚焦中間 60%？",
+    qEn: "A teacher's energy is compared to what, to explain the focus on the middle 60%?",
+    optsZh: [
+     "電池，要定期充電才不會耗盡",
+     "token，要花在最有效的地方",
+     "預算，要平均分給每一位學生",
+     "時間表，要排滿每一個時段"
+    ],
+    optsEn: [
+     "A battery that needs regular recharging",
+     "Tokens, to be spent where they work best",
+     "A budget shared equally by every student",
+     "A timetable with every slot filled"
+    ],
+    ans: A[1],
+    expZh: "KB 2.2：教師的精力就像 token，要花在最有效的地方。",
+    expEn: "KB 2.2: a teacher's energy is like tokens; spend it where it is most effective."
+   },
+   {
+    qZh: "依 KB，讀、聽、寫、說四項技能中，哪兩項屬於 output-oriented？",
+    qEn: "Of reading, listening, writing and speaking, which two are output-oriented?",
+    optsZh: [
+     "讀與聽",
+     "讀與寫",
+     "聽與說",
+     "寫與說"
+    ],
+    optsEn: [
+     "Reading and listening",
+     "Reading and writing",
+     "Listening and speaking",
+     "Writing and speaking"
+    ],
+    ans: A[3],
+    expZh: "KB 2.3：讀、聽是輸入；寫、說是輸出，所以課程刻意設計寫與說的任務。",
+    expEn: "KB 2.3: reading and listening are input; writing and speaking are output."
+   },
+   {
+    qZh: "講者如何評價過去要求考題、教材、課堂語言全面英文化的雙語政策？",
+    qEn: "How does the speaker assess past policies requiring all exams, materials and classes in English?",
+    optsZh: [
+     "目標對，但策略不對",
+     "目標與策略都正確",
+     "目標錯，但策略可行",
+     "目標與策略都不可行"
+    ],
+    optsEn: [
+     "The goal is right, the strategy wrong",
+     "Both the goal and strategy are right",
+     "The goal is wrong, the strategy workable",
+     "Neither goal nor strategy is workable"
+    ],
+    ans: A[0],
+    expZh: "KB 2.3：講者認為是「目標對、策略不對」，應讓學生善用各種語言。",
+    expEn: "KB 2.3: 'right goal, wrong strategy'; students should use all their languages."
+   },
+   {
+    qZh: "產品思維要求先確定什麼，再設計產出？",
+    qEn: "Product thinking asks you to settle what before designing the output?",
+    optsZh: [
+     "使用的 AI 平台與付費方案",
+     "成品的配色、字型與版面",
+     "要拿來做什麼的成果（outcome）",
+     "產出的數量與最後要交付的總頁數"
+    ],
+    optsEn: [
+     "The AI platform and paid plan to use",
+     "The colours, fonts and layout",
+     "The outcome it is meant to achieve",
+     "How many outputs and pages to deliver"
+    ],
+    ans: A[2],
+    expZh: "KB 2.4：先確定 outcome 再設計 output，避免為產出而產出。",
+    expEn: "KB 2.4: outcome before output, so nothing is produced for its own sake."
+   }
+  ]
+ },
+ {
+  id: "prepare",
+  titleZh: "第 3 章 準備：環境、角色與資料治理",
+  titleEn: "Ch. 3 Prepare: Environment, Roles & Data",
+  descZh: "課堂八要素、助教角色與資料治理四步驟。",
+  descEn: "Eight classroom elements, the TA's role and four steps of data governance.",
+  questions: [
+   {
+    qZh: "課堂上把 45 分鐘一節切成幾分鐘的段落？",
+    qEn: "A 45-minute period is cut into segments of how many minutes?",
+    optsZh: [
+     "5 分鐘",
+     "10 分鐘",
+     "15 分鐘",
+     "20 分鐘"
+    ],
+    optsEn: [
+     "5 minutes",
+     "10 minutes",
+     "15 minutes",
+     "20 minutes"
+    ],
+    ans: A[2],
+    expZh: "KB 3.1：以 Timer／Classroom Activity Schedule 把 45 分鐘切成 15 分鐘段落。",
+    expEn: "KB 3.1: a timer and schedule cut each 45-minute period into 15-minute segments."
+   },
+   {
+    qZh: "為什麼個資與成績交由 Moodle 管理？",
+    qEn: "Why are personal data and grades handled in Moodle?",
+    optsZh: [
+     "Moodle 能自動產生 SVG 資訊圖",
+     "學校系統負責個資與成績的管理",
+     "Moodle 可以直接連到 AI 平台",
+     "學生只能用 Moodle 登入 ClassQA"
+    ],
+    optsEn: [
+     "Moodle can generate SVG infographics",
+     "The school's system is responsible for them",
+     "Moodle connects directly to AI platforms",
+     "Students can only reach ClassQA via Moodle"
+    ],
+    ans: A[1],
+    expZh: "KB 3.1：Moodle 是學校系統，個資與成績由學校負責。",
+    expEn: "KB 3.1: Moodle is the school's system, which is responsible for personal data and grades."
+   },
+   {
+    qZh: "關於助教團隊的培養，下列敘述何者正確？",
+    qEn: "Which statement about developing the TA team is correct?",
+    optsZh: [
+     "必須先修過該課並取得高分",
+     "只招募研究所以上的學生",
+     "每學期都要重新招募全新成員",
+     "大二可從入門助理逐步成為經理"
+    ],
+    optsEn: [
+     "They must have taken the course with high marks",
+     "Only graduate students are recruited",
+     "A completely new team is hired each term",
+     "Second-years can grow from assistant to manager"
+    ],
+    ans: A[3],
+    expZh: "KB 3.2：大二可從 entry-level 助理做起，逐步成為 specialist、manager，不必先修過該課。",
+    expEn: "KB 3.2: second-years start as entry-level assistants and grow; the course is not a prerequisite."
+   },
+   {
+    qZh: "對話結束時點「滿意／不滿意」，為什麼要小心？",
+    qEn: "Why be careful about rating a conversation as good or bad?",
+    optsZh: [
+     "可能等同允許使用該段對話",
+     "會讓模型改用比較慢的版本",
+     "會刪除這段對話的所有紀錄",
+     "會把對話自動分享給助教"
+    ],
+    optsEn: [
+     "It may count as permission to use it",
+     "It switches the model to a slower version",
+     "It deletes the whole conversation record",
+     "It shares the chat with the TA automatically"
+    ],
+    ans: A[0],
+    expZh: "KB 3.3 第一步：評分可能等同允許使用該段對話，在意資料就不要點。",
+    expEn: "KB 3.3 step 1: rating may count as permission to use that conversation."
+   },
+   {
+    qZh: "資料進入專案資料夾前，正確的處理順序是什麼？",
+    qEn: "What is the right order before data enters a project folder?",
+    optsZh: [
+     "先上傳雲端，再交給 AI 去識別化",
+     "原始資料分開存放，先在本機去識別化",
+     "直接交給 AI，請它自己判斷哪些資料敏感",
+     "先寄給助教整理，再放進共用硬碟"
+    ],
+    optsEn: [
+     "Upload to the cloud, then let AI de-identify it",
+     "Keep raw data apart and de-identify it locally",
+     "Give it straight to AI to judge sensitivity",
+     "E-mail it to the TA, then put it on a shared drive"
+    ],
+    ans: A[1],
+    expZh: "KB 3.3 第二步：原始敏感資料 → 本機去識別化 → 只把需要的資料放進專案資料夾。",
+    expEn: "KB 3.3 step 2: raw sensitive data → de-identify locally → only what is needed goes into the project."
+   }
+  ]
+ },
+ {
+  id: "md",
+  titleZh: "第 4 章 輸入與處理：以 MD 文件為核心",
+  titleEn: "Ch. 4 Input → Process: The MD-Centred Method",
+  descZh: "研究流程、MD 中介、先寫 PRD 的理由、五步驟與指令範本。",
+  descEn: "The research pipeline, MD as mediator, PRD first, five steps and the prompt pattern.",
+  questions: [
+   {
+    qZh: "研究的老流程中，緊接在 Presentation（資訊圖表）之後的是哪一步？",
+    qEn: "In the research pipeline, which step comes right after presentation (infographics)?",
+    optsZh: [
+     "Cleansing",
+     "Insights",
+     "Collection",
+     "Analysis"
+    ],
+    optsEn: [
+     "Cleansing",
+     "Insights",
+     "Collection",
+     "Analysis"
+    ],
+    ans: A[1],
+    expZh: "KB 4.1：Search → Collection → Cleansing → Analysis → Presentation → Insights。",
+    expEn: "KB 4.1: Search → Collection → Cleansing → Analysis → Presentation → Insights."
+   },
+   {
+    qZh: "「MD 給機器讀，PDF 給人讀」主要的理由是什麼？",
+    qEn: "What is the main reason behind 'MD for machines, PDF for people'?",
+    optsZh: [
+     "MD 可以嵌入影片與音訊",
+     "MD 檔案的排版比較美觀",
+     "MD 結構乾淨、token 效率高",
+     "MD 只能由程式設計師編寫"
+    ],
+    optsEn: [
+     "MD can embed video and audio",
+     "MD files have a nicer layout",
+     "MD is clean and token-efficient",
+     "Only programmers can write MD"
+    ],
+    ans: A[2],
+    expZh: "KB 4.2：MD 結構乾淨、token 效率高；而且不必自己寫，是請 AI 整理而成。",
+    expEn: "KB 4.2: MD is structurally clean and token-efficient, and AI writes it for you."
+   },
+   {
+    qZh: "講者用哪一個比喻說明為什麼要先寫 PRD？",
+    qEn: "Which analogy does the speaker use to explain writing the PRD first?",
+    optsZh: [
+     "蓋房子前要先打好地基",
+     "旅行前要先訂好機票",
+     "考試前要先畫好重點",
+     "出門採買前先寫好清單"
+    ],
+    optsEn: [
+     "Laying foundations before building a house",
+     "Booking flights before a trip",
+     "Highlighting notes before an exam",
+     "Writing a shopping list before going out"
+    ],
+    ans: A[3],
+    expZh: "KB 4.3：口頭交代十樣東西一定買錯，寫成清單照著買就不會錯，要改也只改清單。",
+    expEn: "KB 4.3: spoken errands go wrong; a written list does not, and you only change the list."
+   },
+   {
+    qZh: "依講者經驗，資料大約多少筆時，最好找第二個 AI 檢核？",
+    qEn: "From the speaker's experience, at about what size should a second AI check the data?",
+    optsZh: [
+     "三、五百筆",
+     "十筆以內",
+     "二、三十筆",
+     "上萬筆以上"
+    ],
+    optsEn: [
+     "Three to five hundred records",
+     "Fewer than ten records",
+     "Twenty or thirty records",
+     "Tens of thousands or more"
+    ],
+    ans: A[0],
+    expZh: "KB 4.4：資料量少可以自己核對；三、五百筆時，最好找另一個 AI 檢查。",
+    expEn: "KB 4.4: small sets you can check yourself; at three to five hundred records use a second AI."
+   },
+   {
+    qZh: "AI 第一次說「做不到」時，講者建議怎麼回應？",
+    qEn: "When AI first says it cannot do something, what does the speaker suggest?",
+    optsZh: [
+     "立刻改用另一個 AI 平台",
+     "放棄這項任務改用人工",
+     "請它規劃要怎麼做到",
+     "把問題拆成更短的句子"
+    ],
+    optsEn: [
+     "Switch to another AI platform at once",
+     "Give up and do the task by hand",
+     "Ask it to plan how it could be done",
+     "Break the request into shorter sentences"
+    ],
+    ans: A[2],
+    expZh: "KB 4.4：第一次的「不行」通常不是真的不行，請它規劃怎麼做。",
+    expEn: "KB 4.4: the first 'cannot' is usually not real; ask it to plan how."
+   },
+   {
+    qZh: "指令範本中的「結構化」，KB 舉的例子是什麼？",
+    qEn: "For 'structured' in the prompt pattern, what example does the KB give?",
+    optsZh: [
+     "手寫稿中不同顏色的筆記",
+     "What → Why → How 的順序",
+     "總體環境 → 產業層級 → 廠商行為",
+     "先探索、再討論、最後才沉澱成文件"
+    ],
+    optsEn: [
+     "Different colours in handwritten notes",
+     "The order What → Why → How",
+     "Macro environment → industry → firm behaviour",
+     "Explore first, then discuss, then consolidate into MD"
+    ],
+    ans: A[2],
+    expZh: "KB 4.5：結構化＝有層級；顏色筆記是系統化的例子，What → Why → How 是流程導向。",
+    expEn: "KB 4.5: structured means levels; colours illustrate systematic, What → Why → How is process-oriented."
+   }
+  ]
+ },
+ {
+  id: "tools",
+  titleZh: "第 5 章 工具與工程",
+  titleEn: "Ch. 5 Tools & Engineering",
+  descZh: "技術脈絡、平台地圖、三步驟工作流、四層工程與 Agent 層級。",
+  descEn: "Technology lineage, platform map, three-step workflow, four layers and agent levels.",
+  questions: [
+   {
+    qZh: "RAG 的處理步驟依序為何？",
+    qEn: "What is the order of the RAG steps?",
+    optsZh: [
+     "indexing → chunking → reranking → embedding",
+     "chunking → embedding → indexing → reranking",
+     "embedding → reranking → chunking → indexing",
+     "reranking → indexing → embedding → chunking"
+    ],
+    optsEn: [
+     "indexing → chunking → reranking → embedding",
+     "chunking → embedding → indexing → reranking",
+     "embedding → reranking → chunking → indexing",
+     "reranking → indexing → embedding → chunking"
+    ],
+    ans: A[1],
+    expZh: "KB 5.1：chunking → embedding → indexing → reranking，以語意檢索。",
+    expEn: "KB 5.1: chunking → embedding → indexing → reranking, retrieving by meaning."
+   },
+   {
+    qZh: "講者說 Gemini 的工作品質「大概像」什麼？",
+    qEn: "The speaker says Gemini's work is roughly like that of whom?",
+    optsZh: [
+     "剛入學的大一新生",
+     "資深的領域教授",
+     "碩士班研究生",
+     "專職的軟體工程師"
+    ],
+    optsEn: [
+     "A first-year undergraduate",
+     "A senior professor",
+     "A master's student",
+     "A full-time software engineer"
+    ],
+    ans: A[2],
+    expZh: "KB 5.3：Gemini 大概像碩士班研究生；Claude 品質最好但 token 消耗最快。",
+    expEn: "KB 5.3: Gemini is like a master's student; Claude is best but uses tokens fastest."
+   },
+   {
+    qZh: "講者如何找回之前的工作，繼續做下去？",
+    qEn: "How does the speaker usually pick up earlier work?",
+    optsZh: [
+     "指定專案或工作資料夾，直接找 MD 檔",
+     "逐一翻閱左側欄位裡所有過去的對話串",
+     "請 AI 從記憶中重述上次的內容",
+     "重新上傳全部原始資料再問一次"
+    ],
+    optsEn: [
+     "Point AI at a project folder and use its MD files",
+     "Scroll back through every old thread in the sidebar",
+     "Ask AI to recall last time from memory",
+     "Upload all the raw data again and re-ask"
+    ],
+    ans: A[0],
+    expZh: "KB 5.4：後來很少回頭翻對話串，而是指定工作資料夾或專案，直接找 MD 檔。",
+    expEn: "KB 5.4: rather than old threads, he points AI at a folder or project and continues from MD files."
+   },
+   {
+    qZh: "「說明這是手寫稿，不同顏色代表不同主題」屬於哪一層工程？",
+    qEn: "'Explain that this is a handwritten scan where colours mark topics' belongs to which layer?",
+    optsZh: [
+     "Loop Engineering",
+     "Harness Engineering",
+     "Prompt Engineering",
+     "Context Engineering"
+    ],
+    optsEn: [
+     "Loop engineering",
+     "Harness engineering",
+     "Prompt engineering",
+     "Context engineering"
+    ],
+    ans: A[3],
+    expZh: "KB 5.5：給適合的脈絡屬於 Context Engineering。",
+    expEn: "KB 5.5: giving the right background is context engineering."
+   },
+   {
+    qZh: "依 KB，以 n8n 或 Dify 串接任務屬於哪一種 Agent 層級？",
+    qEn: "Chaining tasks in n8n or Dify belongs to which agent level?",
+    optsZh: [
+     "Autonomous 自主",
+     "Automatic 自動化",
+     "Human-only 純人工",
+     "Generative 生成式"
+    ],
+    optsEn: [
+     "Autonomous",
+     "Automatic",
+     "Human-only",
+     "Generative"
+    ],
+    ans: A[1],
+    expZh: "KB 5.6：Automatic 依事先指定的工作流執行，例如 n8n、Dify。",
+    expEn: "KB 5.6: automatic agents follow a specified workflow, such as n8n or Dify."
+   }
+  ]
+ },
+ {
+  id: "output",
+  titleZh: "第 6 章 輸出：成品、Skill 與部署",
+  titleEn: "Ch. 6 Output: Artifacts, Skills & Deployment",
+  descZh: "成品型態、規格語彙、Skill 的建立與部署。",
+  descEn: "Artifact types, specification vocabulary, building Skills and deployment.",
+  questions: [
+   {
+    qZh: "為什麼 SVG 適合把筆記整理成圖？",
+    qEn: "Why does SVG suit turning notes into a picture?",
+    optsZh: [
+     "可以像 App 一樣安裝在手機上",
+     "檔案能直接上傳到 Moodle 評分",
+     "無限縮放不失真，中英文字正確",
+     "會自動加上語音導覽與字幕"
+    ],
+    optsEn: [
+     "It installs on a phone like an app",
+     "It uploads to Moodle for grading",
+     "It scales without blurring, text stays correct",
+     "It adds an audio guide and subtitles to every page"
+    ],
+    ans: A[2],
+    expZh: "KB 6.1：SVG 是向量圖，無限縮放不失真，中英文字正確。",
+    expEn: "KB 6.1: SVG is vector, scales without blurring and renders Chinese and English correctly."
+   },
+   {
+    qZh: "「RWD」這個規格語彙指的是什麼？",
+    qEn: "What does the specification term 'RWD' mean?",
+    optsZh: [
+     "網頁可以離線安裝使用",
+     "版面依螢幕尺寸自動調整",
+     "內容同時提供中英兩種語言",
+     "頁面可切換深色與淺色主題"
+    ],
+    optsEn: [
+     "The page can be installed for offline use",
+     "The layout adapts to the screen size",
+     "Content comes in two languages",
+     "The page switches light and dark themes"
+    ],
+    ans: A[1],
+    expZh: "KB 6.1：RWD（Responsive Web Design）依螢幕尺寸調整版面。",
+    expEn: "KB 6.1: Responsive Web Design adapts the layout to screen size."
+   },
+   {
+    qZh: "要建立一個 Skill，講者建議的做法是什麼？",
+    qEn: "How does the speaker suggest creating a Skill?",
+    optsZh: [
+     "做完一次流程後，請 AI 把過程寫成 Skill",
+     "從網路下載別人寫好的 Skill 直接套用",
+     "一開始還不熟時就先寫好 Skill 再練習",
+     "請助教手寫一份操作說明再交給 AI"
+    ],
+    optsEn: [
+     "After one run, ask AI to write the process as a Skill",
+     "Download someone else's Skill and use it as is",
+     "Write the Skill first, before you have practised it at all",
+     "Have the TA hand-write a manual for AI"
+    ],
+    ans: A[0],
+    expZh: "KB 6.2：做完一次流程後，請 AI「把上面的過程寫成一個 Skill」。",
+    expEn: "KB 6.2: after running the process once, ask AI to write it as a Skill."
+   },
+   {
+    qZh: "在餐廳比喻中，「身分認證」對應到哪一部分？",
+    qEn: "In the restaurant analogy, authentication belongs to which part?",
+    optsZh: [
+     "前端的用餐區",
+     "顧客自己的手機",
+     "後端的廚房",
+     "外送平台"
+    ],
+    optsEn: [
+     "The front-end dining room",
+     "The customer's own phone",
+     "The back-end kitchen",
+     "A delivery platform"
+    ],
+    ans: A[2],
+    expZh: "KB 6.3：後端＝廚房，包含身分認證、庫房（資料庫）與食譜（模型／架構）。",
+    expEn: "KB 6.3: the back end is the kitchen, with authentication, storeroom and recipes."
+   },
+   {
+    qZh: "講者的 SPA 固定格式中，哪一項放在「外部學習資源」之後？",
+    qEn: "In the speaker's fixed SPA format, what comes after external resources?",
+    optsZh: [
+     "執行摘要",
+     "互動實驗室",
+     "各單元翻轉卡",
+     "學習歷程分析"
+    ],
+    optsEn: [
+     "Executive summary",
+     "Interactive lab",
+     "Module flashcards",
+     "Learning analytics"
+    ],
+    ans: A[3],
+    expZh: "KB 6.1：執行摘要 → 各單元 → 互動實驗室 → 外部學習資源 → 學習歷程分析（可匯出 CSV）。",
+    expEn: "KB 6.1: summary → modules → lab → external resources → learning analytics with CSV."
+   }
+  ]
+ },
+ {
+  id: "check",
+  titleZh: "第 7 章 檢核與回饋：兩項現場示範",
+  titleEn: "Ch. 7 Check & Adjust: Two Live Demos",
+  descZh: "ClassQA 即時回饋與適性口說評量的完整循環。",
+  descEn: "The full loop of ClassQA feedback and the adaptive speaking test.",
+  questions: [
+   {
+    qZh: "ClassQA 示範中，第三題問的是什麼？",
+    qEn: "In the ClassQA demo, what did the third question ask?",
+    optsZh: [
+     "對第一節課內容的理解程度",
+     "對 AI 工具使用能力的自評",
+     "擁有幾個付費 AI 帳戶",
+     "下一節課最想學的主題"
+    ],
+    optsEn: [
+     "Understanding of session one",
+     "Self-rated ability with AI tools",
+     "How many paid AI accounts they had",
+     "Which topic they wanted next"
+    ],
+    ans: A[2],
+    expZh: "KB 7.1：Q1 理解程度、Q2 工具能力、Q3 付費帳戶數。",
+    expEn: "KB 7.1: Q1 understanding, Q2 tool ability, Q3 number of paid accounts."
+   },
+   {
+    qZh: "ClassQA 的 Q1 內容理解，平均分數是多少？",
+    qEn: "What was the mean score for Q1, understanding?",
+    optsZh: [
+     "3.71",
+     "4.20",
+     "4.50",
+     "4.71"
+    ],
+    optsEn: [
+     "3.71",
+     "4.20",
+     "4.50",
+     "4.71"
+    ],
+    ans: A[3],
+    expZh: "KB 7.1：Q1 共 17 筆、平均 4.71；Q2 平均 4.20；Q3 下限 3.71。",
+    expEn: "KB 7.1: Q1 had 17 answers, mean 4.71; Q2 4.20; Q3 at least 3.71."
+   },
+   {
+    qZh: "同一份 MD 交給兩個 AI 生成的 SVG 品質不同時，講者建議怎麼做？",
+    qEn: "When two AIs produce SVGs of different quality from one MD, what is suggested?",
+    optsZh: [
+     "把較好的版本拿回去，請前一個 AI 說明差異並重做",
+     "只保留品質較好的那個 AI，以後不再使用另一個平台",
+     "把兩個版本合併成一張，再請學生投票決定",
+     "改寫 MD 讓兩個 AI 產生完全一樣的結果"
+    ],
+    optsEn: [
+     "Show the first AI the better version and have it explain and redo",
+     "Keep only the better AI and stop using the other platform from now on",
+     "Merge both into one and let students vote on it",
+     "Rewrite the MD until both give identical results"
+    ],
+    ans: A[0],
+    expZh: "KB 7.1：可以把較好的版本拿回去，請前一個 AI 說明差異並重做。",
+    expEn: "KB 7.1: take the better version back and ask the first AI to explain the difference and redo."
+   },
+   {
+    qZh: "適性口說評量中，學生在什麼條件下會升級？",
+    qEn: "In the adaptive speaking test, when does a student move up a level?",
+    optsZh: [
+     "說話速度達到標準時",
+     "答得好的時候",
+     "作答時間用完時",
+     "教師手動核准時"
+    ],
+    optsEn: [
+     "When speaking speed meets a standard",
+     "When the answer is good",
+     "When the answer time runs out",
+     "When the teacher approves manually"
+    ],
+    ans: A[1],
+    expZh: "KB 7.2：5 題、三級（基礎 → 中階 → 進階），答得好就升級。",
+    expEn: "KB 7.2: five questions over three levels; a good answer moves you up."
+   },
+   {
+    qZh: "口說評量網頁為什麼可以部署在 GitHub Pages？",
+    qEn: "Why can the speaking-test page run on GitHub Pages?",
+    optsZh: [
+     "它使用學校的單一登入系統",
+     "它把錄音存在中央資料庫",
+     "它免後端，資料由學生自行上傳",
+     "它只在教室的內網中運作"
+    ],
+    optsEn: [
+     "It uses the school's single sign-on",
+     "It stores all recordings in a central database",
+     "It needs no back end; students upload results",
+     "It runs only inside the campus network"
+    ],
+    ans: A[2],
+    expZh: "KB 7.2：免後端、部署於 GitHub Pages；學生存 PDF／CSV 後上傳 Moodle。",
+    expEn: "KB 7.2: no back end, hosted on GitHub Pages; students save PDF/CSV and upload to Moodle."
+   },
+   {
+    qZh: "請 AI 模仿口說評量網頁時，指令要它先做什麼？",
+    qEn: "When asking AI to imitate the speaking-test page, what should it do first?",
+    optsZh: [
+     "直接寫出完整的程式碼",
+     "設計學生端的配色與版面",
+     "先寫 PRD.md，有疑問先提出",
+     "先部署一個測試版到網路上"
+    ],
+    optsEn: [
+     "Write the complete code straight away",
+     "Design the colours and student layout",
+     "Write PRD.md first and raise questions",
+     "Deploy a test version online first"
+    ],
+    ans: A[2],
+    expZh: "KB 7.2：「先寫 PRD.md，有任何疑問先提出與我討論」，得到列出五個待確認事項的 v1.0。",
+    expEn: "KB 7.2: 'write PRD.md first, raise any questions with me', giving v1.0 with five open items."
+   }
+  ]
+ }
+];
+const TOTAL_Q = TOPICS.reduce((s, t) => s + t.questions.length, 0);
+
+// ============================================================
+// Icons (inline SVG)
+// ============================================================
+const Icon = {
+  Home: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+  Dashboard: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>,
+  User: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+  Moon: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
+  Sun: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
+  Download: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+  Refresh: ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>,
+};
+
+// ============================================================
+// localStorage
+// ============================================================
+const LS_KEY = "AIEA1204_quiz_state_v1";
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return defaultState();
+    return { ...defaultState(), ...JSON.parse(raw) };
+  } catch (e) { return defaultState(); }
+}
+function defaultState() {
+  return {
+    profile: { name: "", studentId: "", email: "", group: "" },
+    theme: "dark",
+    attempts: {},
+    sessions: [],
+  };
+}
+function saveState(s) { try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) {} }
+
+// ============================================================
+// Bilingual helper — 永遠中英並陳
+// ============================================================
+function Bi({ zh, en, primary='zh', sizeZh='text-base', sizeEn='text-sm', muteEn=true, className='' }) {
+  if (!zh && !en) return null;
+  if (primary === 'zh') {
+    return (
+      <div className={className}>
+        {zh && <div className={`${sizeZh}`}>{zh}</div>}
+        {en && <div className={`${sizeEn} ${muteEn ? 'opacity-70 italic' : ''} mt-0.5`}>{en}</div>}
+      </div>
+    );
+  }
+  return (
+    <div className={className}>
+      {en && <div className={`${sizeZh}`}>{en}</div>}
+      {zh && <div className={`${sizeEn} ${muteEn ? 'opacity-70' : ''} mt-0.5`}>{zh}</div>}
+    </div>
+  );
+}
+
+// ============================================================
+// Error Boundary — 防白屏
+// ============================================================
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { error: null }; }
+  static getDerivedStateFromError(error) { return { error }; }
+  componentDidCatch(error, info) { console.error('ErrorBoundary:', error, info); }
+  reset = () => this.setState({ error: null });
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{padding:'40px 20px',maxWidth:'600px',margin:'40px auto',fontFamily:'Inter,sans-serif'}}>
+          <div className="bcg-card" style={{padding:'24px'}}>
+            <h2 className="serif font-bold text-xl" style={{color:'var(--bad)',marginBottom:'12px'}}>
+              ⚠ 發生錯誤 / An error occurred
+            </h2>
+            <p className="text-sm" style={{marginBottom:'12px'}}>頁面渲染時遇到問題。你的作答紀錄仍儲存在本機，不會遺失。</p>
+            <p className="text-xs italic opacity-70" style={{marginBottom:'16px'}}>
+              The page hit an error. Your records are still saved locally.
+            </p>
+            <details style={{marginBottom:'16px',fontSize:'12px',background:'rgba(0,0,0,.04)',padding:'8px 12px',borderRadius:'6px'}}>
+              <summary style={{cursor:'pointer'}}>技術訊息 / Technical details</summary>
+              <pre style={{whiteSpace:'pre-wrap',marginTop:'8px',fontSize:'11px'}}>{String(this.state.error?.stack || this.state.error)}</pre>
+            </details>
+            <button className="bcg-btn" onClick={this.reset}>重試 / Try again</button>
+            <button className="bcg-btn-ghost" style={{marginLeft:'8px'}} onClick={() => location.reload()}>重新載入 / Reload</button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// ============================================================
+// App
+// ============================================================
+function App() {
+  const [state, setState] = useState(loadState());
+  const [view, setView] = useState("home");
+  const [activeTopic, setActiveTopic] = useState(null);
+  const [quizSession, setQuizSession] = useState(null);
+
+  useEffect(() => { saveState(state); }, [state]);
+  useEffect(() => { document.documentElement.classList.toggle("dark", state.theme === "dark"); }, [state.theme]);
+
+  function startQuiz(topic) {
+    setActiveTopic(topic);
+    setQuizSession({
+      topicId: topic.id,
+      startTs: Date.now(),
+      qStartTs: Date.now(),
+      curIdx: 0,
+      answers: new Array(topic.questions.length).fill(null),
+    });
+    setView("quiz");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function recordAnswer(idx, chosen, timeSec) {
+    const topic = activeTopic;
+    const q = topic.questions[idx];
+    const correctIdx = _d(q.ans);
+    const correct = chosen === correctIdx;
+    const key = `${topic.id}:${idx}`;
+    setState(s => {
+      const arr = s.attempts[key] ? [...s.attempts[key]] : [];
+      arr.push({ correct, timeSec, ts: Date.now(), chosen });
+      return { ...s, attempts: { ...s.attempts, [key]: arr } };
+    });
+  }
+
+  function submitQuiz() {
+    const topic = activeTopic;
+    const answers = quizSession.answers;
+    let correctCount = 0;
+    answers.forEach((a, i) => {
+      if (a && a.chosen === _d(topic.questions[i].ans)) correctCount++;
+    });
+    const totalTime = Math.round((Date.now() - quizSession.startTs) / 1000);
+    const summary = {
+      topicId: topic.id,
+      ts: Date.now(),
+      correctCount,
+      total: topic.questions.length,
+      totalTimeSec: totalTime,
+      answersSnap: answers,
+    };
+    setState(s => ({ ...s, sessions: [...s.sessions, summary] }));
+    setQuizSession({ ...quizSession, finished: true, summary });
+    setView("result");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function retryQuiz() { startQuiz(activeTopic); }
+
+  function nextTopic() {
+    const idx = TOPICS.findIndex(t => t.id === activeTopic.id);
+    if (idx < TOPICS.length - 1) startQuiz(TOPICS[idx + 1]);
+    else { setView("dashboard"); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header state={state} setState={setState} setView={setView} />
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-12 pt-6 animate-fade-in" key={view}>
+        {view === "home" && <Home state={state} onStart={startQuiz} setView={setView} />}
+        {view === "profile" && <Profile state={state} setState={setState} setView={setView} />}
+        {view === "quiz" && quizSession && activeTopic && (
+          <Quiz topic={activeTopic} session={quizSession} setSession={setQuizSession}
+            recordAnswer={recordAnswer} submitQuiz={submitQuiz}
+            cancel={() => { setView("home"); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+        )}
+        {view === "result" && quizSession?.finished && activeTopic && (
+          <Result topic={activeTopic} summary={quizSession.summary}
+            onRetry={retryQuiz} onNext={nextTopic}
+            onHome={() => { setView("home"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onDashboard={() => { setView("dashboard"); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+        )}
+        {view === "dashboard" && <Dashboard state={state} setState={setState} setView={setView} />}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+// ============================================================
+// Header
+// ============================================================
+function Header({ state, setState, setView }) {
+  return (
+    <header className="sticky top-0 z-50 bg-[#004030] text-white border-b border-[#D8C3A5]/30">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-3 cursor-pointer" onClick={() => { setView("home"); window.scrollTo({top:0,behavior:'smooth'}); }}>
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#D8C3A5] text-[#004030] serif font-black text-xl">A</div>
+          <div>
+            <div className="brand-mark text-sm sm:text-base">AIEA · REVIEW QUIZ</div>
+            <div className="text-[10.5px] text-[#D8C3A5]/80 hidden sm:block">Teachers as Product Managers · Review Quiz · 33 Q</div>
+          </div>
+        </div>
+        <nav className="flex items-center gap-1">
+          <a href="../" className="px-3 py-2 hover:bg-white/10 rounded-lg transition-colors text-sm">← <span className="hidden sm:inline">SPA</span></a>
+          <NavBtn onClick={() => { setView("home"); window.scrollTo({top:0,behavior:'smooth'}); }} icon={<Icon.Home />}>
+            <span className="hidden sm:inline">首頁</span>
+          </NavBtn>
+          <NavBtn onClick={() => { setView("dashboard"); window.scrollTo({top:0,behavior:'smooth'}); }} icon={<Icon.Dashboard />}>
+            <span className="hidden sm:inline">儀表板</span>
+          </NavBtn>
+          <NavBtn onClick={() => { setView("profile"); window.scrollTo({top:0,behavior:'smooth'}); }} icon={<Icon.User />}>
+            <span className="hidden sm:inline">個資</span>
+          </NavBtn>
+          <button
+            className="ml-2 p-2 hover:bg-white/10 rounded-lg transition-colors"
+            onClick={() => setState(s => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
+            title={state.theme === "dark" ? "Switch to light" : "Switch to dark"}
+          >{state.theme === "dark" ? <Icon.Sun /> : <Icon.Moon />}</button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+function NavBtn({ children, icon, onClick }) {
+  return (
+    <button onClick={onClick} className="px-3 py-2 hover:bg-white/10 rounded-lg transition-colors flex items-center gap-1.5 text-sm">
+      {icon}{children}
+    </button>
+  );
+}
+
+// ============================================================
+// Home
+// ============================================================
+function Home({ state, onStart, setView }) {
+  const stats = useMemo(() => computeTopicStats(state, TOPICS), [state]);
+  return (
+    <div>
+      {/* Hero */}
+      <section className="mb-8">
+        <div className="badge badge-gold mb-3">FCU AIEA WORKSHOP · 2026-12-04</div>
+        <h1 className="h-display text-3xl sm:text-4xl mb-2 leading-tight">
+          教師即產品經理：總複習測驗
+        </h1>
+        <div className="serif text-lg sm:text-xl italic opacity-70 mb-4" style={{color:'var(--mute)'}}>
+          Teachers as Product Managers: Review Quiz
+        </div>
+        <Bi
+          zh="共 6 個主題、33 道題目，涵蓋知識庫第 2–7 章，與 SPA 各模組小測驗不重複。每完成一個主題即可送出，可重作或進入下一主題；作答歷程只記錄在你的瀏覽器。"
+          en="6 topics · 33 questions on KB chapters 2–7, different from the SPA module checks. Submit per topic, retry or move on; your history stays in this browser."
+          sizeZh="text-base" sizeEn="text-sm"
+        />
+      </section>
+
+      {/* Topic Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        {TOPICS.map((tp, i) => {
+          const s = stats[tp.id];
+          return (
+            <div key={tp.id} className="topic-tile" onClick={() => onStart(tp)}>
+              <div className="flex items-start justify-between mb-3">
+                <div className="badge badge-green">TOPIC {String(i + 1).padStart(2, '0')}</div>
+                <div className="text-xs opacity-60">{tp.questions.length} Q</div>
+              </div>
+              <div className="serif font-bold text-lg leading-snug mb-1">{tp.titleZh}</div>
+              <div className="serif italic text-sm opacity-70 mb-3">{tp.titleEn}</div>
+              <Bi zh={tp.descZh} en={tp.descEn} sizeZh="text-xs" sizeEn="text-xs" className="mb-4 opacity-80" />
+              <div className="flex items-center justify-between text-[11px] mb-2" style={{color:'var(--mute)'}}>
+                <span>已作答 / Attempted: <span className="font-semibold" style={{color:'var(--ink)'}}>{s.attempted}/{tp.questions.length}</span></span>
+                <span>正確率 / Acc: <span className="font-semibold" style={{color:'var(--ink)'}}>{s.attempted > 0 ? Math.round(s.lastAccuracy * 100) : "—"}%</span></span>
+              </div>
+              <div className="progress-bar mb-3"><div className="progress-fill" style={{ width: `${s.attempted / tp.questions.length * 100}%` }}></div></div>
+              <div className="flex justify-end">
+                <span className="text-sm font-medium" style={{color:'var(--bcg-green)'}}>
+                  {s.attempted > 0 ? '重新測驗 / Retake' : '開始作答 / Start'} →
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Overview */}
+      <div className="bcg-card-cream p-5">
+        <div className="serif font-bold text-lg mb-3" style={{color:'var(--bcg-green)'}}>
+          總覽 · Overview
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <Stat num={TOTAL_Q} labelZh="總題數" labelEn="Total Questions" />
+          <Stat num={TOPICS.length} labelZh="主題數" labelEn="Topics" />
+          <Stat num={state.sessions.length} labelZh="測驗次數" labelEn="Sessions" />
+          <Stat num={Object.keys(state.attempts).length} labelZh="已作答題目" labelEn="Distinct Qs" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Stat({ num, labelZh, labelEn }) {
+  return (
+    <div>
+      <div className="stat-num">{num}</div>
+      <div className="text-[11px] mt-1 leading-tight" style={{color:'var(--mute)'}}>
+        <div>{labelZh}</div>
+        <div className="italic opacity-80">{labelEn}</div>
+      </div>
+    </div>
+  );
+}
+
+function computeTopicStats(state, topics) {
+  const r = {};
+  topics.forEach(tp => {
+    let attempted = 0, lastCorrect = 0;
+    tp.questions.forEach((_, qi) => {
+      const arr = state.attempts[`${tp.id}:${qi}`];
+      if (arr && arr.length > 0) {
+        attempted++;
+        if (arr[arr.length - 1].correct) lastCorrect++;
+      }
+    });
+    r[tp.id] = { attempted, lastAccuracy: attempted > 0 ? lastCorrect / attempted : 0 };
+  });
+  return r;
+}
+
+// ============================================================
+// Profile
+// ============================================================
+function Profile({ state, setState, setView }) {
+  const [p, setP] = useState(state.profile);
+  return (
+    <div className="max-w-xl">
+      <h2 className="h-display text-2xl mb-1">個人資料</h2>
+      <div className="serif italic opacity-70 mb-1" style={{color:'var(--mute)'}}>Profile</div>
+      <Bi
+        zh="資料只儲存在本機瀏覽器，不會上傳。"
+        en="Data is stored locally in your browser only."
+        sizeZh="text-sm" sizeEn="text-xs"
+        className="mb-5"
+      />
+      <div className="bcg-card p-6 space-y-4">
+        <Field labelZh="姓名" labelEn="Name (English / 中文)"
+          value={p.name} onChange={v => setP({ ...p, name: sanitizeName(v) })} />
+        <Field labelZh="學號" labelEn="Student ID"
+          value={p.studentId} onChange={v => setP({ ...p, studentId: sanitizeStudentId(v) })} />
+        <Field labelZh="Email" labelEn="Email" type="email"
+          value={p.email} onChange={v => setP({ ...p, email: sanitizeName(v) })} />
+        <div>
+          <label className="text-xs mb-1.5 block" style={{color:'var(--mute)'}}>
+            <span>組別</span>
+            <span className="italic ml-1 opacity-80">· Group</span>
+          </label>
+          <select value={p.group} onChange={e => setP({ ...p, group: e.target.value })}>
+            <option value="">— Select —</option>
+            {['G1','G2','G3','G4','G5','G6','G7','G8','G9','G10','G11','G12','Others'].map(g=> <option key={g} value={g}>{g}</option>)}
+          </select>
+        </div>
+        <div className="flex gap-3 pt-2">
+          <button className="bcg-btn" onClick={() => { setState(s => ({ ...s, profile: p })); setView("home"); window.scrollTo({top:0,behavior:'smooth'}); }}>
+            儲存 / Save
+          </button>
+          <button className="bcg-btn-ghost" onClick={() => { setView("home"); window.scrollTo({top:0,behavior:'smooth'}); }}>取消 / Cancel</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+function Field({ labelZh, labelEn, value, onChange, type='text' }) {
+  return (
+    <div>
+      <label className="text-xs mb-1.5 block" style={{color:'var(--mute)'}}>
+        <span>{labelZh}</span>
+        <span className="italic ml-1 opacity-80">· {labelEn}</span>
+      </label>
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+// ============================================================
+// Quiz
+// ============================================================
+function Quiz({ topic, session, setSession, recordAnswer, submitQuiz, cancel }) {
+  const q = topic.questions[session.curIdx];
+  const cur = session.answers[session.curIdx];
+  const correctIdx = _d(q.ans);
+  // reveal 由「該題是否已作答」直接推導，不用 useState（避免 race condition）
+  const reveal = cur != null;
+
+  useEffect(() => {
+    // 切換題目時，若該題尚未作答才重設計時起點
+    if (session.answers[session.curIdx] == null) {
+      setSession(s => ({ ...s, qStartTs: Date.now() }));
+    }
+  }, [session.curIdx]);
+
+  function choose(i) {
+    if (reveal) return;
+    const timeSec = Math.round((Date.now() - session.qStartTs) / 1000);
+    const newAnswers = [...session.answers];
+    newAnswers[session.curIdx] = { chosen: i, timeSec };
+    setSession(s => ({ ...s, answers: newAnswers }));
+    recordAnswer(session.curIdx, i, timeSec);
+  }
+
+  function go(delta) {
+    const newIdx = session.curIdx + delta;
+    if (newIdx < 0 || newIdx >= topic.questions.length) return;
+    setSession(s => ({ ...s, curIdx: newIdx }));
+  }
+
+  const allAnswered = session.answers.every(a => a !== null);
+  const progress = (session.curIdx + 1) / topic.questions.length;
+  const isCorrect = cur && cur.chosen === correctIdx;
+
+  return (
+    <div>
+      {/* Topic header */}
+      <div className="flex items-center justify-between mb-2">
+        <div>
+          <div className="badge badge-gold mb-1">TOPIC · {topic.titleEn}</div>
+          <h2 className="serif font-bold text-xl">
+            <span>{topic.titleZh}</span>
+            <span className="italic font-normal text-sm opacity-70 ml-2">· {topic.titleEn}</span>
+          </h2>
+        </div>
+        <button className="text-xs underline opacity-70 hover:opacity-100" onClick={cancel}>
+          退出 / Exit
+        </button>
+      </div>
+      <div className="text-xs mb-2 opacity-70">
+        第 {session.curIdx + 1} 題 / Question {session.curIdx + 1} of {topic.questions.length}
+      </div>
+      <div className="progress-bar mb-6"><div className="progress-fill" style={{ width: `${progress * 100}%` }}></div></div>
+
+      {/* Question card */}
+      <div className="bcg-card p-6 mb-4">
+        <div className="serif font-bold text-base sm:text-lg leading-relaxed">{q.qZh}</div>
+        <div className="serif italic text-sm mt-1.5 opacity-75">{q.qEn}</div>
+
+        <div className="space-y-2.5 mt-6">
+          {q.optsZh.map((optZh, i) => {
+            const optEn = q.optsEn[i];
+            const isChosen = cur && cur.chosen === i;
+            let cls = "opt";
+            if (reveal) {
+              if (i === correctIdx) cls += " correct";
+              else if (isChosen) cls += " wrong";
+            } else if (isChosen) cls += " selected";
+            return (
+              <div key={i} className={cls} onClick={() => choose(i)}>
+                <div className="flex items-start gap-3">
+                  <div className="serif font-bold text-base shrink-0" style={{minWidth:'22px',color:'var(--bcg-green)'}}>{String.fromCharCode(65 + i)}</div>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium">{optZh}</div>
+                    <div className="text-xs italic opacity-70 mt-0.5">{optEn}</div>
+                  </div>
+                  {reveal && i === correctIdx && <span className="serif font-bold" style={{color:'var(--ok)'}}>✓</span>}
+                  {reveal && isChosen && i !== correctIdx && <span className="serif font-bold" style={{color:'var(--bad)'}}>✗</span>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {reveal && (
+          <div className="mt-6 p-4 rounded-lg animate-fade-in" style={{
+            background: isCorrect ? 'rgba(47,125,79,.08)' : 'rgba(179,38,30,.06)',
+            border: `1px solid ${isCorrect ? 'var(--ok)' : 'var(--bad)'}`,
+          }}>
+            <div className="serif font-bold text-sm mb-2" style={{color: isCorrect ? 'var(--ok)' : 'var(--bad)'}}>
+              {isCorrect ? '✓ 答對了！ Correct!' : '✗ 答錯了 Incorrect'}
+            </div>
+            <div className="text-sm leading-relaxed">{q.expZh}</div>
+            <div className="text-xs italic opacity-75 mt-1">{q.expEn}</div>
+            <div className="text-[11px] mt-3 opacity-60">⏱ {cur.timeSec}s</div>
+          </div>
+        )}
+      </div>
+
+      {/* Nav buttons */}
+      <div className="flex justify-between items-center">
+        <button className="bcg-btn-ghost" onClick={() => go(-1)} disabled={session.curIdx === 0}>← 上一題 / Prev</button>
+        <div className="text-xs opacity-70">
+          已作答 / Answered: <span className="font-semibold">{session.answers.filter(a => a !== null).length}</span> / {topic.questions.length}
+        </div>
+        {session.curIdx < topic.questions.length - 1 ? (
+          <button className="bcg-btn" onClick={() => go(1)}>下一題 / Next →</button>
+        ) : (
+          <button className="bcg-btn" onClick={submitQuiz} disabled={!allAnswered}>送出 / Submit ✓</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// Result
+// ============================================================
+function Result({ topic, summary, onRetry, onNext, onHome, onDashboard }) {
+  const pct = Math.round(summary.correctCount / summary.total * 100);
+  const grade = pct >= 90 ? "Excellent / 優異" : pct >= 75 ? "Good / 良好" : pct >= 60 ? "Pass / 及格" : "Keep practicing / 再加油";
+  return (
+    <div>
+      <div className="bcg-card p-8 mb-5 text-center">
+        <div className="badge badge-gold mb-3">{topic.titleEn.toUpperCase()}</div>
+        <div className="serif font-bold text-lg mb-1">{topic.titleZh}</div>
+        <div className="serif italic text-sm opacity-70 mb-6">Your Score · 本次成績</div>
+        <div className="serif font-black" style={{fontSize:'56px',color:'var(--bcg-green)',lineHeight:1}}>
+          {summary.correctCount}<span className="opacity-50" style={{fontSize:'28px'}}>/{summary.total}</span>
+        </div>
+        <div className="serif text-2xl mt-2" style={{color:'var(--bcg-green)'}}>{pct}%</div>
+        <div className="text-xs mt-2 opacity-70">{grade}</div>
+        <div className="text-xs mt-4 opacity-60">
+          ⏱ {summary.totalTimeSec}s · 平均每題 / Avg per Q: {Math.round(summary.totalTimeSec / summary.total)}s
+        </div>
+      </div>
+
+      <div className="bcg-card p-5 mb-5">
+        <div className="serif font-bold text-lg mb-3" style={{color:'var(--bcg-green)'}}>逐題回顧 · Per-Question Review</div>
+        <div className="space-y-2">
+          {topic.questions.map((q, i) => {
+            const a = summary.answersSnap[i];
+            const correctIdx = _d(q.ans);
+            const isCorrect = a && a.chosen === correctIdx;
+            return (
+              <div key={i} className="flex items-start gap-3 py-2 border-b last:border-b-0" style={{borderColor:'var(--line)'}}>
+                <div className="serif font-bold shrink-0" style={{color: isCorrect ? 'var(--ok)' : 'var(--bad)', minWidth:'28px'}}>
+                  {isCorrect ? '✓' : '✗'} {i + 1}
+                </div>
+                <div className="flex-1 text-sm">
+                  <div>{q.qZh}</div>
+                  <div className="italic text-xs opacity-70 mt-0.5">{q.qEn}</div>
+                  {!isCorrect && (
+                    <div className="text-xs mt-1.5 p-2 rounded" style={{background:'rgba(216,195,165,.12)'}}>
+                      <span className="font-semibold">正解 / Answer:</span> {String.fromCharCode(65 + correctIdx)}. {q.optsZh[correctIdx]}
+                      <div className="italic opacity-70">{q.optsEn[correctIdx]}</div>
+                    </div>
+                  )}
+                </div>
+                <div className="text-[11px] opacity-60 shrink-0">⏱ {a?.timeSec ?? 0}s</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2 justify-center">
+        <button className="bcg-btn-ghost" onClick={onRetry}>↻ 重作 / Retry</button>
+        <button className="bcg-btn" onClick={onNext}>下一主題 / Next Topic →</button>
+        <button className="bcg-btn-ghost" onClick={onDashboard}>📊 儀表板 / Dashboard</button>
+        <button className="bcg-btn-ghost" onClick={onHome}>⌂ 首頁 / Home</button>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// Dashboard
+// ============================================================
+function Dashboard({ state, setState, setView }) {
+  const overall = useMemo(() => {
+    let totalAttempts = 0, totalCorrect = 0, totalTime = 0;
+    Object.values(state.attempts).forEach(arr => {
+      arr.forEach(a => {
+        totalAttempts++;
+        if (a.correct) totalCorrect++;
+        totalTime += a.timeSec || 0;
+      });
+    });
+    return {
+      totalAttempts, totalCorrect, totalTime,
+      accuracy: totalAttempts ? totalCorrect / totalAttempts : 0,
+      avgTime: totalAttempts ? totalTime / totalAttempts : 0,
+    };
+  }, [state.attempts]);
+
+  const perQuestion = useMemo(() => {
+    const rows = [];
+    TOPICS.forEach(topic => {
+      topic.questions.forEach((q, qi) => {
+        const arr = state.attempts[`${topic.id}:${qi}`] || [];
+        const correct = arr.filter(a => a.correct).length;
+        const avgT = arr.length ? arr.reduce((s, a) => s + a.timeSec, 0) / arr.length : 0;
+        rows.push({
+          topicId: topic.id,
+          topicLabelZh: topic.titleZh,
+          topicLabelEn: topic.titleEn,
+          qIdx: qi,
+          qLabelZh: q.qZh.slice(0, 36) + (q.qZh.length > 36 ? "…" : ""),
+          attempts: arr.length,
+          accuracy: arr.length ? correct / arr.length : 0,
+          avgTime: avgT,
+          lastCorrect: arr.length ? arr[arr.length - 1].correct : null,
+        });
+      });
+    });
+    return rows;
+  }, [state.attempts]);
+
+  const topicEvolution = useMemo(() => {
+    const map = {};
+    TOPICS.forEach(t => { map[t.id] = []; });
+    state.sessions.forEach(s => {
+      if (map[s.topicId]) {
+        map[s.topicId].push({ ts: s.ts, accuracy: s.correctCount / s.total, time: s.totalTimeSec });
+      }
+    });
+    return map;
+  }, [state.sessions]);
+
+  function exportCSV() {
+    const rows = [];
+    rows.push(["section", "field1", "field2", "field3", "field4", "field5", "field6", "field7"]);
+    rows.push(["profile", "name", state.profile.name || "", "studentId", state.profile.studentId || "", "group", state.profile.group || "", state.profile.email || ""]);
+    rows.push([]);
+    rows.push(["per_question", "topicZh", "topicEn", "qIdx", "attempts", "accuracy", "avgTimeSec", "lastCorrect"]);
+    perQuestion.forEach(r => {
+      rows.push(["per_question", r.topicLabelZh, r.topicLabelEn, r.qIdx + 1, r.attempts, r.accuracy.toFixed(3), r.avgTime.toFixed(1), r.lastCorrect === null ? "" : r.lastCorrect]);
+    });
+    rows.push([]);
+    rows.push(["session", "topicZh", "ts", "correctCount", "total", "accuracy", "totalTimeSec", ""]);
+    state.sessions.forEach(s => {
+      const tp = TOPICS.find(t => t.id === s.topicId);
+      rows.push(["session", tp?.titleZh || s.topicId, new Date(s.ts).toISOString(), s.correctCount, s.total, (s.correctCount / s.total).toFixed(3), s.totalTimeSec, ""]);
+    });
+    rows.push([]);
+    rows.push(["raw_attempt", "topicZh", "qIdx", "correct", "timeSec", "ts", "chosen", ""]);
+    Object.entries(state.attempts).forEach(([k, arr]) => {
+      const [tid, qi] = k.split(":");
+      const tp = TOPICS.find(t => t.id === tid);
+      arr.forEach(a => {
+        rows.push(["raw_attempt", tp?.titleZh || tid, Number(qi) + 1, a.correct, a.timeSec, new Date(a.ts).toISOString(), a.chosen, ""]);
+      });
+    });
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+    const safeName = sanitizeName(state.profile.name).replace(/\s+/g, '_') || "anon";
+    const safeId = sanitizeStudentId(state.profile.studentId) || "noid";
+    a.href = url;
+    a.download = `AIEA 總複習測驗${safeName}_${safeId}_${stamp}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetAll() {
+    if (confirm("確定要清除所有作答紀錄？此動作無法復原。\nClear all attempt records? This cannot be undone.")) {
+      setState(s => ({ ...s, attempts: {}, sessions: [] }));
+    }
+  }
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-3 mb-5">
+        <div className="flex-1">
+          <h2 className="h-display text-2xl">學習儀表板</h2>
+          <div className="serif italic text-sm opacity-70" style={{color:'var(--mute)'}}>Learning Dashboard</div>
+        </div>
+        <button className="bcg-btn flex items-center gap-2" onClick={exportCSV}>
+          <Icon.Download size={16} /> 匯出 CSV / Export
+        </button>
+        <button className="bcg-btn-ghost" onClick={resetAll}>清除 / Reset</button>
+      </div>
+
+      {state.profile.name && (
+        <div className="bcg-card-cream p-4 mb-5 text-sm">
+          <span className="opacity-70">作答者 / Learner：</span>
+          <span className="font-semibold">{state.profile.name}</span>
+          {state.profile.studentId && <span className="ml-3 opacity-70">ID: {state.profile.studentId}</span>}
+          {state.profile.group && <span className="ml-3 opacity-70">組別 / Group: {state.profile.group}</span>}
+          {state.profile.email && <span className="ml-3 opacity-70">{state.profile.email}</span>}
+        </div>
+      )}
+
+      {/* KPI cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <StatBox value={overall.totalAttempts} labelZh="總作答次數" labelEn="Total Attempts" />
+        <StatBox value={`${Math.round(overall.accuracy * 100)}%`} labelZh="整體正確率" labelEn="Overall Accuracy" />
+        <StatBox value={fmtTime(overall.totalTime)} labelZh="總花費時間" labelEn="Total Time" />
+        <StatBox value={`${overall.avgTime.toFixed(1)}s`} labelZh="平均每題時間" labelEn="Avg Time / Q" />
+      </div>
+
+      {/* Evolution */}
+      <div className="bcg-card p-5 mb-6">
+        <div className="serif font-bold text-lg mb-3" style={{color:'var(--bcg-green)'}}>
+          各主題正確率演進
+          <span className="serif italic font-normal text-sm opacity-70 ml-2">· Accuracy Evolution per Topic</span>
+        </div>
+        <div className="space-y-3">
+          {TOPICS.map(tp => {
+            const ev = topicEvolution[tp.id];
+            if (ev.length === 0) {
+              return (
+                <div key={tp.id} className="text-xs flex items-center gap-3 py-1">
+                  <div className="font-medium" style={{ minWidth: 160 }}>{tp.titleZh}</div>
+                  <div className="italic opacity-60">尚未測驗 / Not yet attempted</div>
+                </div>
+              );
+            }
+            return <SparkRow key={tp.id} labelZh={tp.titleZh} labelEn={tp.titleEn} points={ev} />;
+          })}
+        </div>
+      </div>
+
+      {/* Per-question table */}
+      <div className="bcg-card p-5 mb-6">
+        <div className="serif font-bold text-lg mb-3" style={{color:'var(--bcg-green)'}}>
+          各題練習紀錄
+          <span className="serif italic font-normal text-sm opacity-70 ml-2">· Per-Question Practice Record</span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="kb">
+            <thead>
+              <tr>
+                <th>主題 · Topic</th>
+                <th>#</th>
+                <th>題目 · Question</th>
+                <th>次數 · Atts</th>
+                <th>正確率 · Acc</th>
+                <th>均時 · AvgT</th>
+                <th>上次 · Last</th>
+              </tr>
+            </thead>
+            <tbody>
+              {perQuestion.map((r, i) => (
+                <tr key={i}>
+                  <td className="text-xs">{r.topicLabelZh}</td>
+                  <td>{r.qIdx + 1}</td>
+                  <td className="text-xs">{r.qLabelZh}</td>
+                  <td>{r.attempts}</td>
+                  <td>{r.attempts > 0 ? `${Math.round(r.accuracy * 100)}%` : "—"}</td>
+                  <td>{r.attempts > 0 ? `${r.avgTime.toFixed(1)}s` : "—"}</td>
+                  <td>{r.lastCorrect === null ? "—" : r.lastCorrect ? <span style={{ color: "var(--ok)" }}>✓</span> : <span style={{ color: "var(--bad)" }}>✗</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Session history */}
+      <div className="bcg-card p-5">
+        <div className="serif font-bold text-lg mb-3" style={{color:'var(--bcg-green)'}}>
+          測驗會話紀錄
+          <span className="serif italic font-normal text-sm opacity-70 ml-2">· Session History</span>
+        </div>
+        {state.sessions.length === 0 ? (
+          <div className="text-sm italic opacity-60">尚無測驗紀錄 / No sessions yet.</div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="kb">
+              <thead>
+                <tr>
+                  <th>時間 · Time</th>
+                  <th>主題 · Topic</th>
+                  <th>成績 · Score</th>
+                  <th>正確率 · Acc</th>
+                  <th>耗時 · Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...state.sessions].reverse().map((s, i) => {
+                  const tp = TOPICS.find(t => t.id === s.topicId);
+                  return (
+                    <tr key={i}>
+                      <td className="text-xs">{new Date(s.ts).toLocaleString()}</td>
+                      <td className="text-xs">{tp?.titleZh}</td>
+                      <td>{s.correctCount}/{s.total}</td>
+                      <td>{Math.round(s.correctCount / s.total * 100)}%</td>
+                      <td>{fmtTime(s.totalTimeSec)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatBox({ value, labelZh, labelEn }) {
+  return (
+    <div className="bcg-card p-4 text-center">
+      <div className="stat-num">{value}</div>
+      <div className="text-[11px] mt-1.5 leading-tight" style={{color:'var(--mute)'}}>
+        <div>{labelZh}</div>
+        <div className="italic opacity-80">{labelEn}</div>
+      </div>
+    </div>
+  );
+}
+
+function SparkRow({ labelZh, labelEn, points }) {
+  const W = 240, H = 36, PAD = 4;
+  const xs = points.map((_, i) => PAD + i * ((W - 2 * PAD) / Math.max(points.length - 1, 1)));
+  const ys = points.map(p => PAD + (1 - p.accuracy) * (H - 2 * PAD));
+  const path = points.map((_, i) => `${i === 0 ? "M" : "L"} ${xs[i].toFixed(1)} ${ys[i].toFixed(1)}`).join(" ");
+  const last = points[points.length - 1];
+  return (
+    <div className="flex items-center gap-3 text-xs flex-wrap">
+      <div style={{ minWidth: 160 }}>
+        <div className="font-medium">{labelZh}</div>
+        <div className="italic opacity-70 text-[10.5px]">{labelEn}</div>
+      </div>
+      <svg width={W} height={H} className="shrink-0">
+        <line x1={PAD} y1={H / 2} x2={W - PAD} y2={H / 2} stroke="var(--line)" strokeWidth="0.5" strokeDasharray="2 2" />
+        <path d={path} fill="none" stroke="var(--bcg-green)" strokeWidth="1.5" className="dark-stroke-gold"/>
+        {points.map((p, i) => (
+          <circle key={i} cx={xs[i]} cy={ys[i]} r="3.5" fill={p.accuracy >= 0.75 ? "var(--ok)" : p.accuracy >= 0.5 ? "var(--bcg-green)" : "var(--bad)"} />
+        ))}
+      </svg>
+      <div className="opacity-70">
+        n={points.length} · latest <span className="font-semibold">{Math.round(last.accuracy * 100)}%</span>
+      </div>
+    </div>
+  );
+}
+
+function fmtTime(s) {
+  if (s < 60) return `${Math.round(s)}s`;
+  const m = Math.floor(s / 60), ss = Math.round(s % 60);
+  return `${m}m ${ss}s`;
+}
+
+// ============================================================
+// Footer
+// ============================================================
+function Footer() {
+  return (
+    <footer className="bg-[#004030] text-[#D8C3A5] mt-auto">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="opacity-70">Version 2026.12.05 · For Educational Use Only</div>
+        <div className="flex items-center gap-4">
+          <span>Architect: <a href="https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo" target="_blank" rel="noopener" className="underline hover:text-white">Prof. Shihmin Lo</a></span>
+          <button onClick={() => window.scrollTo({top:0,behavior:'smooth'})} className="font-bold hover:text-white">Top ↑</button>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+if (!window.__BLOCKED) ReactDOM.createRoot(document.getElementById("root")).render(
+  <ErrorBoundary><App /></ErrorBoundary>
+);
+</script>
+</body>
+</html>
