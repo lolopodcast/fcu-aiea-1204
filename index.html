@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIEA · Teachers as Product Managers | 教師即產品經理</title>
+<meta name="description" content="FCU AIEA Workshop 2026-12-04: a bilingual interactive course on working with AI through MD files. Prof. Shihmin Lo.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','Noto Sans TC','sans-serif'],serif:['Merriweather','Noto Serif TC','serif']}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+<style>
+@keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.animate-fade-in{animation:fadeInUp .5s ease-out forwards}
+.perspective{perspective:1000px}.transform-style-3d{transform-style:preserve-3d}
+.backface-hidden{backface-visibility:hidden;-webkit-backface-visibility:hidden}.rotate-y-180{transform:rotateY(180deg)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}.dark ::-webkit-scrollbar-thumb{background:#475569}
+header,footer,button,[role="button"],.ui-decoration{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input[type=range]{accent-color:#004030}.dark input[type=range]{accent-color:#D8C3A5}
+</style>
+</head>
+<body class="bg-[#f4f4f4] dark:bg-[#121212] text-slate-800 dark:text-slate-200 overflow-x-hidden selection:bg-[#004030] selection:text-white dark:selection:bg-[#D8C3A5] dark:selection:text-[#004030]">
+<div id="root"><div style="padding:96px 24px;text-align:center;font-family:Georgia,serif;color:#8A6B3E">AIEA · Teachers as Product Managers · 教師即產品經理<br><small>Loading…</small></div></div>
+<script>
+window.__PREVIEW = false;
+(function(){
+  if (window.__PREVIEW) return;
+  var ALLOWED=['lolopodcast.github.io','localhost','127.0.0.1'];
+  var REDIRECT='https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo';
+  if(!ALLOWED.some(function(d){return location.hostname===d||location.hostname.endsWith('.'+d)})){
+    document.body.innerHTML='<div style="text-align:center;padding:60px;font-family:sans-serif"><h1>Access Denied</h1><p>This resource is not authorised on this domain.</p></div>';
+    setTimeout(function(){location.href=REDIRECT},3000); window.__BLOCKED=true; return;
+  }
+  if(window.self!==window.top){
+    try{window.top.location.href=window.self.location.href}
+    catch(e){document.body.innerHTML='<div style="text-align:center;padding:60px"><h1>Frame Blocked</h1><p>This content cannot be embedded.</p></div>';window.__BLOCKED=true}
+  }
+})();
+(function(){
+  window.showCopyrightToast=function(){
+    var el=document.getElementById('cp-toast');
+    if(!el){el=document.createElement('div');el.id='cp-toast';
+      el.style.cssText='position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:#004030;color:#D8C3A5;padding:10px 18px;border-radius:999px;font:600 13px Inter,sans-serif;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:opacity .3s;pointer-events:none';
+      document.body.appendChild(el)}
+    el.textContent='© Intellectual Property of Prof. Shihmin Lo';el.style.opacity='1';
+    clearTimeout(window.__cpT);window.__cpT=setTimeout(function(){el.style.opacity='0'},2000);
+  };
+  document.addEventListener('contextmenu',function(e){
+    var sel=(window.getSelection()||'').toString().trim();
+    if(sel.length>0)return true;
+    if(e.target.closest&&e.target.closest('input,textarea,select'))return true;
+    e.preventDefault();window.showCopyrightToast();
+  });
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(e.key==='F12'){e.preventDefault();window.showCopyrightToast();return}
+    if(e.ctrlKey&&k==='u'){e.preventDefault();window.showCopyrightToast();return}
+    if(e.ctrlKey&&e.shiftKey&&['i','j','c'].indexOf(k)>-1){e.preventDefault();window.showCopyrightToast();return}
+  });
+  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||(e.target.closest&&e.target.closest('svg')))e.preventDefault()});
+})();
+</script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ---------- answer obfuscation ---------- */
+const _SALT = 'AIEA1204';
+const _d = (token) => { const s = atob(token); let r = ''; for (let i = 0; i < s.length; i++) r += String.fromCharCode(s.charCodeAt(i) ^ ((i + 7) * 3 & 0xFF)); return parseInt(r.split(':')[1], 10); };
+
+/* ---------- content ---------- */
+const dict = {"zh":{"brand":"AIEA","title":"教師即產品經理","subtitle":"逢甲大學 AIEA 工作坊 2026-12-04 · 以 MD 文件為核心與 AI 協作","nav_modules":"單元目錄","nav_prev":"← 上一單元","nav_next":"下一單元 →","nav_home":"首頁","key_terms":"關鍵專有名詞","flip_prompt":"點擊翻轉","flip_status":"已讀 {read} / 已顯示 {shown} / 總計 {total}","flip_next":"下一組","flip_retry":"重新開始","audio_read":"語音導覽","audio_play":"播放","audio_pause":"暫停","audio_stop":"停止","quiz_title":"模組知識檢定","quiz_status":"答對 {correct} / 已答 {answered} / 總計 {total}","quiz_next":"下一組","quiz_retry":"重新測驗","submit":"提交答案","score":"得分","correct":"正確","incorrect":"錯誤","explanation":"解析","overview_label":"Overview 概述","highlights_label":"Highlights 重點","deep_dive_label":"Deep Dive 深入解析","wrapup_label":"Wrap-up 總結","visual_label":"本章資訊圖","visual_hint":"可在框內捲動，或開啟原尺寸圖檔。","visual_open":"開啟原尺寸圖檔 ↗","video_label":"本章影片","video_watch":"到 YouTube 觀看 ↗","video_offline":"這裡無法載入影片播放器，請點下方連結到 YouTube 觀看。","copyright_toast":"Intellectual Property of Prof. Shihmin Lo","lang_switch":"EN","theme_dark":"深色","theme_light":"淺色","analytics_title":"學習歷程分析","analytics_desc":"你的停留時間、點擊、翻轉卡與模組檢定結果只儲存在這個瀏覽器。填好基本資料即可匯出 CSV，再由你自己上傳到 Moodle。","analytics_form_title":"基本資料（匯出 CSV 用）","analytics_group":"組別","analytics_group_select":"請選擇","analytics_dept":"系級","analytics_dept_ph":"例：IBS3","analytics_id":"學號","analytics_id_ph":"例：113212599","analytics_name_en":"英文姓名","analytics_name_en_ph":"例：Shihmin Lo","analytics_name_zh":"中文姓名","analytics_name_zh_ph":"例：王阿吉","analytics_export_csv":"匯出 CSV 歷程記錄","analytics_fill_required":"請填寫完整資訊以解鎖匯出","analytics_refresh_prompt":"是否刷新紀錄儲存？","group_options":["G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12","Others"],"analytics_total_time":"總學習時間","analytics_total_clicks":"總互動點擊","analytics_overall_acc":"總體測驗答對率","analytics_card_usage":"學習卡使用率","analytics_module":"模組","analytics_time":"停留時間","analytics_clicks":"點擊次數","analytics_acc":"答對率","analytics_correct_ans_total":"答對 / 已填答 / 總題數","analytics_cards_read_total":"已讀 / 總卡數","analytics_no_data":"尚未測驗","analytics_sec":"秒","analytics_times":"次","analytics_progress_title":"整體學習進度","analytics_progress_visited":"已瀏覽","analytics_progress_not_visited":"未瀏覽","analytics_progress_quiz_done":"已測驗","analytics_wp_title":"弱點分析與複習建議","analytics_wp_incorrect":"答錯題目：","analytics_wp_goto":"→ 前往複習此模組","analytics_wp_allpass":"所有已測驗模組答對率均達 75% 以上，表現優異！","analytics_wp_none":"完成任一模組檢定後，這裡會顯示你的弱點。","analytics_wp_saved":"💾 學習歷程已自動儲存於本機瀏覽器","analytics_wp_clear":"🗑 清除歷程","analytics_wp_clear_confirm":"確定要清除所有學習歷程資料嗎？此操作無法復原。","analytics_wp_tts_intro":"以下是您的弱點分析。","analytics_wp_tts_module":"模組：{name}，答對率 {acc}%，建議複習。","analytics_wp_tts_allpass":"恭喜！所有已測驗模組答對率均達 75% 以上。","analytics_clear_yes":"確定清除","analytics_clear_no":"取消","analytics_refresh_yes":"刷新","analytics_refresh_no":"保留紀錄","analytics_export_note":"檔名與內容依目前介面語言產生。","csv_title":"教師即產品經理","csv_headers":["組別","系級","學號","英文姓名","中文姓名","模組","停留時間（秒）","點擊次數","已瀏覽","答對題數","已答題數","總題數","答對率（%）","已讀卡數","總卡數","答錯題目"],"csv_yes":"是","csv_no":"否","csv_sep":"；","colon":"：","m0_nav":"0. 執行概要","m0_title":"執行概要","m0_kicker":"逢甲大學 AIEA 工作坊 · 2026 年 12 月 4 日","m0_intro":"這個網站把一整天的大學教師工作坊，改寫成可以依自己步調學習的課程。核心想法很簡單：教師可以像產品經理與工程師合作那樣與 AI 合作——內容與判斷由你負責，製作交給 AI。工作坊示範了一套做法：先和 AI 討論、探索你的素材；再請它把討論結果寫成 Markdown（MD）文件——記錄你所知道的，就是知識庫 KB.md；說明你要做什麼，就是產品需求文件 PRD.md。你檢查並修正 MD 文件之後，才請 AI 產出成品：資訊圖、簡報、口述影片，或像本站這樣的單頁網頁。MD 文件是可以修訂、可以控管版本的規格書；成品則是最小可行產品，求可用、不求完美。各章依一個 PDCA 循環排列：先談為什麼要這樣教，再談課堂與資料如何準備，接著學習以 MD 為核心的方法本身，認識各種 AI 工具與背後的四層工程，看成品與部署，最後以兩項現場示範收尾——真實的課堂資料從收集一路走到洞見。每個模組提供兩支短片、該章資訊圖、翻轉卡與小測驗；互動實驗室讓你親手試做；學習歷程分析則在你的瀏覽器裡私下記錄進度。","m0_why":"為什麼這件事重要？","m0_why_desc":"AI 對高等教育的衝擊，就像汽車取代馬車，而且速度更快。把工作交給 AI 不是問題；問題在於交出去時，自己沒有能力開規格、做檢驗。以 MD 為核心的方法，讓教師始終是內容的作者與品質的把關者，製作則交給 AI。","m0_flow_label":"本課程的 PDCA 流程","m0_flow":["為何做","準備","輸入與處理","工具","輸出","檢核與回饋"],"m0_video_label":"從這裡開始：導論影片","m0_defs_label":"到處都會遇到的七個名詞","m0_defs":[{"k":"MD 文件","v":"與 AI 討論後整理成的純文字結構化 Markdown 文件，是輸入與輸出之間的中介。"},{"k":"KB.md","v":"知識庫：把討論過、已知的內容做系統化記錄。"},{"k":"PRD.md","v":"產品需求文件：你要做的成品的規格書。"},{"k":"Handoff.md","v":"交接檔：把討論交給另一個 AI 或新的 session 接續。"},{"k":"MVP","v":"最小可行產品：可用，但還不求完美好用。"},{"k":"Artifact 成品","v":"AI 依 MD 文件生成的東西：SVG、SPA、PWA、簡報、影片。"},{"k":"Skill","v":"已確認且會重複的工作流，存成一份可一次跑完的指令檔。"}],"m0_modules":[{"num":"01","title":"為何做：理念與目標","desc":"做中學、中間六成、EML 與三種語言、產品思維。"},{"num":"02","title":"準備","desc":"課堂環境八要素、助教即產品經理、資料治理四步驟。"},{"num":"03","title":"輸入與處理","desc":"MD 文件是中介、為什麼先寫 PRD、五步驟與一個指令範本。"},{"num":"04","title":"工具與工程","desc":"平台地圖、三步驟工作流、四層工程、自主程度與風險。"},{"num":"05","title":"輸出","desc":"SVG、SPA 與 PWA，把工作流寫成 Skill，部署與成品展示。"},{"num":"06","title":"檢核與回饋","desc":"ClassQA 即時回饋與適性口說評量，從資料到洞見。"}],"m0_stats":[{"val":"8","label":"知識庫章節"},{"val":"13","label":"口述短片"},{"val":"約 66 分","label":"總觀看時間"},{"val":"約 4.3 時","label":"背後的工作坊錄音"}],"m0_start":"開始學習 →","m1_nav":"1. 為何做：理念與目標","m1_title":"為何做：理念與目標","m1_video_titles":["U02A 為什麼（一）：做中學與中間六成","U02B 為什麼（二）：EML、三種語言與產品思維"],"m1_overview":"在談任何工具之前，工作坊先問：我們為什麼要改變教法？答案從學生出發——學習就是做中學；全班中間的六成最值得投入心力；英文是學生的學習媒介；每一項教學產出都應當成有目的的產品來設計。","m1_highlights":["做中學","PBL · TBL · SDL","形成性評量","20 / 60 / 20","察覺 → 動機 → 能力","EMI → EML","T²MI 三語教學","產品思維","Offloading 卸載思考"],"m1_p1":"大學教師有三項職責：教學、研究與服務，本工作坊聚焦在教學。第一個主張是：學習＝學＋習，學生「做」的時候學得最多。有三種實踐途徑。問題導向／專案導向學習（PBL／PjBL）以期末專案作結，而這個專案本身就是一個最小可行產品。團隊導向學習（TBL）培養合作，並搭配同儕評量。自主學習（SDL）則讓學生使用教師自己設計的數位內容，而不必依賴一般的線上課程。","m1_p2":"評量也依同樣的邏輯：形成性評量重於總結性評量，因為學習多半發生在「檢討」的時候。所以課程的每一段都安排自我評量，不必等到期中或期末。","m1_p3":"學生的投入程度大致呈 20%、60%、20% 的鐘形分布。前兩成不用多說就會自己做；後兩成暫時「無緣」，耗盡心力也幫不上忙；中間六成才是投入最有效的地方。提升他們要經過三步：察覺、動機、能力，這三步同樣適用於教授、研究人員與行政團隊。工作坊學員已有察覺與動機，這一天的設計是要增強能力。可以把教師的精力想成 token，要花在最有差別的地方。","m1_p4":"第二個理由是語言。EMI（以英文授課）很容易讓負擔全落在教師身上；EML（以英文為學習媒介）則把焦點轉到學生用英文做了什麼。講者以 T²MI 說明三語教學：學科的專業語言；人類自然語言——英文，也包括華語與台語、客語、原住民族語、手語等國家語言；以及 AI 語言，也就是如何與 AI 溝通，讓它成為夥伴。讀與聽是輸入，寫與說是輸出，所以課程刻意加入寫作與口說任務。過去要求考題、教材、課堂語言全面英文化，講者認為是「目標對、策略不對」。","m1_p5":"第三個理由是產品思維：任何產出都是產品，先確定成果（outcome）再設計產出（output），避免為產出而產出。講者在業界約十年，產品從概念、開規格、可行性分析、客戶承認走到開發；他因此把教師看成產品與專案經理，把課程看成一項數位產品。把工作卸載給 AI 本身沒有錯，關鍵在於你能不能開規格、做檢驗、確保品質。","m1_wrapup":"第二章為後面所有內容定下方向。學習發生在做的時候，所以課程圍繞專案、團隊與自主學習設計，並安排頻繁的形成性檢核。心力先投在中間六成，帶他們從察覺、動機走到能力。英文成為學生的學習媒介，AI 則是學生要學會使用的第三種語言。最後，教師扮演產品經理：先定成果再談產出，只有在仍能開規格、做檢驗時，才把工作卸載給 AI。理由清楚之後，下一章轉向準備：教室、人員與資料。","m1_terms":[{"front":"做中學","back":"學習＝學＋習。課程要讓學生動手做，而不只是聽。"},{"front":"PBL / TBL / SDL","back":"問題／專案導向、團隊導向與自主學習：做中學的三種途徑。"},{"front":"形成性評量","back":"學習過程中讓學生知道自己懂多少的檢核；比總結性考試更受重視。"},{"front":"20 / 60 / 20","back":"學生投入程度的鐘形分布；中間 60% 是主要的提升對象。"},{"front":"A → M → C","back":"察覺、動機、能力：提升任何群體的三個步驟。"},{"front":"EML","back":"以英文為學習媒介：英文是學生的學習媒介，不只是教師的授課語言。"},{"front":"T²MI","back":"三語教學：專業語言、人類自然語言與 AI 語言。"},{"front":"Offloading 卸載思考","back":"把工作交給 AI；前提是你仍能開規格並檢驗品質。"}],"m1_q":[{"q":"依 20/60/20 模型，教師多出來的心力主要該投入在哪裡？","opts":["前 20%，他們本來就會主動完成","中間 60%，可以一步步帶上來的學生","後 20%，直到全班每位學生都投入為止","三群平均分配，對每個人都公平"],"ans":"VFFeXxAWFx4XAQ==","exp":"中間六成最值得投入；前兩成本來就會做，後兩成暫時難以觸及。"},{"q":"提升一個群體的三個步驟，順序是什麼？","opts":["能力，再動機，最後察覺","動機，再能力，最後察覺","察覺，再能力，最後動機","察覺，再動機，最後能力"],"ans":"VFFeXxAWFx4XAw==","exp":"A → M → C：先察覺、再想改變、最後培養能力；學員已具備前兩項。"},{"q":"工作坊為什麼重視形成性評量甚於總結性評量？","opts":["學習多半發生在檢討與回饋的時候","EMI 課程已不允許使用總結性考試","形成性檢核比較容易用 AI 工具批改","學生比較喜歡期末一次大考定勝負"],"ans":"VFFeXxAWFx4XAA==","exp":"學生在檢討時學得最多，所以每一段都安排簡短的自我評量。"},{"q":"從 EMI 轉向 EML，改變的是什麼？","opts":["課堂上用英文取代其他所有語言","教師講課時放慢速度、講得更清楚","學生把英文當成自己的學習媒介","所有考題與教材都必須改成英文"],"ans":"VFFeXxAWFx4XAg==","exp":"EML 把焦點從教師的授課語言轉到學生用英文做了什麼；全面英文化被認為是目標對、策略不對。"},{"q":"下列哪一組是 T²MI 的三種語言？","opts":["英文、華語與台語，用於在地化的課程","專業語言、人類自然語言與 AI 語言","英文的閱讀、寫作與口說三項技能","程式語言、統計語言與學術英文"],"ans":"VFFeXxAWFx4XAQ==","exp":"T²MI 結合學科專業語言、人類自然語言與 AI 語言。"},{"q":"講者認為什麼時候把工作卸載給 AI 是可以的？","opts":["只有在任務小到無關緊要的時候","只有在學生看不出用了 AI 的時候","當 AI 做得比人工更快的時候","當你能開規格並檢驗品質的時候"],"ans":"VFFeXxAWFx4XAw==","exp":"就像科技業從規格走到產品驗證，教師仍要負責開規格與檢驗。"}],"m2_nav":"2. 準備：環境、角色與資料治理","m2_title":"準備：環境、角色與資料治理","m2_video_titles":["U03A 準備（一）：為專注而設計的教室，助教即產品經理","U03B 準備（二）：資料治理四步驟"],"m2_overview":"準備決定了你之後手上有什麼素材。本章談為專注而設計的課堂環境八要素、扮演產品經理的助教，以及在資料交給 AI 之前，保護你和學生資料的四個步驟。","m2_highlights":["專注優先","課堂環境八要素","IRS / ClassQA","助教即 PM","關閉模型訓練","本機工作資料夾","先去識別化","API key 不放前端"],"m2_p1":"AI 時代最稀缺的是學生的注意力，課堂的安排是讓全班看著同一個目標物。八個要素各有功能：實物投影機讓現場手寫板書在大教室與遠距都看得到；錄音，因為講課本身就是內容，課後可以轉成其他形式；行動喇叭與麥克風讓教師邊操作邊講；即時回饋系統（Slido、Mentimeter，現在是自製的 ClassQA）讓在英文授課中不敢開口的學生也能參與；計時器與課堂活動時程把 45 分鐘一節切成 15 分鐘的段落；Moodle 管理課程頁面、個資與成績；助教；以及附自我評量的學習教材。","m2_p2":"這八項同時也是輸入的來源：第 1 到 3 項產生講課內容，第 4 項產生學生回饋資料，第 5 到 8 項支撐課堂活動的進行。","m2_p3":"助教的角色就像產品與專案經理。助教在學期前就加入，7 月底與 8 月底各開一次會，一直參與到學期末的期末專案發表。學期分成四個季度、共 16 週。助教以團隊方式培養：大二學生可以從入門助理做起，逐步成為專員、再成為經理，而且不必先修過這門課。助教承接的工作包括同儕評量網站、課堂錄影與 EMI 成果報告。好的助教要懂三種語言：學科專業、英文與 AI。","m2_p4":"資料治理分四步。第一步，關閉模型訓練授權：ChatGPT 在 Settings → Data controls 關閉「Improve the model for everyone」；Claude 在設定 → 隱私權關閉「允許改善 AI 模型」。對話結束時點「滿意／不滿意」可能等同允許使用該段對話，在意資料就不要點。即使關閉，個人方案的對話紀錄仍可能保留約 30 天。第二步，規劃本機工作資料夾，例如 C:\\AI_Workspace，不要放在會同步到 OneDrive、Google Drive、Dropbox 的資料夾。原始敏感資料分開存放，先在本機去識別化，再只把需要的專案資料夾交給 AI。","m2_p5":"第三步，學生資料不經教師保管：自製工具讓學生自行匯出 CSV、上傳到 Moodle。第四步，保護帳號與金鑰：提醒學生，中國公司開發的 AI 平台同樣會把對話上傳到其伺服器；API key 不可寫在網頁前端，也不可推上 GitHub。另有兩個關鍵區分：本機不等於雲端，Coding Agent 要存取本機資料夾就必須使用本機版；學校層級的單一登入與資安應交給 IT／MIS，教師自製的是教學研究用的最小可行產品。","m2_wrapup":"準備有三個層次。教室圍繞專注來安排，八個要素同時為後續產生原始素材：講課錄音、手寫板書與學生回饋。人員的安排讓助教在整個學期扮演產品經理，並在團隊中成長。資料依四步治理：關閉模型訓練；在本機、不同步的資料夾中處理去識別化的資料；讓學生自行上傳 CSV，教師不保管學生紀錄；絕不外露 API key。教室、團隊與工作區都準備好之後，就可以進入工作坊的核心方法：把輸入轉成 MD 文件。","m2_terms":[{"front":"注意力 Attention","back":"AI 時代最稀缺的資源；課堂安排讓所有人聚焦在同一個目標物。"},{"front":"IRS","back":"即時回饋系統，如 Slido、Mentimeter 或 ClassQA；讓不敢開口的學生也能參與。"},{"front":"15 分鐘段落","back":"以計時器與活動時程把 45 分鐘一節切成三段 15 分鐘。"},{"front":"助教即 PM","back":"助教在學期前、中、後全程像產品與專案經理一樣管理課程。"},{"front":"模型訓練開關","back":"分享資料前，關閉 ChatGPT 的「Improve the model for everyone」或 Claude 的「允許改善 AI 模型」。"},{"front":"本機工作資料夾","back":"例如 C:\\AI_Workspace，放在本機根目錄、不同步到雲端硬碟。"},{"front":"學生自行上傳 CSV","back":"工具匯出 CSV，由學生上傳 Moodle；教師不保管學生填寫的資料。"},{"front":"本機 ≠ 雲端","back":"要讀取本機資料夾，Coding Agent 必須使用桌面版或本機版。"}],"m2_q":[{"q":"為什麼把注意力放在課堂環境的中心？","opts":["它是 AI 時代學生最稀缺的資源","它最容易用 IRS 工具測量出來","它可以取代形成性評量的需要","它讓教師完全不必使用投影片"],"ans":"VFFeXxAWFx4XAA==","exp":"八個要素的目的，是讓全班聚焦在同一個目標物。"},{"q":"哪些課堂要素主要產生講課內容這類輸入？","opts":["IRS、計時器與 Moodle 的課程頁面","助教、學習教材與計時器","實物投影機、錄音、喇叭與麥克風","Moodle、助教與自我評量教材"],"ans":"VFFeXxAWFx4XAg==","exp":"第 1 到 3 項（投影機、錄音、喇叭／麥克風）產生講課內容；IRS 產生學生回饋。"},{"q":"AI 工作資料夾應該建立在哪裡？","opts":["OneDrive 資料夾內，方便自動備份","與助教共用、雙方都可以編輯的雲端硬碟","下載資料夾中，方便隨時找到檔案","本機根目錄、不會同步到雲端的資料夾"],"ans":"VFFeXxAWFx4XAw==","exp":"像 C:\\AI_Workspace 這樣不同步的本機資料夾，讓原始資料留在你的掌控中。"},{"q":"自製工具中的學生填答，應該如何進到 Moodle？","opts":["學生自行匯出 CSV 並上傳","教師先把所有檔案收進筆電","工具把結果寄到教師的信箱","存在雲端資料庫裡保存一整學期"],"ans":"VFFeXxAWFx4XAA==","exp":"第三步：學生資料不經教師保管，教師不在本機或雲端保存。"},{"q":"下列哪一項符合工作坊對 API key 的規則？","opts":["把金鑰寫在網頁裡，學生就不必申請帳號","金鑰不放在網頁前端，也不推上 GitHub","透過公開的 repo 與助教共用同一把金鑰","每年更換金鑰，但仍放在 HTML 檔案中"],"ans":"VFFeXxAWFx4XAQ==","exp":"寫在網頁或 GitHub 上的金鑰，可能被他人複製濫用。"},{"q":"單一登入與全校資安應由誰負責？","opts":["教師，在自己做的每個 SPA 裡處理","助教，作為產品經理角色的一部分","學校的 IT 或 MIS 單位","學生，透過各自的帳號管理"],"ans":"VFFeXxAWFx4XAg==","exp":"教師自製的是教學研究用的 MVP；校級系統屬於 IT／MIS。"}],"m3_nav":"3. 輸入與處理：以 MD 文件為核心","m3_title":"輸入與處理：以 MD 文件為核心","m3_video_titles":["U04A 輸入與處理（一）：以 MD 檔為核心","U04B 輸入與處理（二）：產出好 MD 檔的五步驟"],"m3_overview":"這是工作坊的核心。輸入要事先設計，與 AI 的討論沉澱成 MD 文件，而且先寫 PRD 再做產品。五個步驟加上一個指令範本，就能把雜亂的素材變成可以檢核、可以修訂的規格書。","m3_highlights":["事先設計輸入","Content₁ → Content₂","MD 是中介","KB · PRD · Handoff","MD 給機器讀、PDF 給人讀","先寫 PRD","五個步驟","系統化 · 結構化 · 流程導向"],"m3_p1":"輸入來自許多地方：教師的手寫板書與錄音、學生拍照或用 iPad 截圖的課堂筆記、IRS 回饋，以及文獻、問卷或網路資料。研究一直都是同一套流程，用不用 AI 都一樣：搜尋、收集、清理、分析、以資訊圖表呈現，最後得到洞見——看到別人沒看到的。生成式 AI 的本質是把一種內容轉成另一種：文字、語音、影像或影片，變成網頁、工具或影片。正因如此，輸入要事先設計好，而不是在跟 AI 對話時才一句一句補。","m3_p2":"MD 文件是輸入與產品之間的中介變數，而且「超級有用」。MD 給機器讀，PDF 給人讀。","m3_p3":"不同的 MD 文件負責不同工作。KB.md 是知識庫，系統化記錄討論內容；PRD.md 是產品需求文件，也就是成品的規格書；Handoff.md 在 token 快用完時，把討論交給另一個 AI 或新的 session；Agent.md、Skill.md 與 CLAUDE.md 則記錄 Agent 設定、可重複的工作流與專案層級的指示。檔名不重要，功能才重要。MD 結構乾淨、token 效率高，而且不必自己寫，是與 AI 討論後請它整理而成。先寫 PRD 有五個理由：降低從想法直接跳到產品的風險；節省 token，前期花在好的 MD 上，後續生成就有效率；抵抗 context 壓縮——脈絡視窗快滿時 AI 會自動壓縮，常刪掉你在意的細節；版本控制，改 MD 再重新生成，例如 Agentic Commerce 的 PRD 改到 v1.6 才開始做 SPA；以及可維護，只要照顧少數幾份檔案。講者的比喻是：家人口頭交代買十樣東西，一定會買錯；寫成清單照著買就不會錯，要改也只改清單。","m3_p4":"好的 MD 文件來自五個步驟：自由探索；與 AI 討論、反覆釐清，看不懂就請它講白話、step by step；用指令範本沉澱成 MD；自己逐章比對原始資料，或在資料有三、五百筆時請第二個 AI 交叉檢核；最後把檢核結果寫回 MD，再進入生成。AI 第一次說做不到時，通常不是真的不行，請它規劃怎麼做。","m3_p5":"指令範本有兩句：「請以系統化、結構化與流程導向為原則，整理成 KB.md。若有任何疑問，請先提出與我討論確認。」系統化指元件之間會互相影響，不把主題當成獨立片段；結構化指有層級，例如總體環境 → 產業層級 → 廠商行為；流程導向補上「該如何做」：先做什麼、再做什麼。第二句的用意，是避免 AI 半懂就把整件事做完，結果你不知道它做了什麼。生成圖像時，再加上成品類型、語言（雙語，中文須用台灣繁體用語）與風格（例如直接、簡潔、清淡）。","m3_wrapup":"這套方法建立在一個決定上：在輸入與輸出之間放一份 MD 文件。輸入要事先規劃，而不是臨場補充，生成式 AI 負責把它從一種形式轉成另一種。討論沉澱成 KB.md 或 PRD.md，機器讀得有效率，你也能檢核、控管版本與維護。先寫 PRD 能降低風險、節省 token，並避免細節在 context 壓縮中遺失。五個步驟讓文件可靠：探索、討論、沉澱、檢核、修訂；資料量大時，請第二個 AI 交叉檢核。一個兩句的指令範本——系統化、結構化、流程導向，加上「有疑問先與我討論」——就完成大部分工作。接下來看承載這套方法的工具。","m3_terms":[{"front":"Content₁ → Content₂","back":"生成式 AI 把一種內容（文字、語音、影像、影片）轉成另一種（網頁、工具、影片）。"},{"front":"MD 是中介","back":"Markdown 文件位在輸入與產品之間，承載已確認的內容。"},{"front":"KB.md","back":"知識庫：與 AI 討論後的系統化紀錄。"},{"front":"Handoff.md","back":"交接檔：token 用完時，讓另一個 AI 或 session 接續工作。"},{"front":"Context 壓縮","back":"脈絡視窗快滿時，AI 會壓縮前面的內容，可能刪掉你需要的細節。"},{"front":"交叉檢核","back":"請第二個 AI 依原始資料檢查 MD 文件，資料量大時特別需要。"},{"front":"系統化","back":"元件之間會互相影響；主題不是彼此獨立的片段。"},{"front":"流程導向","back":"補上「該如何做」：先做什麼、再做什麼（What → Why → How）。"}],"m3_q":[{"q":"在這套方法中，MD 文件扮演什麼角色？","opts":["讓你完全不必再收集任何輸入","在輸入與最終產品之間擔任中介","就是課堂上給學生看的最終產品","儲存學生成績供 Moodle 課程使用"],"ans":"VFFeXxAWFx4XAQ==","exp":"MD 文件是輸入與成品之間的中介變數。"},{"q":"token 快用完時，哪一份檔案把討論交給另一個 AI？","opts":["KB.md","PRD.md","Skill.md","Handoff.md"],"ans":"VFFeXxAWFx4XAw==","exp":"Handoff.md 是交接檔，用來換平台或換 session 接續。"},{"q":"為什麼先寫 PRD 有助於對抗 context 壓縮？","opts":["重要細節留在 AI 可以重讀的檔案裡","它能讓每個模型的脈絡視窗變大","它讓 AI 不再使用先前的任何訊息","它讓 AI 可以完全跳過規格階段"],"ans":"VFFeXxAWFx4XAA==","exp":"脈絡視窗滿了 AI 會壓縮並可能刪掉細節；MD 文件把重點保留下來。"},{"q":"五個步驟中，沉澱成 MD 之後緊接著是哪一步？","opts":["直接生成成品並立即部署","用搜尋與 AI 自由探索主題","比對原始資料或請第二個 AI 檢核","把工作流寫成 Skill，供下一次直接使用"],"ans":"VFFeXxAWFx4XAg==","exp":"探索 → 討論 → 沉澱 → 檢核 → 修訂；修訂之後才生成。"},{"q":"指令範本中的「流程導向」補上了什麼？","opts":["一份格式固定的參考文獻清單","該如何做：先做什麼、再做什麼","每個主題都必須獨立成段的規則","最終成品要用的配色與字型"],"ans":"VFFeXxAWFx4XAQ==","exp":"系統化串起元件、結構化加上層級、流程導向補上步驟（What → Why → How）。"},{"q":"為什麼要加上「有任何疑問，請先提出與我討論」？","opts":["讓 AI 每次都寫出比較長的回答","讓 AI 自己決定輸出的格式","讓對話比較短、比較省費用","避免 AI 半懂就把整件事做完"],"ans":"VFFeXxAWFx4XAw==","exp":"否則 AI 可能把事情全做完，你卻不知道它做了什麼。"}],"m4_nav":"4. 工具與工程","m4_title":"工具與工程","m4_video_titles":["U05A 工具（一）：AI 平台與我的工作流程","U05B 工具（二）：四層工程與代理人自主權"],"m4_overview":"本章描繪方法背後的工具：生成式與代理式 AI 從何而來、哪些平台各做什麼、講者跨平台的三步驟工作流、從 Prompt 到 Loop 的四層工程，以及該給 Agent 多少自主。","m4_highlights":["專家系統 → Agentic AI","RAG","Chatbot · Task Agent · Coding Agent","探索 → 沉澱 → 生成","跨平台交接","Prompt → Context → Harness → Loop","Loop ＝ PDCA ＝ ReAct","Human-in-the-Loop"],"m4_p1":"技術脈絡從專家系統，到機器學習、深度學習、以 Transformer 為基礎的大型語言模型、生成式 AI，再到現在的代理式 AI。RAG（檢索增強生成）經過 chunking、embedding、indexing、reranking，以語意而非關鍵字檢索，是研究與行政知識庫的基礎。商用平台有三種型態：Chatbot 一問一答，例如 ChatGPT、Claude、Gemini 的對話，加上本身就是 RAG 的 Gemini Notebook；Task Agent 完成任務，例如 ChatGPT Work、Claude Cowork、Gemini Task；Coding Agent 寫程式並能存取本機檔案，例如 Codex、Claude Code、Antigravity 或 AI Studio。Mistral 把 Work 與 Code 合一，只分 Think 與 Fast。一般對話用較快的模型就夠了，投入程度開到最高反而可能增加幻覺。各平台介面更新頻繁，引用前請先核對最新版本。","m4_p2":"講者刻意保留人工切換平台：目的是學習過程，而不只是做出成品。","m4_p3":"個人工作流有三步：用 Google、YouTube 與 Gemini（或瀏覽器擴充功能）探索；在 ChatGPT 深入討論，直到它寫出 KB.md 或 PRD.md；交給 Claude 或 Claude Code 檢核 MD 並產出成品。Gemini 的工作品質大概像碩士班研究生；Claude 產出品質最好，但 token 消耗最快，所以簡單的工作交給前兩者。使用免費版的學生，可以請 AI 寫 Handoff.md 換平台接續；Gemini AI Studio 與 Mistral 提供免綁信用卡的 API，適合練習做 Agent。語音模式也有用：通勤時邊開車邊聊、整理想法，結束時請它總結成 KB.md，到電腦再接著做。台灣高鐵的案例走完整條鏈：提問、查資料、在 ChatGPT 產出 KB.md、用 Claude 做簡報，再用 Skill 轉成附雙語字幕的口述影片。講者很少回頭翻對話串，而是指定專案或工作資料夾，直接從裡面的 MD 文件繼續。","m4_p4":"工程分四層。Prompt Engineering 是怎麼下指令；Context Engineering 是給適合的脈絡，例如說明這是手寫稿、不同顏色代表不同主題、螢光筆框出重點；Harness Engineering 規範工具使用：開瀏覽器、讀寫資料夾、在本機執行程式；Loop Engineering 決定何時觸發、何時檢核。Loop 就是管理學的 PDCA（Plan、Do、Check、Adjust），也就是 Agent 的 ReAct（Reason、Act、Observe）。","m4_p5":"Agent 有兩種層級。自動化（Automatic）依事先指定的工作流執行，例如用 n8n 或 Dify 串接任務；自主（Autonomous）極小化人的參與、自己判斷與決定，例如替不會上網購物的母親透過 LINE 下單的 Agent。給越多自主，價值與風險都越高，所以要保留 Human-in-the-Loop，因為最後要由人負責。信任就像職務代理人，要有默契之後才能交辦複雜的事。講者的原則很精簡：能用工作流解決就不做 Agent，並遵循 MECE。代理式商務是延伸：消費者把搜尋、比較、下單、付款與售後委託給個人 AI 代理人，所以賣家要做到找得到、好選擇、好驗證、買得成。","m4_wrapup":"工具為方法服務，而不是反過來。了解技術脈絡與 RAG，就知道現在的平台能做什麼；平台地圖則說明 Chatbot、Task Agent 與 Coding Agent 各有適合的工作。三步驟工作流——探索、沉澱、生成——讓每個平台做它最擅長的事，並用 Handoff.md 在平台之間接續，人工切換是刻意保留的。四層工程——Prompt、Context、Harness、Loop——描述你給 AI 多少結構，而 Loop 就是 PDCA。最後，自主程度是價值與風險的取捨：能用工作流就不做 Agent，並保留人在迴路中。下一章看這些工具做出什麼。","m4_terms":[{"front":"RAG","back":"檢索增強生成：chunking → embedding → indexing → reranking；以語意檢索。"},{"front":"Chatbot、Task Agent 與 Coding Agent","back":"一問一答；完成任務；寫程式並存取本機檔案。"},{"front":"三步驟工作流","back":"探索（Gemini）→ 沉澱成 MD（ChatGPT）→ 生成成品（Claude）。"},{"front":"Context Engineering","back":"給 AI 需要的脈絡，例如說明手寫稿是怎麼組織的。"},{"front":"Harness Engineering","back":"規範 Agent 使用工具：瀏覽器、資料夾、在本機執行程式。"},{"front":"Loop Engineering","back":"何時觸發、何時檢核；等同 PDCA，也等同 ReAct。"},{"front":"自動化與自主","back":"依指定工作流執行，或極小化人的參與、自己判斷。"},{"front":"Human-in-the-Loop","back":"人保留在決策鏈中，因為最後要由人負責。"}],"m4_q":[{"q":"要讀寫本機資料夾裡的檔案，需要哪一種工具？","opts":["瀏覽器裡的 Chatbot","在本機執行的 Coding Agent","以 RAG 建成的筆記本","手機上以語音模式對話的助理"],"ans":"VFFeXxAWFx4XAQ==","exp":"本機不等於雲端：Coding Agent 要用桌面版或本機版才能存取本機資料夾。"},{"q":"三步驟工作流中，哪一步產出 KB.md 或 PRD.md？","opts":["探索，用搜尋與隨意提問","生成，製作成品的時候","部署，網頁上傳 GitHub 之後","沉澱，透過深入的討論"],"ans":"VFFeXxAWFx4XAw==","exp":"探索 → 沉澱（在 ChatGPT 產出 MD）→ 生成（Claude 檢核 MD 後產出）。"},{"q":"哪一層工程規範 Agent 使用工具？","opts":["Harness Engineering","Prompt Engineering","Context Engineering","Loop Engineering"],"ans":"VFFeXxAWFx4XAA==","exp":"Harness Engineering 涵蓋瀏覽器使用、資料夾存取與在本機執行程式。"},{"q":"Loop Engineering 被說成等同於哪一組概念？","opts":["RAG 與微調","MECE 與 SWOT","PDCA 與 ReAct","MVP 與 PRD"],"ans":"VFFeXxAWFx4XAg==","exp":"管理學的 Plan-Do-Check-Adjust 對應 Agent 的 Reason-Act-Observe。"},{"q":"講者的精簡原則對 Agent 怎麼說？","opts":["先做 Agent，之後再慢慢簡化","測試過後就給 Agent 完全自主","避免工作流，因為 Agent 比較彈性","能用工作流解決，就不做 Agent"],"ans":"VFFeXxAWFx4XAw==","exp":"工作流夠用就用工作流，遵循 MECE，不做不必要的 Agent。"},{"q":"自主程度提高時，為什麼要保留人在迴路中？","opts":["Agent 沒有人點擊就無法執行","最後仍要由人為結果負責","這樣 Agent 會更快產出結果","有人核准時平台收費比較低"],"ans":"VFFeXxAWFx4XAQ==","exp":"自主越高，價值與風險都越高；責任仍在人身上。"}],"m5_nav":"5. 輸出：成品、Skill 與部署","m5_title":"輸出：成品、Skill 與部署","m5_video_titles":["U06A 產出（一）：成品與 Skill","U06B 產出（二）：部署上線與成果展示"],"m5_overview":"輸出是 MD 文件變成學生能用的東西：SVG 資訊圖、單頁網頁、可安裝的網頁 App、簡報與口述影片。已確認且會重複的工作流寫成 Skill；做好的網頁部署到 GitHub Pages；成品展示則呈現一位教師做出了什麼。","m5_highlights":["SVG","SPA","PWA","簡報 → 影片 → YouTube","RWD · 雙語 · 深色模式","Skill ＝ 已確認 ＋ 會重複","GitHub Pages","前端與後端"],"m5_p1":"常見的成品有四類。SVG 是向量圖，無限縮放不失真，中英文字都正確，適合把筆記整理成資訊圖。SPA 是用瀏覽器開啟的單一網頁。PWA 是可以像 App 一樣安裝的網頁。簡報可以轉成附雙語字幕的口述影片，再上傳 YouTube；音訊也能做成 Podcast。共用的規格語彙讓需求更清楚：RWD（版面依螢幕調整）、雙語或多語、Audio Overview、深淺色主題。講者的 SPA 有固定格式：漢堡選單、中英切換、深淺色與語音導覽；執行摘要；各單元的翻轉卡與小測驗；互動實驗室；外部學習資源；以及可匯出 CSV 的學習歷程分析。本站就採用這個格式。","m5_p2":"Skill 需要兩個條件：工作流已經確認過，而且會重複發生。","m5_p3":"練習期可以一步一步問；流程熟悉之後，請 AI「把上面的過程寫成一個 Skill」，下次把素材丟進去就一次跑完。講者自己的 Skill 鏈有三個：note-to-kb 把手寫稿整理成知識庫，prd-to-slides 把 PRD 做成簡報，slides-narration-video 把簡報轉成附字幕的口述影片。本站的影片就是這條鏈的產物。","m5_p4":"網頁需要託管平台，講者使用 GitHub Pages。餐廳可以說明前端與後端：前端（UI／UX）是用餐區，給使用者用；後端是廚房——身分認證檢查誰能進來，資料庫是庫房，模型或架構是食譜與流程。許多教學工具只需要用餐區，所以不需要伺服器也能運作。","m5_p5":"成品展示包括：ClassQA，輕量後台、資料不回傳講者的課堂即時回饋工具；以自我決定論、自我效能與期望價值理論為內容的學習動機 SPA；暨大的主題課程地圖；依 PRD v1.6 做成的代理式商務 SPA；因網站安全機制調整而停止更新的 PM 職缺分析網站；「AI 與人文價值」SVG；以及高鐵獲利、CNC 手繪 3D、機械手臂、地方選舉保證金，和早期心智圖轉成雙語影片等影片。看起來再花俏，前提都是教師自己有內容，教師仍是內容的創造者。","m5_wrapup":"輸出把確認過的內容變成大家能用的東西。SVG 適合資訊圖，SPA 適合互動學習，PWA 可以安裝，簡報可以變成上 YouTube 的口述影片。RWD、雙語、深色模式這類共用語彙讓每份 PRD 更清楚。工作流一旦已確認又會重複，就寫成 Skill，讓下一次一步完成；講者從筆記到知識庫、簡報與影片的 Skill 鏈就是例子。網頁部署到 GitHub Pages，而餐廳的比喻提醒我們，許多教學工具只需要前端。成品展示五花八門，但條件從不改變：教師必須有內容。接下來是檢核：兩項使用真實資料的示範。","m5_terms":[{"front":"SVG","back":"向量圖：任何尺寸都不失真，中英文字正確。"},{"front":"SPA","back":"單頁應用程式：用瀏覽器開啟的單一網頁。"},{"front":"PWA","back":"漸進式網頁應用程式：可以像 App 一樣安裝在裝置上的網頁。"},{"front":"RWD","back":"響應式網頁設計：版面依螢幕尺寸調整。"},{"front":"Skill","back":"已確認且會重複的工作流，存成一份可一次跑完的指令檔。"},{"front":"Skill 鏈","back":"note-to-kb → prd-to-slides → slides-narration-video。"},{"front":"前端","back":"用餐區：使用者看到、操作的 UI／UX。"},{"front":"後端","back":"廚房：身分認證、資料庫（庫房）與模型或架構（食譜）。"}],"m5_q":[{"q":"哪一種成品可以像 App 一樣安裝在裝置上？","opts":["SVG","SPA","PWA","SRT"],"ans":"VFFeXxAWFx4XAg==","exp":"PWA 是可以安裝的網頁。"},{"q":"工作流要符合哪兩個條件，才值得寫成 Skill？","opts":["已經確認過，而且會重複發生","流程很長，而且用到多種 AI 工具","流程很新，還沒有人試過","時間緊迫，截止日期快到了"],"ans":"VFFeXxAWFx4XAA==","exp":"先一步步練習；確認過又會重複，才存成 Skill。"},{"q":"在餐廳的比喻中，資料庫對應到什麼？","opts":["客人坐著用餐的用餐區","食譜與烹調的流程","門口檢查誰能進來的人","廚房後面的庫房"],"ans":"VFFeXxAWFx4XAw==","exp":"前端＝用餐區；後端＝廚房，含身分認證、庫房（資料庫）與食譜（模型／架構）。"},{"q":"講者把做好的網頁部署在哪裡？","opts":["學校的 Moodle 課程頁面","GitHub Pages 這個託管平台","用 Wi-Fi 分享的個人筆電","AI 平台的對話紀錄裡"],"ans":"VFFeXxAWFx4XAQ==","exp":"網頁要部署到託管平台，講者使用 GitHub Pages。"},{"q":"講者 Skill 鏈中，哪一個把 PRD 做成簡報？","opts":["note-to-kb","kb-to-quiz","slides-narration-video","prd-to-slides"],"ans":"VFFeXxAWFx4XAw==","exp":"note-to-kb → prd-to-slides → slides-narration-video。"},{"q":"成品展示中的每一項，背後都有什麼前提？","opts":["教師自己一開始就有內容","網頁使用付費的 AI 訂閱","工具把資料存在中央伺服器","專案在一天之內就完成"],"ans":"VFFeXxAWFx4XAA==","exp":"成品看起來很花俏，但教師仍是內容的創造者。"}],"m6_nav":"6. 檢核與回饋：兩項現場示範","m6_title":"檢核與回饋：兩項現場示範","m6_video_titles":["U07A 示範一：ClassQA 即時回饋，從資料到洞察","U07B 示範二：用 AI 做的適應式口說測驗"],"m6_overview":"兩項現場示範讓 PDCA 循環完整。兩者走同一個循環：收資料、清資料、分析、寫成 MD、交叉檢核、資訊圖表化、得到洞見，再回饋到下一步。評量工具本身也是從 PRD 開始的產品。","m6_highlights":["共用的循環","ClassQA（IRS）","刻意保留髒資料","保守判讀","理解與能力的落差","適性口說評量","只評內容、不評發音","用 PRD 複製工具"],"m6_p1":"示範一使用講者自製的即時回饋系統 ClassQA。教室設定為記名並允許匯出 CSV，學員加入後回答三題，每題都由講者先示範一則：對第一節課內容的理解程度（1–5）、對 AI 工具使用能力的自我評估（1–5），以及擁有幾個付費 AI 帳戶（0 到 5 個以上）。11:32 匯出 CSV，交給 ChatGPT，用「系統化、結構化、流程導向」並「有疑問先討論」的指令分析。AI 主動提問釐清後寫成 MD，再由 Claude 交叉檢核並修訂，最後生成 SVG 資訊圖。髒資料正是教材：回錯討論串、重複作答、只回數字，示範了 AI 如何辨識問題並提出疑問。無法回頭詢問填答者時，要決定採保守或寬鬆的判讀，並清楚標註依據，就像處理問卷資料一樣。","m6_p2":"結果來自 65 筆貼文、20 個暱稱（排除講者）。內容理解平均 4.71（17 筆），工具能力 4.20（15 筆），付費帳戶至少 3.71（14 筆）。","m6_p3":"15 組配對中，6 人「理解 ＞ 能力」、7 人同分、2 人「理解 ＜ 能力」。有 3 人各擁有 4 個付費帳戶，工具能力卻自評 3 分：帳戶多不等於會用。洞見是：理解高，操作有落差。下一節宜讓大家做同一項短任務，觀察實際卡點，再示範並重做：確認理解 → 觀察操作 → 驗證輸出 → 示範與再做。同一份 MD 交給 ChatGPT 和 Claude 生成的 SVG 品質不同；可以把較好的版本拿回去，請前一個 AI 說明差異並重做。身分問題維持保守處理：兩個相近的暱稱是否為同一人無法得知，因此分開計算。","m6_p4":"示範二是適性口說評量。學生以口說回答 PRD 理解題，只評內容與概念、不評發音，藉此強化「說」這項輸出能力。教師在後台以學號與姓名產生學習代碼、下載對照表並設定開放時段。學生輸入代碼，選擇題目語言，聽題目朗讀與倒數提示音，測試麥克風，然後回答五題、分三級，答得好就升級。結束後存成 PDF 或 CSV，上傳 Moodle。每人有三次機會、以最後一次為準；網頁免後端，部署在 GitHub Pages。","m6_p5":"講者現場受測，最終達到進階層級，進階三題平均 67.3（70、50、82）。第 4 題只得 50 分，因為忽略了網站服務條款與 robots.txt 的合規性。他的反思很簡單：「我有學到東西」——分數是照出自己程度的鏡子，這正是形成性評量的用意。最後，講者請 AI 看這個網頁，模仿做一個包含學生端與教師後台的版本，並先寫 PRD.md、有疑問先提出。結果是一份 PRD v1.0，列出五個待確認事項：適性判斷方式、後端架構、評分方式、身分驗證與重錄規則。拿到 PRD 仍要逐章檢查，再決定修改或開發。","m6_wrapup":"兩項示範走的是同一個讓 PDCA 完整的循環：收資料、清資料、用好的指令分析、寫成 MD、請第二個 AI 交叉檢核、資訊圖表化、得到洞見，並用在下一堂課。ClassQA 說明髒資料是教學機會，而清楚標註的保守判斷讓分析保持誠實；它的洞見——理解高、操作較弱——改變了下一節的安排。適性口說評量則展示了形成性評量：分數是鏡子，不是目標。而且因為這個測驗本身就是從 PRD 做出來的，任何教師都可以請 AI 為類似工具起草 PRD，讀過、修正之後再開發。這又回到了循環的起點。","m6_terms":[{"front":"共用的循環","back":"收資料 → 清資料 → 分析 → MD → 交叉檢核 → 資訊圖表化 → 洞見 → 回饋。"},{"front":"髒資料","back":"回錯討論串、重複作答、只回數字；用來示範 AI 如何辨識並詢問問題。"},{"front":"保守判讀","back":"無法詢問填答者時，選擇並標註審慎的解讀，就像處理問卷資料。"},{"front":"理解與能力的落差","back":"ClassQA 洞見：理解平均 4.71、工具能力 4.20；帳戶多 ≠ 會用。"},{"front":"下一節課的設計","back":"確認理解 → 觀察操作 → 驗證輸出 → 示範與再做。"},{"front":"適性口說評量","back":"五題口說、三個層級；答得好就升級；只評內容。"},{"front":"分數是鏡子","back":"分數顯示你到什麼程度，這是形成性評量的用意，而不是目標。"},{"front":"附待確認事項的 PRD v1.0","back":"AI 的初稿列出五項在複製工具前要先確認的決定。"}],"m6_q":[{"q":"ClassQA 的分析得到什麼結論？","opts":["理解程度高，但實際操作有落差","付費帳戶多，預示工具能力強","多數學員幾乎不懂第一節的內容","工具能力的自評高於理解程度"],"ans":"VFFeXxAWFx4XAA==","exp":"理解平均 4.71、工具能力 4.20；三位擁有 4 個付費帳戶的人自評能力 3 分。"},{"q":"兩個可能是同一人的相近暱稱，如何處理？","opts":["合併計算，因為很可能是同一人","刪除，連同他們的所有回答","分開計算，並標註這是保守判斷","請 AI 自行判斷後直接採用"],"ans":"VFFeXxAWFx4XAg==","exp":"無法得知是否同一人，所以維持審慎判讀並加註說明。"},{"q":"適性口說評量評的是什麼？","opts":["英語口說的發音與流暢度","口說回答中的內容與概念","與母語者相比的說話速度","書面逐字稿中的文法正確性"],"ans":"VFFeXxAWFx4XAQ==","exp":"只評內容與概念，不評發音。"},{"q":"口說評量以哪一次作答為準？","opts":["三次中最好的一次","所有作答的平均","只看第一次","最後一次"],"ans":"VFFeXxAWFx4XAw==","exp":"每人在開放時段內有三次機會，以最後一次為準。"},{"q":"講者的第 4 題為什麼只得 50 分？","opts":["他用中文而不是英文回答","倒數結束前他來不及說完","他忽略了服務條款與 robots.txt 合規","他在測驗一開始時就選錯了自己應答的層級"],"ans":"VFFeXxAWFx4XAg==","exp":"這一題忽略了網站服務條款與 robots.txt。"},{"q":"AI 為複製的工具起草 PRD 之後，應該怎麼做？","opts":["逐章閱讀，再決定修改或開發","立刻開發，因為 AI 已經決定了","公開 PRD 讓學生留言提供意見","刪掉待確認事項以保持簡單"],"ans":"VFFeXxAWFx4XAA==","exp":"PRD v1.0 列出五個待確認事項；要先逐章對照需求再決定。"}],"mlab_nav":"7. 互動實驗室","mlab_title":"互動實驗室","mlab_desc":"親手試試關鍵概念：用工作坊的範本組出指令、評估 AI Agent 該有多少自主、檢查你的資料治理、探索 ClassQA 的真實結果，並判斷一個工作流是否該寫成 Skill。你輸入的內容不會離開這個網頁。","mlab_labs":[{"title":"指令產生器：系統化 · 結構化 · 流程導向","desc":"選擇素材、要產出的 MD 文件與成品，複製一段現成的兩句式指令。"},{"title":"Agent 自主程度與風險評估器","desc":"依五個因素評估任務，看看適合工作流、受監督的 Agent，還是自主 Agent。"},{"title":"資料治理自我檢核","desc":"勾選四個步驟中你已經做到的事，看看還缺什麼。"},{"title":"ClassQA 資料探索","desc":"看工作坊的真實分布，以及理解與能力之間的落差。"},{"title":"該寫成 Skill 嗎？","desc":"兩個問題決定一個工作流現在是否該寫成 Skill。"}],"lab_copy":"複製指令","lab_copied":"已複製 ✓","lab_copy_fail":"請選取文字後自行複製。","pb_material":"1. 你的素材","pb_material_opts":["講課錄音逐字稿","手寫筆記（掃描檔）","ClassQA／IRS 匯出檔（CSV）","調查或問卷資料","文獻與網路資料"],"pb_md":"2. 要產出的 MD 文件","pb_md_opts":["KB.md（知識庫）","PRD.md（產品需求文件）","Handoff.md（交接檔）"],"pb_art":"3. 之後要做的成品","pb_art_opts":["直式 SVG 資訊圖","雙語 SPA","附英文講稿的簡報","測驗網頁"],"pb_ctx":"4. 補充脈絡（Context Engineering）","pb_ctx_opts":["筆記中不同顏色代表不同主題","螢光筆框出的是重點","主題之間可能是原因與做法的關係","有些資料重複或回錯討論串"],"pb_style":"5. 語言與風格","pb_style_opts":["雙語，中文使用台灣繁體用語","直接、簡潔、清淡","英文採英式拼寫"],"pb_output":"你的指令","pb_inc_pattern":"加入三項原則","pb_inc_discuss":"加入「先與我討論」","pb_warn":"少了這些，AI 只能自己猜。複製前請把它們打開。","pb_tpl_1":"附件是我的{material}。","pb_tpl_2":"請以系統化、結構化與流程導向為原則，整理成 {md}。","pb_tpl_2b":"請整理成 {md}。","pb_tpl_ctx":"脈絡說明：{ctx}。","pb_tpl_art":"之後我會用這份文件製作{art}。","pb_tpl_style":"要求：{style}。","pb_tpl_end":"若有任何疑問，請先提出與我討論確認，再撰寫文件。","pb_score":"範本檢核","pb_checks":["系統化","結構化","流程導向","先討論","已給脈絡"],"ar_task":"要自動化的任務","ar_presets":["整理並重新命名課程資料夾的檔案","回覆學生詢問截止日期的郵件","批改簡短的文字作答","透過 LINE 替母親訂購生活用品"],"ar_factors":[{"k":"可逆性","lo":"容易復原","hi":"無法復原"},{"k":"資料敏感度","lo":"公開資料","hi":"個資或成績"},{"k":"金錢或對外行動","lo":"沒有","hi":"會替我付款或寄出"},{"k":"工作流清晰度","lo":"步驟明確","hi":"需要判斷"},{"k":"目前建立的信任","lo":"長期可靠","hi":"全新的"}],"ar_result":"建議層級","ar_levels":[{"name":"工作流（自動化）","text":"指定好的工作流就夠了。用 n8n 或 Dify 這類工具串接步驟，定期檢查產出。"},{"name":"受監督的 Agent","text":"讓 Agent 規劃與執行，但在每個有風險的步驟停下來請你核准。保留人在迴路中。"},{"name":"暫時維持人工","text":"風險大於價值。在建立信任與明確規則之前，自己做或請 AI 一步步協助。"}],"ar_note":"講者的原則：能用工作流解決，就不做 Agent。","ar_risk":"風險分數","ar_custom":"或描述你自己的任務","dg_steps":[{"title":"第一步 · 關閉模型訓練","items":["ChatGPT：「Improve the model for everyone」已關閉","Claude：「允許改善 AI 模型」已關閉","含敏感資料的對話，我不點滿意或不滿意"]},{"title":"第二步 · 本機工作資料夾","items":["我的 AI 工作區是不同步的本機資料夾","原始敏感資料先在本機去識別化","每項任務只讓 AI 存取一個專案資料夾"]},{"title":"第三步 · 學生資料","items":["學生自行匯出 CSV 並上傳 Moodle","我不在本機或雲端保留學生填答的副本"]},{"title":"第四步 · 帳號與金鑰","items":["已提醒學生哪些平台會上傳他們的資料","網頁與 GitHub 上沒有任何 API key"]}],"dg_score":"已涵蓋","dg_missing":"尚待完成","dg_all":"四個步驟都已涵蓋，你的資料治理做得很好。","cq_q":["Q1 對第一節內容的理解（1–5）","Q2 AI 工具能力自評（1–5）","Q3 付費 AI 帳戶（個數）"],"cq_n":"筆數","cq_mean":"平均","cq_median":"中位數","cq_lower":"（下限）","cq_pairs":"15 組配對：理解與能力的比較","cq_pair_labels":["理解 ＞ 能力","同分","理解 ＜ 能力"],"cq_insight":"洞見：理解高，操作有落差。下一節：確認理解 → 觀察操作 → 驗證輸出 → 示範與再做。","cq_note":"只呈現去識別化的統計，不顯示暱稱。來源：KB 7.1。","cq_people":"人","cq_score":"分數","sk_q1":"這個工作流你已經跑過，並確認可行了嗎？","sk_q2":"之後還會用新的素材反覆執行嗎？","sk_yes":"是","sk_no":"還沒","sk_results":{"yy":"寫成 Skill。請 AI「把上面的過程寫成一個 Skill」，下次把素材丟進去就一次跑完。","yn":"保留 MD 文件與指令即可。只做一次的工作不需要 Skill。","ny":"先一步一步練習，一次問一個問題，直到工作流確認可行。","nn":"直接和 AI 一步步完成即可，不需要 Skill。"},"mres_nav":"8. 外部學習資源","mres_title":"外部學習資源與知識地圖","mres_desc":"完整影片系列、講者自己的工具、知識庫給機器讀的那一層，以及來源清單，全部集中在這裡。","mres_playlist":"YouTube 播放清單：FCU AIEA Workshop 2026-12-04","mres_playlist_desc":"13 支口述影片依序排列，提供英文與繁體中文字幕。","mres_videos_label":"13 支影片","mres_tools_label":"講者的工具與網頁","mres_links":[{"label":"適性口說評量","url":"https://lolopodcast.github.io/speaking-test/","desc":"示範二：以口說回答 PRD 理解題，只評內容。"},{"label":"駱世民教授 · 教師頁面","url":"https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo","desc":"國立暨南國際大學國際企業學系。"}],"mres_showcase_label":"工作坊展示的成品（KB 6.4）","mres_showcase":["ClassQA 即時回饋系統（輕量後台）","學習動機 SPA（自我決定論、自我效能、期望價值）","暨大主題課程地圖","依 PRD v1.6 做成的代理式商務 SPA","PM 職缺分析網站（已停止更新）","SVG：AI 與人文價值","影片：高鐵獲利、CNC 手繪 3D、機械手臂、選舉保證金"],"mres_map_label":"知識地圖（KB 第 8 章）","mres_map_desc":"第 8 章是寫給機器讀的：以標籤與關係串起工作坊的每個概念。下方資訊圖畫出這個網路。","mres_tags_label":"標籤","mres_rel_label":"主要關係","mres_relations":["以學生為本位 → 做中學 → PBL | TBL | SDL","中間 60% → 察覺 → 動機 → 能力","原始內容 → 與 AI 討論 → MD 文件","MD 文件 → 第二個 AI → 交叉檢核 → 修訂後的 MD","先寫 PRD → token 效率 | 版本控制 | 可維護","context 壓縮 → 細節遺失 → 需要 MD 文件","Loop Engineering ＝ PDCA ＝ ReAct","自主 → 風險 → Human-in-the-Loop","已確認＋會重複的工作流 → Skill → 成品 → GitHub Pages","ClassQA 資料 → 理解與能力的落差 → 下一節課的設計"],"mres_sources_label":"來源清單","mres_sources":[{"k":"R2–R5","v":"四段工作坊錄音，約 4.3 小時，經自動轉錄，引用其意旨。"},{"k":"N1–N3","v":"三頁課堂手寫筆記。"},{"k":"Q","v":"ClassQA 匯出檔、分析 MD 與資訊圖；已用原始 CSV 驗算。"},{"k":"S","v":"適性口說評量的 PRD 與講者本人的作答。"}],"mres_notes_label":"註記與使用限制","mres_notes":["平台名稱與功能依 2026 年 12 月 4 日當天畫面記錄，引用前請核對最新版本。","不公開暱稱、作答代碼與 session ID，只呈現統計結果。","無法辨識的逐字稿段落已移除並標示，其意旨依前後文保留。"],"mres_quiz":"總複習測驗（P5）","mres_quiz_desc":"涵蓋第 2–7 章、共 33 題的獨立回顧，與各模組小測驗不重複。","date":"Version 2026.12.05","copyright":"For Educational Use Only","architect_label":"Architect:","architect_name":"Prof. Shihmin Lo","architect_url":"https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo","kb_version":"Based on KB v1.2"},"en":{"brand":"AIEA","title":"Teachers as Product Managers","subtitle":"FCU AIEA Workshop 2026-12-04 · Working with AI through the MD file","nav_modules":"Modules","nav_prev":"← Previous","nav_next":"Next →","nav_home":"Home","key_terms":"Key Terms","flip_prompt":"Click to flip","flip_status":"Read {read} / Shown {shown} / Total {total}","flip_next":"Next","flip_retry":"Restart","audio_read":"Audio guide","audio_play":"Play","audio_pause":"Pause","audio_stop":"Stop","quiz_title":"Module Check","quiz_status":"Correct {correct} / Answered {answered} / Total {total}","quiz_next":"Next","quiz_retry":"Retry","submit":"Submit","score":"Score","correct":"Correct","incorrect":"Incorrect","explanation":"Explanation","overview_label":"Overview","highlights_label":"Highlights","deep_dive_label":"Deep Dive","wrapup_label":"Wrap-up","visual_label":"Chapter Infographic","visual_hint":"Scroll inside the frame, or open the full-size image.","visual_open":"Open full-size image ↗","video_label":"Videos for this chapter","video_watch":"Watch on YouTube ↗","video_offline":"The video player cannot load here. Use the link below to watch it on YouTube.","copyright_toast":"Intellectual Property of Prof. Shihmin Lo","lang_switch":"中文","theme_dark":"Dark","theme_light":"Light","analytics_title":"Learning Analytics","analytics_desc":"Your time, clicks, flashcards and module checks are saved in this browser only. Fill in your details to export a CSV record and upload it to Moodle yourself.","analytics_form_title":"Your details (for the CSV file)","analytics_group":"Group","analytics_group_select":"Select","analytics_dept":"Department & year","analytics_dept_ph":"e.g. IBS3","analytics_id":"Student ID","analytics_id_ph":"e.g. 113212599","analytics_name_en":"Name (English)","analytics_name_en_ph":"e.g. Shihmin Lo","analytics_name_zh":"Name (Chinese)","analytics_name_zh_ph":"e.g. 王阿吉","analytics_export_csv":"Export CSV record","analytics_fill_required":"Fill in every field to unlock the export","analytics_refresh_prompt":"Refresh saved records?","group_options":["G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12","Others"],"analytics_total_time":"Total learning time","analytics_total_clicks":"Total clicks","analytics_overall_acc":"Overall check accuracy","analytics_card_usage":"Flashcard Usage","analytics_module":"Module","analytics_time":"Time","analytics_clicks":"Clicks","analytics_acc":"Accuracy","analytics_correct_ans_total":"Correct / Answered / Total","analytics_cards_read_total":"Read / Total","analytics_no_data":"Not yet taken","analytics_sec":"s","analytics_times":"","analytics_progress_title":"Overall progress","analytics_progress_visited":"Visited","analytics_progress_not_visited":"Not visited","analytics_progress_quiz_done":"Checked","analytics_wp_title":"Weak points & review suggestions","analytics_wp_incorrect":"Questions answered wrongly:","analytics_wp_goto":"→ Review this module","analytics_wp_allpass":"Every module you have checked is at 75% or above. Well done!","analytics_wp_none":"Take a module check to see your weak points here.","analytics_wp_saved":"💾 Saved automatically in this browser","analytics_wp_clear":"🗑 Clear history","analytics_wp_clear_confirm":"Clear all learning history? This cannot be undone.","analytics_wp_tts_intro":"Here is your weak-point analysis.","analytics_wp_tts_module":"Module: {name}, accuracy {acc} per cent. Review suggested.","analytics_wp_tts_allpass":"Congratulations! Every module you have checked is at 75 per cent or above.","analytics_clear_yes":"Yes, clear everything","analytics_clear_no":"Cancel","analytics_refresh_yes":"Refresh","analytics_refresh_no":"Keep my records","analytics_export_note":"The file name and contents follow the current interface language.","csv_title":"Teachers as Product Managers","csv_headers":["Group","Department","Student ID","Name (EN)","Name (ZH)","Module","Time (s)","Clicks","Visited","Quiz Correct","Quiz Answered","Quiz Total","Accuracy (%)","Cards Read","Cards Total","Wrong Questions"],"csv_yes":"Y","csv_no":"N","csv_sep":" | ","colon":": ","m0_nav":"0. Executive Summary","m0_title":"Executive Summary","m0_kicker":"FCU AIEA Workshop · 4 December 2026 · Feng Chia University","m0_intro":"This site turns a full-day workshop for university teachers into a course you can take at your own pace. The idea behind it is simple: a teacher can work with AI the way a product manager works with engineers. You bring the content and the judgement; AI does the building. The workshop showed one method for doing this well. First you talk with AI to explore your material. Then you ask it to write everything down as a Markdown (MD) file: a knowledge base (KB.md) for what you know, or a product requirement document (PRD.md) for what you want built. You check the MD file, correct it, and only then ask AI to produce the artifact: an infographic, a slide deck, a narrated video, or a single-page web app like this one. The MD file is the specification you can revise and version; the artifact is a minimum viable product that is useful, not perfect. The chapters follow one PDCA cycle. We begin with why we teach this way, move to how a classroom and its data are prepared, learn the MD-centred method itself, map the AI tools and the four layers of engineering behind them, look at outputs and deployment, and finish with two live demonstrations in which real classroom data went all the way from collection to insight. Each module gives you two short videos, the chapter infographic, flashcards and a quick check. The lab lets you try the key ideas yourself, and the analytics page keeps a private record of your progress. If you only have a few minutes, start with the introduction video and the overview infographic below, then jump to whichever chapter matches your next teaching task.","m0_why":"Why does this matter?","m0_why_desc":"AI is changing higher education the way the car replaced the horse-drawn carriage, only faster. Handing work to AI is not the problem. The problem is handing it over without being able to write the specification and check the result. The MD-centred method keeps the teacher as the author of the content and the owner of quality, while AI takes on the building.","m0_flow_label":"The PDCA flow of this course","m0_flow":["Why","Prepare","Input → Process","Tools","Output","Check & Adjust"],"m0_video_label":"Start here: the introduction video","m0_defs_label":"Seven words you will meet everywhere","m0_defs":[{"k":"MD file","v":"A plain-text, structured Markdown file written with AI after discussion; the mediator between input and output."},{"k":"KB.md","v":"Knowledge base: the systematic record of what you discussed and know."},{"k":"PRD.md","v":"Product requirement document: the specification of the artifact you want built."},{"k":"Handoff.md","v":"A hand-over file that carries a discussion to another AI or a new session."},{"k":"MVP","v":"Minimum viable product: usable, though not yet polished."},{"k":"Artifact","v":"What AI generates from the MD file: SVG, SPA, PWA, slides, video."},{"k":"Skill","v":"A confirmed, repeated workflow saved as one instruction file that runs in a single pass."}],"m0_modules":[{"num":"01","title":"Why: Philosophy & Goals","desc":"Learning by doing, the middle 60%, EML and three languages, product thinking."},{"num":"02","title":"Prepare","desc":"Eight classroom elements, the TA as product manager, four steps of data governance."},{"num":"03","title":"Input → Process","desc":"The MD file as mediator, why the PRD comes first, five steps and one prompt pattern."},{"num":"04","title":"Tools & Engineering","desc":"Platform map, a three-step workflow, four layers of engineering, autonomy and risk."},{"num":"05","title":"Output","desc":"SVG, SPA and PWA, turning workflows into Skills, deployment and a showcase."},{"num":"06","title":"Check & Adjust","desc":"ClassQA instant feedback and an adaptive speaking test, from data to insight."}],"m0_stats":[{"val":"8","label":"Knowledge-base chapters"},{"val":"13","label":"Short narrated videos"},{"val":"≈66 min","label":"Total viewing time"},{"val":"≈4.3 h","label":"Workshop recordings behind it"}],"m0_start":"Start learning →","m1_nav":"1. Why: Philosophy & Goals","m1_title":"Why: Philosophy & Goals","m1_video_titles":["U02A Why (1): Learning by Doing and the Middle 60%","U02B Why (2): EML, Three Languages and Product Thinking"],"m1_overview":"Before any tool, the workshop asks why we teach differently at all. The answer starts with students: learning means learning by doing, the class has a middle 60% worth most of our energy, English is the students' medium of learning, and every teaching output should be treated as a product with a purpose.","m1_highlights":["Learning by doing","PBL · TBL · SDL","Formative assessment","20 / 60 / 20","Awareness → Motivation → Capability","EMI → EML","T²MI: three languages","Product thinking","Offloading"],"m1_p1":"A university teacher has three duties: teaching, research and service. The workshop focuses on teaching, and its first claim is that learning is two things at once: learning and practising. Students learn most when they do. Three routes put this into practice. Problem- and project-based learning (PBL/PjBL) ends with a term project that is itself a minimum viable product. Team-based learning (TBL) builds collaboration and peer review. Self-directed learning (SDL) lets students study digital content that the teacher designs, instead of relying on generic online courses.","m1_p2":"Assessment follows the same logic. Formative assessment matters more than summative assessment, because most learning happens during review. So every section of a course gets its own short self-check, instead of waiting for the midterm or the final.","m1_p3":"Student engagement roughly follows a bell curve of 20%, 60% and 20%. The top fifth will do the work without being asked. The bottom fifth may be out of reach for now, and exhausting yourself on them helps no one. The middle 60% is where effort pays off. Lifting them takes three steps: awareness, then motivation, then capability. The same three steps apply to professors, researchers and administrative teams. Workshop participants already had awareness and motivation; the day was designed to build capability. Think of a teacher's energy as tokens: spend them where they make the most difference.","m1_p4":"Language is the second reason. EMI, English as a medium of instruction, easily puts the whole burden on the teacher. EML, English as the medium of learning, shifts attention to what students do in English. The speaker frames this as T²MI, teaching with three languages: the professional language of a discipline, human natural languages (English, but also Mandarin and the national languages such as Taiwanese, Hakka, Indigenous languages and sign language), and the language of AI, meaning how we talk with AI so that it becomes a partner. Reading and listening are input; writing and speaking are output, so courses deliberately add writing and speaking tasks.","m1_p5":"The third reason is product thinking. Every output is a product: decide the outcome first, then design the output, so that nothing is produced for its own sake. From about ten years in industry, where products moved from concept to specification, feasibility, customer approval and development, the speaker sees the teacher as a product and project manager, and the course as a digital product. Offloading work to AI is not wrong in itself. What matters is whether you can write the specification, inspect the result and guarantee quality.","m1_wrapup":"Chapter two sets the direction for everything that follows. Learning happens by doing, so courses are built around projects, teams and self-directed study, with frequent formative checks. Effort goes first to the middle 60%, moving them from awareness through motivation to capability. English becomes the students' medium of learning, and AI becomes the third language they learn to use. Finally, the teacher acts as a product manager: outcomes before outputs, and offloading to AI only when you can still write the specification and check the quality. In practice, this means asking two questions before any new activity or tool: what will students do, and what outcome is it for? With these reasons in place, the next chapter turns to preparation: the classroom, the people and the data.","m1_terms":[{"front":"Learning by doing","back":"Learning = learn + practise. Courses are designed so that students do something, not only listen."},{"front":"PBL / TBL / SDL","back":"Problem/project-based, team-based and self-directed learning: three routes to learning by doing."},{"front":"Formative assessment","back":"Checks during learning that show students how much they understand; valued above summative tests."},{"front":"20 / 60 / 20","back":"The bell-shaped spread of engagement. The middle 60% is the main group to lift."},{"front":"A → M → C","back":"Awareness, then motivation, then capability: the three steps for lifting any group."},{"front":"EML","back":"English as the Medium of Learning: English is the students' learning medium, not only the teacher's."},{"front":"T²MI","back":"Teaching with three languages: professional language, human natural language and AI language."},{"front":"Offloading","back":"Handing work to AI. Acceptable when you can still write the specification and verify quality."}],"m1_q":[{"q":"In the 20/60/20 model, where should a teacher spend most of the extra effort?","opts":["On the top 20%, who already work without being asked","On the middle 60%, who can be lifted step by step","On the bottom 20%, until every student is engaged","Equally across all three groups, to be fair to everyone"],"ans":"VFFeXxAWFx4XAQ==","exp":"The middle 60% is where effort pays off; the top fifth works anyway and the bottom fifth may be out of reach for now."},{"q":"What is the order of the three steps used to lift a group?","opts":["Capability, then motivation, then awareness","Motivation, then capability, then awareness","Awareness, then capability, then motivation","Awareness, then motivation, then capability"],"ans":"VFFeXxAWFx4XAw==","exp":"A → M → C: people first notice, then want to change, then build the ability. Workshop participants already had the first two."},{"q":"Why does the workshop prefer formative to summative assessment?","opts":["Most learning happens during review and feedback","Summative tests are no longer allowed in EMI courses","Formative checks are easier to grade with AI tools","Students prefer a single large test at the end"],"ans":"VFFeXxAWFx4XAA==","exp":"Learning happens most when students review, so short self-checks are placed in every section."},{"q":"What does the shift from EMI to EML change?","opts":["English replaces every other language used in class","The teacher lectures more slowly and clearly","Students use English as their medium of learning","All exams and materials must be in English"],"ans":"VFFeXxAWFx4XAg==","exp":"EML moves attention from the teacher's language to what students do in English; full English-only policies are called the right goal with the wrong strategy."},{"q":"Which set lists the three languages of T²MI?","opts":["English, Mandarin and Taiwanese for local classes","Professional, human natural and AI language","Reading, writing and speaking skills in English","Programming, statistics and academic English"],"ans":"VFFeXxAWFx4XAQ==","exp":"T²MI combines a discipline's professional language, human natural languages and the language of AI."},{"q":"When is offloading work to AI acceptable, according to the speaker?","opts":["Only when the task is too small to matter","Only when students cannot tell that AI was used at all","When AI is faster than doing it by hand","When you can specify the work and check its quality"],"ans":"VFFeXxAWFx4XAw==","exp":"Like a technology firm moving from specification to product verification, the teacher must still specify and inspect."}],"m2_nav":"2. Prepare: Environment, Roles & Data","m2_title":"Prepare: Environment, Roles & Data","m2_video_titles":["U03A Prepare (1): Classroom for Attention, TA as Product Manager","U03B Prepare (2): Data Governance in Four Steps"],"m2_overview":"Preparation decides what you will have to work with later. This chapter covers the eight elements of a classroom designed for attention, the teaching assistant as a product manager, and four steps that keep your data and your students' data safe before any of it reaches an AI.","m2_highlights":["Attention first","Eight classroom elements","IRS / ClassQA","TA as PM","Turn off model training","Local workspace","De-identify first","No API keys in the front end"],"m2_p1":"In the age of AI the scarcest resource is students' attention. The classroom is set up so the whole class looks at the same thing. Eight elements do this: a desktop document camera for live handwriting that both a large room and remote students can see; a recorder, because the lecture itself is content that can later become other formats; a mobile speaker and microphone so the teacher can talk while operating; an instant response system (Slido, Mentimeter, and now the self-built ClassQA) so students who hesitate to speak in an English-medium class can still take part; a timer and activity schedule that cut a 45-minute period into 15-minute segments; Moodle for course pages, personal data and grades; a TA; and learning materials with self-checks.","m2_p2":"These eight are also the sources of input. Elements one to three produce lecture content, element four produces student feedback data, and five to eight keep classroom activities running.","m2_p3":"The teaching assistant works like a product and project manager. The TA joins before the semester, with meetings at the end of July and the end of August, and stays to the end, when term projects are presented. The semester runs in four quarters over sixteen weeks. TAs grow as a team: second-year students can start as entry-level assistants and become specialists and then managers, even without having taken the course. They take on work such as the peer-review website, class recording and EMI reports. A good TA speaks the three languages: the discipline, English and AI.","m2_p4":"Data governance comes in four steps. First, turn off model training: in ChatGPT, Settings, Data controls, switch off Improve the model for everyone; in Claude, Settings, Privacy, switch off the option to help improve the model. Rating a conversation as good or bad can count as permission to use it, so leave it alone if the data matters. Even with training off, personal-plan conversations may be kept for about thirty days. Second, plan a local workspace such as C:\\AI_Workspace, not inside folders that sync to OneDrive, Google Drive or Dropbox. Keep raw sensitive data apart, de-identify it locally, and give AI only the project folder it needs.","m2_p5":"Third, student data should not pass through the teacher: self-built tools let students export a CSV and upload it to Moodle themselves. Fourth, protect accounts and keys: remind students that platforms developed by Chinese companies also upload conversations to their servers, and never put an API key in a web page's front end or push it to GitHub. Two distinctions help. Local is not cloud: a coding agent needs its desktop version to reach local folders. And school-level systems such as single sign-on and security belong to IT; a teacher builds minimum viable products for teaching and research.","m2_wrapup":"Preparation has three layers. The room is arranged around attention, with eight elements that also generate the raw material for later: lecture recordings, handwritten notes and student feedback. People are organised so that a TA works as a product manager across the whole semester and grows within a team. Data is governed in four steps: turn off model training, work in a local, non-synced folder with de-identified data, keep student records out of the teacher's hands by letting students upload their own CSV files, and never expose API keys. With a prepared room, team and workspace, you are ready for the method at the centre of the workshop: turning input into MD files. Good preparation also means fewer surprises later, because the material you collect is already organised, de-identified and stored where only you and your AI project can reach it.","m2_terms":[{"front":"Attention","back":"The scarcest resource in the AI era; the classroom is arranged so everyone focuses on the same target."},{"front":"IRS","back":"Instant response system such as Slido, Mentimeter or ClassQA; lets hesitant students take part."},{"front":"15-minute segments","back":"A 45-minute period is cut into three 15-minute parts with a timer and activity schedule."},{"front":"TA as PM","back":"The teaching assistant manages the course like a product and project manager, before, during and after the semester."},{"front":"Model-training switch","back":"Turn off 'Improve the model for everyone' (ChatGPT) or 'help improve the model' (Claude) before sharing data."},{"front":"Local workspace","back":"A root folder such as C:\\AI_Workspace that does not sync to cloud drives."},{"front":"Students upload their own CSV","back":"Tools export a CSV that students upload to Moodle; the teacher does not keep their entries."},{"front":"Local ≠ cloud","back":"To read local folders, a coding agent must run as a desktop or local version."}],"m2_q":[{"q":"Why is attention placed at the centre of the classroom environment?","opts":["It is the scarcest resource for students in the AI era","It is the easiest thing to measure with any IRS tool in class","It replaces the need for formative assessment","It lets the teacher avoid using any slides at all"],"ans":"VFFeXxAWFx4XAA==","exp":"The eight elements exist so the whole class focuses on the same target."},{"q":"Which classroom elements mainly produce lecture content as input?","opts":["IRS, timer and Moodle course page","TA, learning materials and the timer","Document camera, recorder, speaker and microphone","Moodle, the TA and the self-check learning materials"],"ans":"VFFeXxAWFx4XAg==","exp":"Elements one to three (camera, recorder, speaker/microphone) produce lecture content; the IRS produces student feedback."},{"q":"Where should your AI workspace folder be created?","opts":["Inside a OneDrive folder so it is backed up","In a shared Google Drive folder that the TA can also edit","In the Downloads folder for quick access","In a local root folder that does not sync to the cloud"],"ans":"VFFeXxAWFx4XAw==","exp":"A local, non-synced folder such as C:\\AI_Workspace keeps raw data under your control."},{"q":"How should student entries from a self-built tool reach Moodle?","opts":["Students export a CSV and upload it themselves","The teacher collects every file on a laptop first","The tool sends results to the teacher's e-mail","A cloud database stores them for the whole term"],"ans":"VFFeXxAWFx4XAA==","exp":"Step 3: student data does not pass through the teacher, who keeps none of it locally or in the cloud."},{"q":"Which statement about API keys follows the workshop's rule?","opts":["Put the key in the page so students need no account","Keep keys out of the front end and out of GitHub","Share one key with the TA through a public repository","Rotate keys yearly but keep them inside the HTML file"],"ans":"VFFeXxAWFx4XAQ==","exp":"An API key in a web page or on GitHub can be copied and misused."},{"q":"Who should handle single sign-on and campus-wide security?","opts":["The teacher, inside each SPA they build","The TA, as part of the product role","The school's IT or MIS department","The students, through their own accounts"],"ans":"VFFeXxAWFx4XAg==","exp":"Teachers build MVPs for teaching and research; institutional systems belong to IT/MIS."}],"m3_nav":"3. Input → Process: The MD-Centred Method","m3_title":"Input → Process: The MD-Centred Method","m3_video_titles":["U04A Input → Process (1): The MD File at the Centre","U04B Input → Process (2): Five Steps to a Good MD File"],"m3_overview":"This is the heart of the workshop. Input is designed in advance, the discussion with AI is captured in MD files, and the PRD comes before any product. Five steps and one prompt pattern turn messy material into a specification you can check and revise.","m3_highlights":["Design input in advance","Content₁ → Content₂","MD as mediator","KB · PRD · Handoff","MD for machines, PDF for people","PRD first","Five steps","Systematic · structured · process-oriented"],"m3_p1":"Input comes from many places: the teacher's handwriting and recordings, students' in-class notes photographed or captured on an iPad, IRS feedback, and literature, surveys or web data. Research has always followed the same pipeline, with or without AI: search, collection, cleansing, analysis, presentation as an infographic, and finally insight, which means seeing what others have missed. Generative AI turns one kind of content into another: text, speech, images or video become a web page, a tool or a video. Because of this, input has to be designed beforehand rather than added sentence by sentence during a chat.","m3_p2":"The MD file is the mediating variable between input and product, and it is extremely useful. MD is for machines, PDF is for people.","m3_p3":"Several MD files do different jobs. KB.md is the knowledge base, the systematic record of a discussion. PRD.md is the product requirement document, the specification of an artifact. Handoff.md passes a discussion to another AI or a new session when tokens run low. Agent.md, Skill.md and CLAUDE.md hold agent settings, repeatable workflows and project-level instructions. The file name matters less than the function. MD is clean and token-efficient, and you do not write it yourself: you discuss with AI and ask it to write the file. There are five reasons to write a PRD first. It lowers the risk of jumping from idea to product. It saves tokens, because effort spent on a good MD makes generation efficient. It resists context compression, which silently drops details when the context window fills. It gives version control: change the MD and regenerate, as with an Agentic Commerce PRD revised to v1.6 before any SPA was built. And it is maintainable, since only a few files need care. The speaker's analogy: a spoken list of ten things to buy goes wrong; a written list does not, and you only change the list.","m3_p4":"A good MD file comes from five steps: explore freely; discuss and clarify with AI, asking for plain language and step-by-step explanations; consolidate the discussion into MD with a prompt pattern; check it chapter by chapter against the sources, or ask a second AI to cross-check when there are hundreds of records; and revise the MD before generating anything. When AI first says it cannot do something, ask it to plan how it could.","m3_p5":"The prompt pattern has two sentences: please organise this into KB.md on systematic, structured and process-oriented principles; if anything is unclear, raise it and discuss it with me first. Systematic means parts affect one another rather than standing alone. Structured means levels, for example from the macro environment to the industry to firm behaviour. Process-oriented adds how: what to do first and what next. The second sentence stops AI from half-understanding and finishing the job anyway. For images, add the artifact type, the languages (bilingual, with Taiwan Traditional Chinese terms) and a style such as direct, concise and light.","m3_wrapup":"The method rests on one decision: put an MD file between input and output. Input is planned rather than improvised, and generative AI converts it from one form to another. The discussion is consolidated into KB.md or PRD.md, which machines read efficiently and which you can check, version and maintain. Writing the PRD first lowers risk, saves tokens and protects details from context compression. Five steps make the file reliable: explore, discuss, consolidate, check and revise, with a second AI as a cross-checker for larger datasets. One two-sentence prompt pattern, systematic, structured and process-oriented, plus discuss with me first, does most of the work. Remember that the MD file is never finished once and for all: when content changes, you change the file first and regenerate. Next we look at the tools that carry this method.","m3_terms":[{"front":"Content₁ → Content₂","back":"Generative AI converts one form of content (text, speech, image, video) into another (web page, tool, video)."},{"front":"MD as mediator","back":"The Markdown file sits between input and product and carries the agreed content."},{"front":"KB.md","back":"Knowledge base: the systematic record of a discussion with AI."},{"front":"Handoff.md","back":"Hand-over file that lets another AI or session continue the work when tokens run out."},{"front":"Context compression","back":"When the context window fills, AI compresses earlier text and may drop the details you need."},{"front":"Cross-validation","back":"Asking a second AI to check an MD file against the sources, especially for large datasets."},{"front":"Systematic","back":"Parts influence one another; topics are not isolated fragments."},{"front":"Process-oriented","back":"Adds the how: what to do first, what next (What → Why → How)."}],"m3_q":[{"q":"What role does the MD file play in this method?","opts":["It replaces the need to collect any input at all","It mediates between input and the final product","It is the final product shown to students in class","It stores student grades for the Moodle course page"],"ans":"VFFeXxAWFx4XAQ==","exp":"The MD file is the mediating variable between input and artifact."},{"q":"Which file carries a discussion to another AI when tokens run low?","opts":["KB.md","PRD.md","Skill.md","Handoff.md"],"ans":"VFFeXxAWFx4XAw==","exp":"Handoff.md is the hand-over file for continuing on another platform or session."},{"q":"Why does writing a PRD first help against context compression?","opts":["The key details stay safe in a file AI can reread","It makes the context window larger for every model","It stops the AI from using any earlier messages","It lets the AI skip the specification stage entirely"],"ans":"VFFeXxAWFx4XAA==","exp":"When the window fills, AI compresses and may drop details; the MD file keeps them."},{"q":"In the five steps, what comes straight after consolidating into MD?","opts":["Generating the artifact and deploying it straight away","Exploring the topic freely with search and AI","Checking it against the sources or with a second AI","Turning the workflow into a Skill for next time"],"ans":"VFFeXxAWFx4XAg==","exp":"Explore → discuss → consolidate → check → revise; generation follows only after revision."},{"q":"What does 'process-oriented' add to the prompt pattern?","opts":["A list of references in a fixed citation style","The how: what to do first and what comes next","A rule that every topic must stand on its own","A colour palette and fonts for the final product"],"ans":"VFFeXxAWFx4XAQ==","exp":"Systematic links the parts, structured adds levels, process-oriented adds the steps (What → Why → How)."},{"q":"Why add 'raise any questions and discuss them with me first'?","opts":["To make the AI write a longer answer each time","To let the AI choose the output format by itself","To keep the conversation shorter and the cost lower too","To stop AI finishing the job on half an understanding"],"ans":"VFFeXxAWFx4XAw==","exp":"Otherwise AI may complete everything and you will not know what it did."}],"m4_nav":"4. Tools & Engineering","m4_title":"Tools & Engineering","m4_video_titles":["U05A Tools (1): AI Platforms and My Workflow","U05B Tools (2): Four Layers of Engineering and Agent Autonomy"],"m4_overview":"This chapter maps the tools behind the method: where generative and agentic AI come from, which platforms do what, the speaker's three-step workflow across platforms, the four layers of engineering from prompt to loop, and how much autonomy to give an agent.","m4_highlights":["Expert systems → Agentic AI","RAG","Chatbot · Task Agent · Coding Agent","Explore → Consolidate → Generate","Handoff across platforms","Prompt → Context → Harness → Loop","Loop = PDCA = ReAct","Human-in-the-loop"],"m4_p1":"The lineage runs from expert systems to machine learning, deep learning, large language models built on the Transformer, generative AI and now agentic AI. Retrieval-augmented generation (RAG) follows chunking, embedding, indexing and reranking, and retrieves by meaning rather than keywords; it is the basis of knowledge bases for research and administration. Commercial platforms come in three forms. A chatbot answers questions: ChatGPT, Claude or Gemini chat, plus Gemini Notebook, which is itself RAG. A task agent completes tasks: ChatGPT Work, Claude Cowork, Gemini Task. A coding agent writes code and can reach local files: Codex, Claude Code, Antigravity or AI Studio. Mistral merges work and code and only asks you to choose Think or Fast. For ordinary conversations a faster model is enough, and maximum effort can even add hallucinations. Platforms change often, so check the current version before quoting any of this.","m4_p2":"The speaker deliberately keeps a human switch between platforms. The goal is the learning process, not only the product.","m4_p3":"The personal workflow has three steps. Explore with Google, YouTube and Gemini or a browser extension. Consolidate in ChatGPT, discussing in depth until it writes KB.md or PRD.md. Generate with Claude or Claude Code, which checks the MD and builds the artifact. Gemini works roughly like a master's student; Claude gives the best output but uses tokens fastest, so simpler work goes to the first two. Students on free plans can ask for a Handoff.md and continue on another platform; Gemini AI Studio and Mistral offer APIs without a credit card for practising with agents. Voice mode helps too: talk through ideas while commuting, then ask for a summary as KB.md and continue at the desk. A Taiwan High Speed Rail case showed the whole chain: question, data, KB.md in ChatGPT, slides in Claude, then a Skill that produced a narrated video with bilingual subtitles. Rather than searching old threads, the speaker points AI at a project or work folder and continues from the MD files there.","m4_p4":"Engineering has four layers. Prompt engineering is how you phrase instructions. Context engineering gives the right background, such as explaining that a scan is handwritten, that colours mark topics and that highlighted boxes are key points. Harness engineering governs tool use: opening a browser, reading and writing folders, running programs locally. Loop engineering decides when to trigger and when to check. The loop is the same as management's PDCA (plan, do, check, adjust) and an agent's ReAct (reason, act, observe).","m4_p5":"Agents come in two levels. Automatic agents follow a specified workflow, for example tasks chained in n8n or Dify. Autonomous agents minimise human involvement and decide for themselves, such as an agent that orders through LINE for a parent who cannot shop online. More autonomy brings more value and more risk, so keep a human in the loop, because a person is responsible in the end. Trust grows as it does with a deputy at work. The speaker's rule is minimalist: if a workflow can solve it, do not build an agent, and follow MECE. Agentic commerce extends the idea: shoppers delegate search, comparison, ordering, payment and after-sales to their own AI agents, so sellers must be findable, easy to choose, easy to verify and easy to buy from.","m4_wrapup":"Tools serve the method, not the other way round. Knowing the lineage and RAG explains what today's platforms can do; the platform map shows that chatbots, task agents and coding agents suit different jobs. The three-step workflow, explore, consolidate, generate, puts each platform where it is strongest and uses Handoff.md to move between them, with the human switch kept on purpose. Four layers of engineering, prompt, context, harness and loop, describe how much structure you give AI, and the loop is simply PDCA. Finally, autonomy is a trade-off between value and risk: prefer a workflow to an agent, and keep a human in the loop. Whatever the platform, the MD file stays the common thread, so changing tools never means starting again. The next chapter shows what these tools produce.","m4_terms":[{"front":"RAG","back":"Retrieval-augmented generation: chunking → embedding → indexing → reranking; retrieves by meaning."},{"front":"Chatbot vs task agent vs coding agent","back":"Answer questions; complete tasks; write code and reach local files."},{"front":"Three-step workflow","back":"Explore (Gemini) → consolidate into MD (ChatGPT) → generate the artifact (Claude)."},{"front":"Context engineering","back":"Giving AI the background it needs, such as how a handwritten scan is organised."},{"front":"Harness engineering","back":"Rules for an agent's tool use: browser, folders, running programs locally."},{"front":"Loop engineering","back":"When to trigger and when to check; equal to PDCA and to ReAct."},{"front":"Automatic vs autonomous","back":"Follows a specified workflow vs decides for itself with minimal human involvement."},{"front":"Human-in-the-loop","back":"A person stays in the decision chain because a person is responsible in the end."}],"m4_q":[{"q":"Which type of tool is needed to read and write files in a local folder?","opts":["A chatbot in the browser","A coding agent running locally","A notebook built on RAG","A voice-mode assistant on a phone"],"ans":"VFFeXxAWFx4XAQ==","exp":"Local is not cloud: a coding agent needs its desktop or local version to reach local folders."},{"q":"In the three-step workflow, which step produces KB.md or PRD.md?","opts":["Explore, through search and quick questions","Generate, when the artifact is being built","Deploy, after the page goes to GitHub","Consolidate, through in-depth discussion"],"ans":"VFFeXxAWFx4XAw==","exp":"Explore → consolidate (MD in ChatGPT) → generate (Claude checks the MD and builds)."},{"q":"Which layer of engineering governs an agent's use of tools?","opts":["Harness engineering","Prompt engineering","Context engineering","Loop engineering"],"ans":"VFFeXxAWFx4XAA==","exp":"Harness engineering covers browser use, folder access and running programs locally."},{"q":"Loop engineering is described as equivalent to which pair?","opts":["RAG and fine-tuning","MECE and SWOT","PDCA and ReAct","MVP and PRD"],"ans":"VFFeXxAWFx4XAg==","exp":"Plan-Do-Check-Adjust in management matches Reason-Act-Observe in agents."},{"q":"What does the speaker's minimalist rule say about agents?","opts":["Build an agent first, then simplify it later","Give agents full autonomy once they are tested","Avoid workflows, because agents are always more flexible","If a workflow can solve it, do not build an agent"],"ans":"VFFeXxAWFx4XAw==","exp":"Use workflows where they suffice, follow MECE, and avoid unnecessary agents."},{"q":"Why keep a human in the loop as autonomy grows?","opts":["Agents cannot run without a person clicking","A person remains responsible for the outcome","It makes the agent produce results more quickly","Platforms charge less when a human approves"],"ans":"VFFeXxAWFx4XAQ==","exp":"More autonomy means more value and more risk; responsibility stays with people."}],"m5_nav":"5. Output: Artifacts, Skills & Deployment","m5_title":"Output: Artifacts, Skills & Deployment","m5_video_titles":["U06A Output (1): Artifacts and Skills","U06B Output (2): Deployment and Showcase"],"m5_overview":"Outputs are where the MD file becomes something students can use: SVG infographics, single-page apps, installable web apps, slides and narrated videos. Repeated, confirmed workflows become Skills, finished pages are deployed to GitHub Pages, and a showcase shows what one teacher has built.","m5_highlights":["SVG","SPA","PWA","Slides → video → YouTube","RWD · bilingual · dark mode","Skill = confirmed + repeated","GitHub Pages","Front end vs back end"],"m5_p1":"Four kinds of artifact recur. An SVG is a vector graphic that scales without blurring and renders Chinese and English correctly, ideal for turning notes into an infographic. An SPA is a single page opened in a browser. A PWA is a web page that can be installed like an app. Slides can become a narrated video with bilingual subtitles and then go to YouTube; audio can become a podcast. A shared vocabulary makes specifications easier: RWD (the layout adapts to the screen), bilingual or multilingual, audio overview, light and dark themes. The speaker's SPAs share a fixed format: hamburger menu, language switch, theme switch and audio guide; an executive summary; modules with flashcards and quick checks; an interactive lab; external resources; and learning analytics with CSV export. This site follows that format.","m5_p2":"A Skill needs two conditions: the workflow has been confirmed, and it will be repeated.","m5_p3":"While you are practising, ask step by step. Once the process is familiar, ask AI to write the process you just went through as a Skill, and next time drop the material in and let it run in one pass. The speaker's own chain has three Skills: note-to-kb turns handwritten notes into a knowledge base, prd-to-slides turns a PRD into slides, and slides-narration-video turns slides into a narrated video with subtitles. The videos on this site came out of that chain.","m5_p4":"A web page needs a hosting platform; the speaker uses GitHub Pages. A restaurant explains front end and back end. The front end, the UI and UX, is the dining room where customers sit. The back end is the kitchen: authentication checks who comes in, the database is the storeroom, and the model or framework is the recipe and process. Many teaching tools need only a dining room, which is why they can run without a server.","m5_p5":"The showcase includes ClassQA, a classroom response tool with a light back end that does not send data to the speaker; an SPA on student motivation drawing on self-determination theory, self-efficacy and expectancy-value theory; a themed course map for National Chi Nan University; an agentic commerce SPA built from PRD v1.6; a PM job-analysis website, no longer updated after a site's security change; an SVG on AI and human values; and videos on high-speed-rail profits, hand-drawn 3D for CNC, robot arms, local election deposits and an early mind map turned into a bilingual video. However polished they look, every one depends on the teacher having content. The teacher remains the creator.","m5_wrapup":"Outputs turn agreed content into things people use. SVG suits infographics, SPAs suit interactive learning, PWAs can be installed, and slides can become narrated videos for YouTube. A shared vocabulary such as RWD, bilingual and dark mode makes each PRD clearer. When a workflow is both confirmed and repeated, turn it into a Skill so the next run takes one step; the speaker's chain from notes to KB, slides and video is an example. Pages are deployed to GitHub Pages, and the restaurant picture reminds you that many teaching tools need only a front end. The showcase is varied, but the condition never changes: the teacher must have the content. Every artifact on this site, from infographics to videos, was built this way from one knowledge base and one PRD. Next comes the check: two demonstrations with real data.","m5_terms":[{"front":"SVG","back":"Scalable vector graphic: no blurring at any size, correct Chinese and English text."},{"front":"SPA","back":"Single-page application: one web page opened in a browser."},{"front":"PWA","back":"Progressive web app: a web page that can be installed on a device like an app."},{"front":"RWD","back":"Responsive web design: the layout adapts to the screen size."},{"front":"Skill","back":"A workflow that is confirmed and repeated, saved as one instruction file that runs in a single pass."},{"front":"Skill chain","back":"note-to-kb → prd-to-slides → slides-narration-video."},{"front":"Front end","back":"The dining room: the UI/UX that users see and touch."},{"front":"Back end","back":"The kitchen: authentication, database (storeroom) and model or framework (recipe)."}],"m5_q":[{"q":"Which artifact can be installed on a device like an app?","opts":["SVG","SPA","PWA","SRT"],"ans":"VFFeXxAWFx4XAg==","exp":"A progressive web app is a web page that can be installed."},{"q":"Which two conditions make a workflow worth turning into a Skill?","opts":["It is confirmed and it will be repeated","It is long and it uses several AI tools","It is new and nobody has tried it yet","It is urgent and the deadline is close"],"ans":"VFFeXxAWFx4XAA==","exp":"Practise step by step first; once confirmed and repeated, save it as a Skill."},{"q":"In the restaurant analogy, what does the database correspond to?","opts":["The dining room where customers sit","The recipe and the cooking process","The doorman who checks who comes in","The storeroom behind the kitchen"],"ans":"VFFeXxAWFx4XAw==","exp":"Front end = dining room; back end = kitchen, with authentication, the storeroom (database) and recipes (model/framework)."},{"q":"Where does the speaker deploy finished web pages?","opts":["On the school's Moodle course page","On GitHub Pages as a hosting platform","On a personal laptop shared over Wi-Fi","Inside the AI platform's chat history"],"ans":"VFFeXxAWFx4XAQ==","exp":"Pages are deployed to a hosting platform; the speaker uses GitHub Pages."},{"q":"Which Skill in the speaker's chain turns a PRD into a slide deck?","opts":["note-to-kb","kb-to-quiz","slides-narration-video","prd-to-slides"],"ans":"VFFeXxAWFx4XAw==","exp":"note-to-kb → prd-to-slides → slides-narration-video."},{"q":"What condition lies behind every item in the showcase?","opts":["The teacher has the content to begin with","The page uses a paid AI subscription","The tool stores data on a central server","The project was built in a single day"],"ans":"VFFeXxAWFx4XAA==","exp":"The artifacts look polished, but the teacher remains the creator of the content."}],"m6_nav":"6. Check & Adjust: Two Live Demos","m6_title":"Check & Adjust: Two Live Demos","m6_video_titles":["U07A Demo 1: ClassQA Instant Feedback, from Data to Insight","U07B Demo 2: An Adaptive Speaking Test Built with AI"],"m6_overview":"Two live demonstrations close the PDCA cycle. Both follow one loop: collect, clean, analyse, write MD, cross-check, visualise, find the insight and feed it into the next step. The assessment tools themselves are products that started from a PRD.","m6_highlights":["One shared loop","ClassQA (IRS)","Messy data on purpose","Conservative reading","Understanding vs capability","Adaptive speaking test","Content, not pronunciation","Copy a tool with a PRD"],"m6_p1":"Demonstration one used ClassQA, the speaker's instant response system. A class room was set up with names recorded and CSV export allowed. Participants joined and answered three questions, each modelled first by the speaker: how well they understood the first session (1–5), how they rated their own ability with AI tools (1–5), and how many paid AI accounts they had (0 to 5 or more). The CSV was exported at 11:32 and analysed in ChatGPT with the systematic, structured, process-oriented prompt and the request to discuss questions first. AI asked clarifying questions, wrote the MD, Claude cross-checked and revised it, and an SVG infographic followed. The messy parts were the lesson: replies in the wrong thread, duplicates and bare numbers show how AI can spot problems and ask about them. When you cannot ask the respondents, choose a conservative or a lenient reading and label it, just as with survey data.","m6_p2":"Results came from 65 posts and 20 nicknames, excluding the speaker. Understanding averaged 4.71 (17 answers), tool ability 4.20 (15), and paid accounts at least 3.71 (14).","m6_p3":"Of 15 matched pairs, six people rated understanding above ability, seven gave equal scores and two rated ability higher. Three people with four paid accounts each rated their ability at 3: owning accounts is not the same as using them well. The insight is that understanding was high but practice lagged. The next session should observe everyone doing the same short task, find the real sticking points, then demonstrate and redo: confirm understanding, observe operation, verify output, demonstrate and repeat. The same MD given to ChatGPT and Claude produced SVGs of different quality; you can take the better version back to the first AI and ask it to explain the difference and try again. Identity questions stayed conservative: whether two similar nicknames were one person could not be known, so they were counted separately.","m6_p4":"Demonstration two was an adaptive speaking test. Students answer questions about a PRD aloud, and only content and concepts are scored, never pronunciation, which strengthens speaking as an output skill. The teacher creates learning codes from student numbers and names, downloads the lookup table and sets an open window. Students enter a code, choose the question language, hear the question read aloud with a countdown tone, test the microphone, and answer five questions across three levels, moving up when they answer well. They save a PDF or CSV and upload it to Moodle. Each student gets three attempts and the last one counts; the page has no back end and runs on GitHub Pages.","m6_p5":"The speaker took the test live and reached the advanced level, averaging 67.3 across the three advanced questions (70, 50 and 82). Question four scored 50 because it overlooked a website's terms of service and robots.txt. His reflection was simply that he had learned something: the score is a mirror of where you are, which is the point of formative assessment. Finally, the speaker asked AI to look at the page, imitate it with both a student side and a teacher back end, and write PRD.md first, raising questions before building. The result was PRD v1.0 with five open questions: how to judge level, back-end architecture, scoring, identity checks and re-recording rules. A PRD still has to be read chapter by chapter before you decide to revise or build.","m6_wrapup":"Both demonstrations run the same loop that closes the PDCA cycle: collect data, clean it, analyse it with a good prompt, write an MD file, cross-check with a second AI, visualise, draw an insight and use it in the next class. ClassQA showed that messy data is a teaching opportunity and that labelled, conservative decisions keep analysis honest; its insight, high understanding but weaker practice, changed the plan for the next session. The adaptive speaking test showed formative assessment at work: scores as a mirror rather than a target. And because the test itself was built from a PRD, any teacher can ask AI to draft a PRD for a similar tool, then read and refine it before building. That brings us back to the start of the cycle, ready to prepare the next class with better evidence.","m6_terms":[{"front":"The shared loop","back":"Collect → clean → analyse → MD → cross-check → visualise → insight → feed back."},{"front":"Messy data","back":"Wrong-thread replies, duplicates and bare numbers; used to show how AI spots and asks about problems."},{"front":"Conservative reading","back":"When respondents cannot be asked, choose and label a cautious interpretation, as with survey data."},{"front":"Understanding vs capability gap","back":"ClassQA insight: understanding averaged 4.71, tool ability 4.20; accounts owned ≠ skill."},{"front":"Next-class design","back":"Confirm understanding → observe operation → verify output → demonstrate and redo."},{"front":"Adaptive speaking test","back":"Five spoken questions over three levels; moves up when answers are good; scores content only."},{"front":"Score as a mirror","back":"The score shows where you are, the purpose of formative assessment, rather than a target."},{"front":"PRD v1.0 with open questions","back":"AI's first draft listed five decisions to confirm before building a copy of the tool."}],"m6_q":[{"q":"What did the ClassQA analysis conclude?","opts":["Understanding was high but hands-on practice lagged","Paid AI accounts predicted strong tool ability","Most participants understood little of the first session","Tool ability was rated higher than understanding"],"ans":"VFFeXxAWFx4XAA==","exp":"Understanding averaged 4.71 and tool ability 4.20; three people with four paid accounts rated ability at 3."},{"q":"How were two similar nicknames that might be one person handled?","opts":["Merged, because they were probably the very same person","Deleted, together with all of their answers","Counted separately as a labelled conservative choice","Guessed by asking the AI to decide alone"],"ans":"VFFeXxAWFx4XAg==","exp":"Whether they were one person could not be known, so the cautious reading was kept and noted."},{"q":"What does the adaptive speaking test score?","opts":["Pronunciation and fluency of spoken English","Content and concepts in the spoken answers","Speaking speed compared with a native model","Grammar accuracy in a written transcript"],"ans":"VFFeXxAWFx4XAQ==","exp":"Only content and concepts are assessed, never pronunciation."},{"q":"Which attempt counts in the speaking test?","opts":["The best of the three attempts","The average of all attempts","The first attempt only","The last attempt"],"ans":"VFFeXxAWFx4XAw==","exp":"Each student has three attempts within the open window, and the last one counts."},{"q":"Why did the speaker's fourth answer score only 50?","opts":["He answered in Chinese instead of English","He ran out of time before the countdown ended","He missed terms of service and robots.txt compliance","He chose the wrong level right at the start of the test"],"ans":"VFFeXxAWFx4XAg==","exp":"The answer overlooked the website's terms of service and robots.txt."},{"q":"What should you do after AI drafts a PRD for a copied tool?","opts":["Read it chapter by chapter, then revise or build","Start building at once, since AI has decided","Publish the PRD so students can comment on it","Delete the open questions to keep it simple"],"ans":"VFFeXxAWFx4XAA==","exp":"PRD v1.0 listed five open questions; check each chapter against your needs before deciding."}],"mlab_nav":"7. Interactive Lab","mlab_title":"Interactive Lab","mlab_desc":"Try the key ideas yourself. Build a prompt with the workshop's pattern, rate how much autonomy an AI agent should have, check your data governance, explore the real ClassQA results, and decide whether a workflow deserves a Skill. Nothing you enter leaves this page.","mlab_labs":[{"title":"Prompt builder: systematic · structured · process-oriented","desc":"Choose your material, the MD file you want and the artifact, then copy a ready-made two-sentence prompt."},{"title":"Agent autonomy & risk assessor","desc":"Rate a task on five factors and see whether a workflow, a supervised agent or an autonomous agent fits."},{"title":"Data governance self-check","desc":"Tick what you already do across the four steps and see what is still missing."},{"title":"ClassQA data explorer","desc":"Look at the real distributions from the workshop and the gap between understanding and ability."},{"title":"Skill or not?","desc":"Two questions decide whether a workflow should become a Skill yet."}],"lab_copy":"Copy prompt","lab_copied":"Copied ✓","lab_copy_fail":"Select the text and copy it by hand.","pb_material":"1. Your material","pb_material_opts":["Lecture recording transcript","Handwritten notes (scans)","ClassQA / IRS export (CSV)","Survey or questionnaire data","Articles and web sources"],"pb_md":"2. MD file to produce","pb_md_opts":["KB.md (knowledge base)","PRD.md (product requirements)","Handoff.md (hand-over)"],"pb_art":"3. Artifact you will build later","pb_art_opts":["Vertical SVG infographic","Bilingual SPA","Slide deck with English notes","Quiz page"],"pb_ctx":"4. Add context (context engineering)","pb_ctx_opts":["Colours in the notes mark different topics","Highlighted boxes are key points","Topics may be cause and method of each other","Some rows are duplicates or in the wrong thread"],"pb_style":"5. Language and style","pb_style_opts":["Bilingual, Taiwan Traditional Chinese terms","Direct, concise and light","British English spelling"],"pb_output":"Your prompt","pb_inc_pattern":"Include the three principles","pb_inc_discuss":"Include 'discuss with me first'","pb_warn":"Missing pieces make AI guess. Turn them back on before you copy.","pb_tpl_1":"Attached is my {material}.","pb_tpl_2":"Please organise it into {md} on systematic, structured and process-oriented principles.","pb_tpl_2b":"Please organise it into {md}.","pb_tpl_ctx":"Context: {ctx}.","pb_tpl_art":"I will later use this file to build a {art}.","pb_tpl_style":"Requirements: {style}.","pb_tpl_end":"If anything is unclear, raise it and discuss it with me first before writing the file.","pb_score":"Pattern check","pb_checks":["Systematic","Structured","Process-oriented","Discuss first","Context given"],"ar_task":"Task to automate","ar_presets":["Rename and sort files in my course folder","Reply to student e-mails about deadlines","Grade short written answers","Order groceries for a parent through LINE"],"ar_factors":[{"k":"Reversibility","lo":"Easy to undo","hi":"Cannot be undone"},{"k":"Data sensitivity","lo":"Public material","hi":"Personal or graded data"},{"k":"Money or external action","lo":"None","hi":"Pays or sends for me"},{"k":"Workflow clarity","lo":"Steps are clear","hi":"Needs judgement"},{"k":"Trust built so far","lo":"Long track record","hi":"Brand new"}],"ar_result":"Recommended level","ar_levels":[{"name":"Workflow (automatic)","text":"A specified workflow is enough. Chain the steps in a tool such as n8n or Dify and check the output from time to time."},{"name":"Supervised agent","text":"Let the agent plan and act, but ask it to stop for approval at each risky step. Keep a human in the loop."},{"name":"Keep it manual for now","text":"Risk outweighs value. Do it yourself or with step-by-step AI help until trust and clear rules exist."}],"ar_note":"Speaker's rule: if a workflow can solve it, do not build an agent.","ar_risk":"Risk score","ar_custom":"Or describe your own task","dg_steps":[{"title":"Step 1 · Turn off model training","items":["ChatGPT: 'Improve the model for everyone' is off","Claude: 'help improve the model' is off","I avoid rating conversations that contain sensitive data"]},{"title":"Step 2 · Local workspace","items":["My AI workspace is a local, non-synced folder","Raw sensitive data is de-identified locally first","Each task points AI at one project folder only"]},{"title":"Step 3 · Student data","items":["Students export their own CSV and upload it to Moodle","I keep no copies of student entries locally or in the cloud"]},{"title":"Step 4 · Accounts & keys","items":["Students are reminded which platforms upload their data","No API key appears in a page or on GitHub"]}],"dg_score":"Covered","dg_missing":"Still to do","dg_all":"All four steps are covered. Your data is well governed.","cq_q":["Q1 Understanding of session one (1–5)","Q2 Self-rated AI tool ability (1–5)","Q3 Paid AI accounts (count)"],"cq_n":"Answers","cq_mean":"Mean","cq_median":"Median","cq_lower":"(lower bound)","cq_pairs":"15 matched pairs: understanding compared with ability","cq_pair_labels":["Understanding > ability","Equal","Understanding < ability"],"cq_insight":"Insight: understanding is high, practice lags. Next class: confirm understanding → observe operation → verify output → demonstrate and redo.","cq_note":"De-identified statistics only; nicknames are not shown. Source: KB 7.1.","cq_people":"people","cq_score":"Score","sk_q1":"Have you already run this workflow and confirmed it works?","sk_q2":"Will you run it again, with new material each time?","sk_yes":"Yes","sk_no":"Not yet","sk_results":{"yy":"Write it as a Skill. Ask AI: 'Write the process above as a Skill.' Next time, drop the material in and run it in one pass.","yn":"Keep the MD file and the prompt. A one-off job does not need a Skill.","ny":"Practise step by step first. Ask one question at a time until the workflow is confirmed.","nn":"Just do it with AI step by step. No Skill needed."},"mres_nav":"8. Learning Resources","mres_title":"Learning Resources & Knowledge Map","mres_desc":"The full video series, the speaker's own tools, the machine-readable layer of the knowledge base and the source register, all in one place.","mres_playlist":"YouTube playlist: FCU AIEA Workshop 2026-12-04","mres_playlist_desc":"All 13 narrated videos in order, with English and Traditional Chinese subtitles.","mres_videos_label":"The 13 videos","mres_tools_label":"The speaker's tools and pages","mres_links":[{"label":"Adaptive Speaking Test","url":"https://lolopodcast.github.io/speaking-test/","desc":"Demonstration two: spoken answers to PRD questions, content-only scoring."},{"label":"Prof. Shihmin Lo · faculty page","url":"https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo","desc":"Department of International Business Studies, National Chi Nan University, Taiwan."}],"mres_showcase_label":"Showcase from the workshop (KB 6.4)","mres_showcase":["ClassQA instant response system with a light back end","SPA on student motivation (SDT, self-efficacy, expectancy-value)","Themed course map for National Chi Nan University","Agentic Commerce SPA built from PRD v1.6","PM job-analysis website (no longer updated)","SVG: AI and human values","Videos: high-speed-rail profits, CNC hand-drawn 3D, robot arm, election deposits"],"mres_map_label":"Knowledge map (KB chapter 8)","mres_map_desc":"Chapter 8 is written for machines: tags and relations that link every concept in the workshop. The infographic below draws the network.","mres_tags_label":"Tags","mres_rel_label":"Key relations","mres_relations":["student-centred learning → learning by doing → PBL | TBL | SDL","middle 60% → awareness → motivation → capability","raw content → AI discussion → MD file","MD file → second AI → cross-validation → revised MD","PRD first → token efficiency | version control | maintainability","context compression → detail loss → need for MD file","loop engineering = PDCA = ReAct","autonomy → risk → human-in-the-loop","confirmed + repeated workflow → Skill → artifact → GitHub Pages","ClassQA data → understanding-vs-capability gap → next-class design"],"mres_sources_label":"Source register","mres_sources":[{"k":"R2–R5","v":"Four workshop recordings, about 4.3 hours, transcribed automatically and cited by meaning."},{"k":"N1–N3","v":"Three pages of handwritten in-class notes."},{"k":"Q","v":"ClassQA export, analysis MD and infographics; checked against the raw CSV."},{"k":"S","v":"Adaptive speaking test PRD and the speaker's own attempt."}],"mres_notes_label":"Notes and limitations","mres_notes":["Platform names and features were recorded on 4 December 2026; check the current version before quoting.","Nicknames, answer codes and session IDs are not published; only statistics are shown.","Unreadable transcript passages were removed and marked; their meaning was kept from context."],"mres_quiz":"Final review quiz (P5)","mres_quiz_desc":"A separate 33-question review across chapters 2–7, different from the module checks.","date":"Version 2026.12.05","copyright":"For Educational Use Only","architect_label":"Architect:","architect_name":"Prof. Shihmin Lo","architect_url":"https://www.ibs.ncnu.edu.tw/index.php/faculty/tenured-professor/299-smlo","kb_version":"Based on KB v1.2"}};
+
+/* ---------- structure ---------- */
+const NUM_LEARN = 6;
+const TOTAL = 1 + NUM_LEARN + 3;
+const IDX_LAB = NUM_LEARN + 1, IDX_RES = NUM_LEARN + 2, IDX_ANA = NUM_LEARN + 3;
+const PLAYLIST = 'PLMBojiWr5zRE';
+const VIDEOS = {
+  0: [{ u: 'U01', id: 'Lf3mDInwj5s' }],
+  1: [{ u: 'U02A', id: 'EmGtU6PPq8U' }, { u: 'U02B', id: 'XbRj2R7434Y' }],
+  2: [{ u: 'U03A', id: 'Ggv6NpN--Xw' }, { u: 'U03B', id: 's9FffBjPDjs' }],
+  3: [{ u: 'U04A', id: 'wL3CYWNB2Vg' }, { u: 'U04B', id: 'Birnypcgoho' }],
+  4: [{ u: 'U05A', id: 'KkfdPf_Sn1Q' }, { u: 'U05B', id: 'pXRV9qk2QEk' }],
+  5: [{ u: 'U06A', id: 'RehmL6ypqwo' }, { u: 'U06B', id: 'YEkgjw9Ou4k' }],
+  6: [{ u: 'U07A', id: 'e8qhMmXA0l0' }, { u: 'U07B', id: '1Vqe0-I6VHo' }]
+};
+const SVG_H = { 0: 2472, 1: 2752, 2: 2144, 3: 2752, 4: 3360, 5: 2752, 6: 3360 };
+const SVGS = { 0: 'img/U00.svg', 1: 'img/U02.svg', 2: 'img/U03.svg', 3: 'img/U04.svg', 4: 'img/U05.svg', 5: 'img/U06.svg', 6: 'img/U07.svg' };
+const KB_TAGS = ['AI-EMI','EML','T2MI','student-centered-learning','learning-by-doing','PBL','TBL','SDL','formative-assessment','product-thinking','offloading','PRD-first','markdown-as-mediator','KB.md','Handoff.md','context-window','prompt-pattern','cross-validation','prompt-context-harness-loop','PDCA','ReAct','human-in-the-loop','agentic-AI','skill','SVG','SPA','PWA','GitHub-Pages','IRS','ClassQA','adaptive-speaking-test','data-governance'];
+
+/* ---------- icons ---------- */
+const Svg = ({ size = 20, children, className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">{children}</svg>
+);
+const IconBookOpen = p => <Svg {...p}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></Svg>;
+const IconAlertTriangle = p => <Svg {...p}><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></Svg>;
+const IconCheckCircle = p => <Svg {...p}><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14 9 11"/></Svg>;
+const IconGlobe = p => <Svg {...p}><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></Svg>;
+const IconChevronRight = p => <Svg {...p}><polyline points="9 18 15 12 9 6"/></Svg>;
+const IconChevronUp = p => <Svg {...p}><polyline points="18 15 12 9 6 15"/></Svg>;
+const IconMenu = p => <Svg {...p}><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></Svg>;
+const IconX = p => <Svg {...p}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></Svg>;
+const IconMoon = p => <Svg {...p}><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></Svg>;
+const IconSun = p => <Svg {...p}><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></Svg>;
+const IconPlay = p => <Svg {...p}><polygon points="6 4 20 12 6 20 6 4"/></Svg>;
+const IconPause = p => <Svg {...p}><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></Svg>;
+const IconSquare = p => <Svg {...p}><rect x="5" y="5" width="14" height="14" rx="2"/></Svg>;
+const IconArrowRight = p => <Svg {...p}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></Svg>;
+const IconActivity = p => <Svg {...p}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></Svg>;
+const IconCpu = p => <Svg {...p}><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></Svg>;
+const IconTrendingUp = p => <Svg {...p}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></Svg>;
+const IconLayers = p => <Svg {...p}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></Svg>;
+const IconFlag = p => <Svg {...p}><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></Svg>;
+const IconZap = p => <Svg {...p}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></Svg>;
+const IconFlask = p => <Svg {...p}><path d="M9 3h6"/><path d="M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/></Svg>;
+const IconZapLab = p => <Svg {...p}><path d="M9 3h6"/><path d="M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><polyline points="12 12 10.5 15 13.5 15 12 18"/></Svg>;
+const IconHome = p => <Svg {...p}><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></Svg>;
+const IconRefresh = p => <Svg {...p}><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></Svg>;
+const MOD_ICONS = [IconFlag, IconTrendingUp, IconLayers, IconBookOpen, IconCpu, IconZap, IconRefresh, IconZapLab, IconGlobe, IconActivity];
+
+/* ---------- small parts ---------- */
+const H2 = ({ children, Icon, number }) => (
+  <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-[#004030] dark:text-[#D8C3A5] mb-6 flex items-start gap-3 leading-tight">
+    {Icon && <span className="mt-1 shrink-0"><Icon size={30} /></span>}
+    <span>{number !== undefined && <span>{number}. </span>}{children}</span>
+  </h2>
+);
+const Label = ({ children }) => <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">{children}</h3>;
+const Card = ({ children, className = '' }) => <div className={`bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm ${className}`}>{children}</div>;
+const LinkCard = ({ label, url, desc }) => (
+  <a href={url} target="_blank" rel="noopener noreferrer" className="block bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 hover:border-[#004030] dark:hover:border-[#D8C3A5] hover:shadow-md transition-all group">
+    <span className="font-bold font-serif text-sm text-[#004030] dark:text-[#D8C3A5] group-hover:underline">{label}</span>
+    {desc && <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1">{desc}</p>}
+  </a>
+);
+const btnPrimary = 'px-5 py-2.5 bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40 hover:opacity-90 transition';
+const btnGhost = 'px-5 py-2.5 border border-[#004030] dark:border-[#D8C3A5] text-[#004030] dark:text-[#D8C3A5] font-bold rounded-lg hover:bg-[#004030]/5 dark:hover:bg-[#D8C3A5]/10 transition';
+
+const VideoBlock = ({ v, title, t }) => {
+  const url = `https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST}`;
+  return (
+    <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+      {!window.__PREVIEW ? (
+        <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
+          <iframe className="absolute inset-0 w-full h-full" src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&cc_load_policy=1`} title={title} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen></iframe>
+        </div>
+      ) : (
+        <a href={url} target="_blank" rel="noopener noreferrer" className="relative flex items-center justify-center bg-[#004030] text-[#D8C3A5]" style={{ aspectRatio: '16/9' }}>
+          <span className="flex flex-col items-center gap-2 px-4 text-center"><span className="w-14 h-14 rounded-full bg-[#D8C3A5] text-[#004030] flex items-center justify-center"><IconPlay size={26} /></span><span className="text-xs opacity-80">{t.video_offline}</span></span>
+        </a>
+      )}
+      <div className="p-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">{title}</p>
+        <a href={url} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#004030] dark:text-[#D8C3A5] hover:underline whitespace-nowrap">{t.video_watch}</a>
+      </div>
+    </div>
+  );
+};
+
+const Infographic = ({ src, alt, t, h }) => (
+  <div>
+    <Label>{t.visual_label}</Label>
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-[#FBFAF7] overflow-y-auto max-h-[75vh]" onContextMenu={e => { e.preventDefault(); window.showCopyrightToast(); }}>
+      <img src={src} alt={alt} width="1080" height={h || 2000} className="w-full h-auto block" draggable="false" />
+    </div>
+    <div className="flex flex-wrap justify-between gap-2 mt-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>{t.visual_hint}</span>
+      <a href={src} target="_blank" rel="noopener noreferrer" className="font-bold text-[#004030] dark:text-[#D8C3A5] hover:underline">{t.visual_open}</a>
+    </div>
+  </div>
+);
+
+/* ---------- FlipCardDeck ---------- */
+const FlipCardDeck = ({ terms, t, moduleId, onCardRead }) => {
+  const [groupIdx, setGroupIdx] = useState(0);
+  const [flipped, setFlipped] = useState({});
+  const [readSet, setReadSet] = useState(new Set());
+  const [shownSet, setShownSet] = useState(new Set());
+  const [order, setOrder] = useState(() => [...Array(terms.length).keys()].sort(() => Math.random() - 0.5));
+  const groupSize = 2;
+  const totalGroups = Math.ceil(terms.length / groupSize);
+  const current = order.slice(groupIdx * groupSize, groupIdx * groupSize + groupSize);
+  useEffect(() => { setShownSet(s => { const n = new Set(s); current.forEach(i => n.add(i)); return n; }); }, [groupIdx, order]);
+  const handleFlip = (i) => {
+    setFlipped(f => ({ ...f, [i]: !f[i] }));
+    if (!readSet.has(i)) { const n = new Set(readSet); n.add(i); setReadSet(n); onCardRead && onCardRead(moduleId, n.size, terms.length); }
+  };
+  const status = t.flip_status.replace('{read}', readSet.size).replace('{shown}', shownSet.size).replace('{total}', terms.length);
+  return (
+    <div>
+      <Label>{t.key_terms}</Label>
+      <p className="text-sm text-slate-400 mb-4 -mt-1">{status}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {current.map(i => (
+          <div key={i} className="perspective cursor-pointer h-40" onClick={() => handleFlip(i)} role="button" tabIndex={0} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && handleFlip(i)}>
+            <div className={`transform-style-3d relative w-full h-full transition-transform duration-500 ${flipped[i] ? 'rotate-y-180' : ''}`}>
+              <div className="backface-hidden absolute inset-0 bg-white dark:bg-slate-800 rounded-xl p-4 flex flex-col items-center justify-center border border-slate-200 dark:border-slate-700 shadow-sm">
+                <p className="font-serif font-bold text-lg text-center text-[#004030] dark:text-[#D8C3A5]">{terms[i].front}</p>
+                <p className="text-xs text-slate-400 mt-2">{t.flip_prompt}</p>
+              </div>
+              <div className="backface-hidden rotate-y-180 absolute inset-0 bg-[#004030] dark:bg-slate-700 rounded-xl p-4 flex items-center justify-center">
+                <p className="text-sm text-center text-[#D8C3A5] dark:text-slate-100 leading-relaxed">{terms[i].back}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center gap-3 mt-4">
+        <button onClick={() => { setGroupIdx(0); setFlipped({}); setOrder([...Array(terms.length).keys()].sort(() => Math.random() - 0.5)); }} className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">{t.flip_retry}</button>
+        <button onClick={() => groupIdx < totalGroups - 1 && setGroupIdx(groupIdx + 1)} disabled={groupIdx >= totalGroups - 1} className="px-4 py-2 text-sm bg-[#004030] dark:bg-[#D8C3A5] text-white dark:text-[#004030] font-bold rounded-lg disabled:opacity-40">{t.flip_next}</button>
+      </div>
+    </div>
+  );
+};
+
+/* ---------- ModuleQuiz ---------- */
+const ModuleQuiz = ({ questions, t, moduleId, onQuizSubmit }) => {
+  const shuffle = n => [...Array(n).keys()].sort(() => Math.random() - 0.5);
+  const [selected, setSelected] = useState({});
+  const [submitted, setSubmitted] = useState({});
+  const [groupIdx, setGroupIdx] = useState(0);
+  const [quizIdx, setQuizIdx] = useState(() => shuffle(questions.length));
+  const [maps, setMaps] = useState(() => quizIdx.map(q => shuffle(questions[q].opts.length)));
+  const groupSize = 2, totalGroups = Math.ceil(quizIdx.length / groupSize);
+  const isRight = qi => selected[qi] !== undefined && maps[qi][selected[qi]] === _d(questions[quizIdx[qi]].ans);
+  const correctN = Object.keys(selected).filter(qi => submitted[Math.floor(qi / groupSize)] && isRight(+qi)).length;
+  const answeredN = Object.keys(selected).filter(qi => submitted[Math.floor(qi / groupSize)]).length;
+  const status = t.quiz_status.replace('{correct}', correctN).replace('{answered}', answeredN).replace('{total}', quizIdx.length);
+  const start = groupIdx * groupSize;
+  const cur = quizIdx.slice(start, start + groupSize);
+  const allChosen = cur.every((_, i) => selected[start + i] !== undefined);
+  const submitGroup = () => {
+    if (!allChosen) return;
+    const ns = { ...submitted, [groupIdx]: true };
+    setSubmitted(ns);
+    let c = 0, a = 0; const wrong = [];
+    quizIdx.forEach((q, qi) => {
+      if (!ns[Math.floor(qi / groupSize)] || selected[qi] === undefined) return;
+      a++; if (maps[qi][selected[qi]] === _d(questions[q].ans)) c++; else wrong.push(q);
+    });
+    onQuizSubmit(moduleId, c, quizIdx.length, wrong, a);
+  };
+  const retry = () => { const qi = shuffle(questions.length); setQuizIdx(qi); setMaps(qi.map(q => shuffle(questions[q].opts.length))); setGroupIdx(0); setSelected({}); setSubmitted({}); };
+  return (
+    <div className="bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700">
+      <h3 className="text-lg font-bold font-serif text-[#004030] dark:text-[#D8C3A5] mb-1">{t.quiz_title}</h3>
+      <p className="text-sm text-slate-400 mb-6">{status}</p>
+      {cur.map((q, li) => {
+        const qi = start + li, Q = questions[q], sub = !!submitted[groupIdx];
+        return (
+          <div key={qi} className="mb-6">
+            <p className="font-bold mb-3 text-base">{qi + 1}. {Q.q}</p>
+            <div className="space-y-2">
+              {maps[qi].map((orig, di) => {
+                const ok = orig === _d(Q.ans), sel = selected[qi] === di;
+                return (
+                  <button key={di} onClick={() => !sub && setSelected(s => ({ ...s, [qi]: di }))}
+                    className={`w-full text-left px-4 py-3 rounded-lg border transition-all text-sm ${sub ? (ok ? 'bg-green-100 border-green-500 dark:bg-green-900/30' : sel ? 'bg-red-100 border-red-400 dark:bg-red-900/30' : 'border-slate-200 dark:border-slate-700') : sel ? 'border-[#004030] dark:border-[#D8C3A5] bg-[#004030]/5 dark:bg-[#D8C3A5]/10' : 'border-slate-200 dark:border-slate-700 hover:border-slate-400'}`}>
+                    {Q.opts[orig]}
+                  </button>
+                );
+              })}
+            </div>
+            {sub && <p className={`mt-2 text-sm ${isRight(qi) ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>{isRight(qi) ? `✓ ${t.correct}` : `✗ ${t.incorrect}`} — {t.explanation}{t.colon}{Q.exp}</p>}
+          </div>
+        );
+      })}
+      <div className="flex flex-wrap items-center gap-3">
+        {!submitted[groupIdx]
+          ? <button onClick={submitGroup} disabled={!allChosen} className={btnPrimary}>{t.submit}</button>
+          : <>{groupIdx < totalGroups - 1 && <button onClick={() => setGroupIdx(groupIdx + 1)} className={btnPrimary}>{t.quiz_next}</button>}
+              <button onClick={retry} className={btnGhost}>{t.quiz_retry}</button></>}
+      </div>
+    </div>
+  );
+};
+
+/* ---------- Labs (top level) ---------- */
+const copyText = async (text, setMsg, t) => {
+  try { await navigator.clipboard.writeText(text); setMsg(t.lab_copied); }
+  catch (e) { setMsg(t.lab_copy_fail); }
+  setTimeout(() => setMsg(''), 2500);
+};
+const Chip = ({ on, onClick, children }) => (
+  <button onClick={onClick} aria-pressed={on} className={`px-3 py-2 rounded-lg border text-sm text-left transition ${on ? 'bg-[#004030] text-white border-[#004030] dark:bg-[#D8C3A5] dark:text-[#004030] dark:border-[#D8C3A5]' : 'border-slate-300 dark:border-slate-600 hover:border-[#004030] dark:hover:border-[#D8C3A5]'}`}>{children}</button>
+);
+
+const PromptBuilderLab = ({ t }) => {
+  const [mat, setMat] = useState(0), [md, setMd] = useState(0), [art, setArt] = useState(0);
+  const [ctx, setCtx] = useState([0, 1]), [sty, setSty] = useState([0, 1]);
+  const [incP, setIncP] = useState(true), [incD, setIncD] = useState(true);
+  const [msg, setMsg] = useState('');
+  const tog = (arr, set, i) => set(arr.includes(i) ? arr.filter(x => x !== i) : [...arr, i].sort());
+  const mdName = t.pb_md_opts[md].split(/[ （(]/)[0];
+  const matTxt = t.csv_sep === '；' ? t.pb_material_opts[mat] : t.pb_material_opts[mat].replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
+  const lines = [t.pb_tpl_1.replace('{material}', matTxt)];
+  lines.push((incP ? t.pb_tpl_2 : t.pb_tpl_2b).replace('{md}', mdName));
+  if (ctx.length) lines.push(t.pb_tpl_ctx.replace('{ctx}', ctx.map(i => t.pb_ctx_opts[i]).join(t.csv_sep === '；' ? '；' : '; ')));
+  lines.push(t.pb_tpl_art.replace('{art}', t.pb_art_opts[art]));
+  if (sty.length) lines.push(t.pb_tpl_style.replace('{style}', sty.map(i => t.pb_style_opts[i]).join(t.csv_sep === '；' ? '；' : '; ')));
+  if (incD) lines.push(t.pb_tpl_end);
+  const prompt = lines.join(t.csv_sep === '；' ? '' : ' ');
+  const checks = [incP, incP, incP, incD, ctx.length > 0];
+  const Sel = ({ label, opts, val, set }) => (
+    <div><p className="text-sm font-bold mb-2">{label}</p><div className="flex flex-wrap gap-2">{opts.map((o, i) => <Chip key={i} on={val === i} onClick={() => set(i)}>{o}</Chip>)}</div></div>
+  );
+  return (
+    <div className="grid lg:grid-cols-2 gap-6">
+      <div className="space-y-5">
+        <Sel label={t.pb_material} opts={t.pb_material_opts} val={mat} set={setMat} />
+        <Sel label={t.pb_md} opts={t.pb_md_opts} val={md} set={setMd} />
+        <Sel label={t.pb_art} opts={t.pb_art_opts} val={art} set={setArt} />
+        <div><p className="text-sm font-bold mb-2">{t.pb_ctx}</p><div className="flex flex-wrap gap-2">{t.pb_ctx_opts.map((o, i) => <Chip key={i} on={ctx.includes(i)} onClick={() => tog(ctx, setCtx, i)}>{o}</Chip>)}</div></div>
+        <div><p className="text-sm font-bold mb-2">{t.pb_style}</p><div className="flex flex-wrap gap-2">{t.pb_style_opts.map((o, i) => <Chip key={i} on={sty.includes(i)} onClick={() => tog(sty, setSty, i)}>{o}</Chip>)}</div></div>
+        <div className="flex flex-wrap gap-2"><Chip on={incP} onClick={() => setIncP(!incP)}>{t.pb_inc_pattern}</Chip><Chip on={incD} onClick={() => setIncD(!incD)}>{t.pb_inc_discuss}</Chip></div>
+      </div>
+      <div className="space-y-4">
+        <p className="text-sm font-bold">{t.pb_output}</p>
+        <div className="rounded-xl bg-[#004030] text-[#F7F4EE] p-5 leading-relaxed text-[15px] min-h-[160px] whitespace-pre-wrap select-text">{prompt}</div>
+        <div className="flex items-center gap-3"><button className={btnPrimary} onClick={() => copyText(prompt, setMsg, t)}>{t.lab_copy}</button><span className="text-sm text-slate-500" aria-live="polite">{msg}</span></div>
+        <div>
+          <p className="text-sm font-bold mb-2">{t.pb_score}</p>
+          <div className="flex flex-wrap gap-2">{t.pb_checks.map((c, i) => <span key={i} className={`px-3 py-1 rounded-full text-xs font-bold ${checks[i] ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300' : 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'}`}>{checks[i] ? '✓' : '✗'} {c}</span>)}</div>
+          {(!incP || !incD) && <p className="text-sm text-red-600 dark:text-red-400 mt-2">{t.pb_warn}</p>}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AgentRiskLab = ({ t }) => {
+  const PRESETS = [[1, 2, 1, 1, 2], [2, 3, 2, 3, 3], [4, 5, 1, 4, 4], [5, 4, 5, 4, 5]];
+  const [preset, setPreset] = useState(0);
+  const [vals, setVals] = useState(PRESETS[0]);
+  const [custom, setCustom] = useState('');
+  const risk = (vals[0] + vals[1] + vals[2] + vals[4]) / 4;
+  const clarity = vals[3];
+  const level = risk >= 3.5 ? 2 : (clarity <= 2 && risk < 3 ? 0 : 1);
+  const pct = Math.round((risk - 1) / 4 * 100);
+  return (
+    <div className="grid lg:grid-cols-2 gap-6">
+      <div className="space-y-4">
+        <p className="text-sm font-bold">{t.ar_task}</p>
+        <div className="flex flex-wrap gap-2">{t.ar_presets.map((p, i) => <Chip key={i} on={preset === i && !custom} onClick={() => { setPreset(i); setVals(PRESETS[i]); setCustom(''); }}>{p}</Chip>)}</div>
+        <label className="block text-sm"><span className="font-bold">{t.ar_custom}</span>
+          <input value={custom} maxLength={120} onChange={e => setCustom(e.target.value.replace(/[<>]/g, ''))} className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base" /></label>
+        {t.ar_factors.map((f, i) => (
+          <div key={i}>
+            <div className="flex justify-between text-sm"><span className="font-bold">{f.k}</span><span className="tabular-nums">{vals[i]} / 5</span></div>
+            <input type="range" min="1" max="5" value={vals[i]} onChange={e => { const n = [...vals]; n[i] = +e.target.value; setVals(n); }} className="w-full" aria-label={f.k} />
+            <div className="flex justify-between text-xs text-slate-500"><span>{f.lo}</span><span>{f.hi}</span></div>
+          </div>
+        ))}
+      </div>
+      <div className="space-y-4">
+        <div className="rounded-2xl p-6 bg-[#004030] text-[#F7F4EE]">
+          <p className="text-xs uppercase tracking-wider text-[#D8C3A5]">{t.ar_result}</p>
+          <p className="font-serif font-black text-3xl mt-1 text-[#D8C3A5]">{t.ar_levels[level].name}</p>
+          <p className="mt-3 leading-relaxed">{t.ar_levels[level].text}</p>
+          {custom && <p className="mt-3 text-sm opacity-80">“{custom}”</p>}
+        </div>
+        <div>
+          <div className="flex justify-between text-sm mb-1"><span className="font-bold">{t.ar_risk}</span><span className="tabular-nums">{risk.toFixed(1)} / 5</span></div>
+          <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.max(4, pct)}%`, background: pct > 62 ? '#B4462F' : pct > 37 ? '#C9A227' : '#3F7D66' }}></div></div>
+          <div className="grid grid-cols-3 text-xs text-slate-500 mt-1"><span>{t.ar_levels[0].name}</span><span className="text-center">{t.ar_levels[1].name}</span><span className="text-right">{t.ar_levels[2].name}</span></div>
+        </div>
+        <p className="text-sm italic text-slate-500 dark:text-slate-400">{t.ar_note}</p>
+      </div>
+    </div>
+  );
+};
+
+const DataGovLab = ({ t }) => {
+  const all = t.dg_steps.flatMap((s, si) => s.items.map((_, ii) => `${si}-${ii}`));
+  const [on, setOn] = useState({});
+  const done = all.filter(k => on[k]).length;
+  return (
+    <div className="grid lg:grid-cols-3 gap-6">
+      <div className="lg:col-span-2 grid sm:grid-cols-2 gap-4">
+        {t.dg_steps.map((s, si) => (
+          <div key={si} className="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <p className="font-bold text-[#004030] dark:text-[#D8C3A5] mb-2">{s.title}</p>
+            {s.items.map((it, ii) => { const k = `${si}-${ii}`; return (
+              <label key={k} className="flex gap-3 items-start py-1.5 cursor-pointer text-sm">
+                <input type="checkbox" className="mt-1 w-4 h-4 accent-[#004030]" checked={!!on[k]} onChange={() => setOn(o => ({ ...o, [k]: !o[k] }))} />
+                <span>{it}</span></label>); })}
+          </div>
+        ))}
+      </div>
+      <div className="rounded-2xl p-6 bg-[#004030] text-[#F7F4EE] self-start">
+        <p className="text-xs uppercase tracking-wider text-[#D8C3A5]">{t.dg_score}</p>
+        <p className="font-serif font-black text-5xl text-[#D8C3A5] mt-1 tabular-nums">{done}<span className="text-2xl opacity-70"> / {all.length}</span></p>
+        <div className="h-2 bg-white/20 rounded-full mt-3 overflow-hidden"><div className="h-full bg-[#D8C3A5]" style={{ width: `${done / all.length * 100}%` }}></div></div>
+        {done === all.length ? <p className="mt-4">{t.dg_all}</p> : (
+          <div className="mt-4"><p className="text-sm text-[#D8C3A5] mb-1">{t.dg_missing}</p>
+            <ul className="text-sm space-y-1 list-disc pl-5">{t.dg_steps.map((s, si) => s.items.map((it, ii) => !on[`${si}-${ii}`] && <li key={`${si}-${ii}`}>{it}</li>))}</ul></div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const CQ = [
+  { n: 17, mean: '4.71', med: 5, bins: [['1', 0], ['2', 0], ['3', 0], ['4', 5], ['5', 12]] },
+  { n: 15, mean: '4.20', med: 5, bins: [['1', 0], ['2', 1], ['3', 4], ['4', 1], ['5', 9]] },
+  { n: 14, mean: '3.71', med: 4, lower: true, bins: [['0', 0], ['1', 0], ['2', 1], ['3', 4], ['4', 7], ['5+', 2]] }
+];
+const ClassQALab = ({ t }) => {
+  const [q, setQ] = useState(0);
+  const d = CQ[q], max = Math.max(...d.bins.map(b => b[1]), 1);
+  const pairs = [6, 7, 2];
+  return (
+    <div className="grid lg:grid-cols-2 gap-6">
+      <div>
+        <div className="flex flex-wrap gap-2 mb-4">{t.cq_q.map((l, i) => <Chip key={i} on={q === i} onClick={() => setQ(i)}>{l}</Chip>)}</div>
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          {[[t.cq_n, d.n], [t.cq_mean, d.mean + (d.lower ? ' ' + t.cq_lower : '')], [t.cq_median, d.med]].map(([k, v], i) => (
+            <div key={i} className="rounded-xl bg-slate-100 dark:bg-slate-900/60 p-3"><p className="text-xs text-slate-500">{k}</p><p className="font-serif font-black text-xl text-[#004030] dark:text-[#D8C3A5] tabular-nums">{v}</p></div>))}
+        </div>
+        <div className="space-y-2" role="table" aria-label={t.cq_q[q]}>
+          {d.bins.map(([lab, c]) => (
+            <div key={lab} className="flex items-center gap-3 text-sm" role="row" title={`${lab}: ${c} ${t.cq_people}`}>
+              <span className="w-8 text-right tabular-nums font-bold" role="cell">{lab}</span>
+              <div className="flex-1 h-7 bg-slate-100 dark:bg-slate-900/60 rounded-r-md">
+                <div className="h-full rounded-r-[4px] bg-[#3F7D66] dark:bg-[#86B29F] transition-all duration-500" style={{ width: `${c / max * 100}%`, minWidth: c ? 6 : 0 }}></div>
+              </div>
+              <span className="w-20 tabular-nums whitespace-nowrap" role="cell">{c} {t.cq_people}</span>
+            </div>))}
+        </div>
+        <p className="text-xs text-slate-500 mt-3">{t.cq_note}</p>
+      </div>
+      <div className="space-y-4">
+        <p className="text-sm font-bold">{t.cq_pairs}</p>
+        <div className="space-y-2">
+          {pairs.map((c, i) => (
+            <div key={i} className="text-sm">
+              <div className="flex justify-between mb-1"><span>{t.cq_pair_labels[i]}</span><span className="tabular-nums font-bold">{c}</span></div>
+              <div className="h-4 bg-slate-100 dark:bg-slate-900/60 rounded-r-md"><div className="h-full rounded-r-[4px]" style={{ width: `${c / 15 * 100}%`, background: i === 0 ? '#004030' : i === 1 ? '#8A6B3E' : '#94A3B8' }}></div></div>
+            </div>))}
+        </div>
+        <div className="rounded-xl border-l-4 border-[#D8C3A5] bg-[#004030]/5 dark:bg-[#D8C3A5]/10 p-4 text-sm leading-relaxed">{t.cq_insight}</div>
+      </div>
+    </div>
+  );
+};
+
+const SkillLab = ({ t }) => {
+  const [a, setA] = useState(null), [b, setB] = useState(null);
+  const key = a === null || b === null ? null : (a ? 'y' : 'n') + (b ? 'y' : 'n');
+  const Q = ({ text, val, set }) => (
+    <div><p className="font-bold mb-2">{text}</p><div className="flex gap-2"><Chip on={val === true} onClick={() => set(true)}>{t.sk_yes}</Chip><Chip on={val === false} onClick={() => set(false)}>{t.sk_no}</Chip></div></div>
+  );
+  return (
+    <div className="grid md:grid-cols-2 gap-6 items-start">
+      <div className="space-y-5"><Q text={t.sk_q1} val={a} set={setA} /><Q text={t.sk_q2} val={b} set={setB} /></div>
+      <div className={`rounded-2xl p-6 min-h-[120px] ${key === 'yy' ? 'bg-[#004030] text-[#F7F4EE]' : 'bg-slate-100 dark:bg-slate-900/60'}`}>
+        {key ? <p className="leading-relaxed">{t.sk_results[key]}</p> : <p className="text-slate-400">…</p>}
+      </div>
+    </div>
+  );
+};
+const LABS = [PromptBuilderLab, AgentRiskLab, DataGovLab, ClassQALab, SkillLab];
+
+/* ---------- App ---------- */
+function App() {
+  const LS_KEY = 'AIEA1204_SPA_analytics', LS_STU = 'AIEA1204_SPA_student', LS_VER = 'AIEA1204_SPA_version';
+  const loadLS = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
+  const blank = () => ({ time: Array(TOTAL).fill(0), clicks: Array(TOTAL).fill(0), visited: Array(TOTAL).fill(false), quizCorrect: Array(TOTAL).fill(0), quizAnswered: Array(TOTAL).fill(0), quizTotal: Array(TOTAL).fill(0), cardsRead: Array(TOTAL).fill(0), cardsTotal: Array(TOTAL).fill(0), wrongTopics: {} });
+  const [lang, setLang] = useState('en');
+  const [isDark, setIsDark] = useState(true);
+  const [module, setModule] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [ttsState, setTtsState] = useState('idle');
+  const [studentInfo, setStudentInfo] = useState(() => loadLS(LS_STU, { group: '', dept: '', id: '', nameEn: '', nameZh: '' }));
+  const [analytics, setAnalytics] = useState(() => ({ ...blank(), ...loadLS(LS_KEY, {}) }));
+  const [askRefresh, setAskRefresh] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const menuRef = useRef(null);
+  const t = dict[lang];
+
+  const modulesList = useMemo(() => [...Array(TOTAL).keys()].map(i => {
+    const key = i === IDX_LAB ? 'mlab' : i === IDX_RES ? 'mres' : i === IDX_ANA ? null : `m${i}`;
+    const nav = key ? t[`${key}_nav`] : `${IDX_ANA}. ${t.analytics_title}`;
+    const title = key ? t[`${key}_title`] : t.analytics_title;
+    return { id: i, num: i, nav, title, Icon: MOD_ICONS[i] };
+  }), [lang]);
+
+  useEffect(() => { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+  useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-Hant-TW' : 'en-GB'; }, [lang]);
+  useEffect(() => { try { localStorage.setItem(LS_KEY, JSON.stringify(analytics)); } catch (e) {} }, [analytics]);
+  useEffect(() => { try { localStorage.setItem(LS_STU, JSON.stringify(studentInfo)); } catch (e) {} }, [studentInfo]);
+  useEffect(() => {
+    try { const v = localStorage.getItem(LS_VER); const has = analytics.time.some(x => x > 0);
+      if (v && v !== dict.en.date && has) setAskRefresh(true); else localStorage.setItem(LS_VER, dict.en.date); } catch (e) {}
+  }, []);
+  useEffect(() => { setAnalytics(a => { if (a.visited[module]) return a; const v = [...a.visited]; v[module] = true; return { ...a, visited: v }; }); }, [module]);
+  useEffect(() => {
+    const id = setInterval(() => { if (document.visibilityState === 'visible') setAnalytics(a => { const tm = [...a.time]; tm[module] += 5; return { ...a, time: tm }; }); }, 5000);
+    return () => clearInterval(id);
+  }, [module]);
+  useEffect(() => {
+    const h = e => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h);
+  }, []);
+  useEffect(() => () => { try { speechSynthesis.cancel(); } catch (e) {} }, []);
+
+  const go = i => { try { speechSynthesis.cancel(); } catch (e) {} setTtsState('idle'); setModule(i); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const countClick = () => setAnalytics(a => { const c = [...a.clicks]; c[module] += 1; return { ...a, clicks: c }; });
+  const handleQuizSubmit = (mid, correct, total, wrongQs, answered) => setAnalytics(a => {
+    const qc = [...a.quizCorrect], qt = [...a.quizTotal], qa = [...a.quizAnswered];
+    qc[mid] = correct; qt[mid] = total; qa[mid] = answered;
+    return { ...a, quizCorrect: qc, quizTotal: qt, quizAnswered: qa, wrongTopics: { ...a.wrongTopics, [mid]: wrongQs } };
+  });
+  const handleCardRead = (mid, read, total) => setAnalytics(a => { const cr = [...a.cardsRead], ct = [...a.cardsTotal]; cr[mid] = read; ct[mid] = total; return { ...a, cardsRead: cr, cardsTotal: ct }; });
+
+  /* ---------- TTS ---------- */
+  const handleTTS = (action) => {
+    if (!('speechSynthesis' in window)) return;
+    if (action === 'stop') { speechSynthesis.cancel(); setTtsState('idle'); return; }
+    if (action === 'pause') { speechSynthesis.pause(); setTtsState('paused'); return; }
+    if (ttsState === 'paused') { speechSynthesis.resume(); setTtsState('playing'); return; }
+    speechSynthesis.cancel();
+    const sep = lang === 'zh' ? '。 ' : '. ';
+    let texts = [];
+    if (module === 0) {
+      texts = [t.m0_title, t.m0_intro, t.m0_why, t.m0_why_desc, ...t.m0_stats.map(s => `${s.label}: ${s.val}`), ...t.m0_defs.map(d => `${d.k}: ${d.v}`), ...t.m0_modules.map(m => `${m.title}. ${m.desc}`)];
+    } else if (module <= NUM_LEARN) {
+      const k = `m${module}`;
+      texts = [t[`${k}_title`], t[`${k}_overview`], ...t[`${k}_highlights`], ...[1, 2, 3, 4, 5].map(n => t[`${k}_p${n}`]).filter(Boolean), ...t[`${k}_terms`].flatMap(x => [x.front, x.back]), t[`${k}_wrapup`]];
+    } else if (module === IDX_LAB) {
+      texts = [t.mlab_title, t.mlab_desc, ...t.mlab_labs.map(l => `${l.title}. ${l.desc}`)];
+    } else if (module === IDX_RES) {
+      texts = [t.mres_title, t.mres_desc, t.mres_playlist, t.mres_playlist_desc, t.mres_map_desc, ...t.mres_relations, ...t.mres_notes];
+    } else {
+      const tc = analytics.quizCorrect.reduce((a, b) => a + b, 0), ta = analytics.quizTotal.reduce((a, b) => a + b, 0);
+      const oa = ta > 0 ? Math.round(tc / ta * 100) : 0;
+      const wk = [];
+      for (let i = 1; i <= NUM_LEARN; i++) if (analytics.quizTotal[i] > 0) { const ac = Math.round(analytics.quizCorrect[i] / analytics.quizTotal[i] * 100); if (ac < 75) wk.push({ name: modulesList[i].title, acc: ac }); }
+      wk.sort((a, b) => a.acc - b.acc);
+      texts = [t.analytics_title, t.analytics_desc, `${t.analytics_total_time}: ${analytics.time.reduce((a, b) => a + b, 0)} ${t.analytics_sec}`, `${t.analytics_total_clicks}: ${analytics.clicks.reduce((a, b) => a + b, 0)}`, `${t.analytics_overall_acc}: ${oa}%`];
+      if (wk.length) { texts.push(t.analytics_wp_tts_intro); wk.forEach(w => texts.push(t.analytics_wp_tts_module.replace('{name}', w.name).replace('{acc}', w.acc))); }
+      else if (ta > 0) texts.push(t.analytics_wp_tts_allpass);
+    }
+    const strip = s => String(s).replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '').replace(/[→↺↗]/g, lang === 'zh' ? '，' : ', ');
+    const utt = new SpeechSynthesisUtterance(texts.filter(Boolean).map(strip).join(sep));
+    utt.rate = 0.95;
+    const voices = speechSynthesis.getVoices();
+    if (lang === 'zh') { const v = voices.find(v => v.lang === 'zh-TW' && v.name.includes('Yating')) || voices.find(v => v.lang === 'zh-TW') || voices.find(v => v.lang.startsWith('zh')); if (v) utt.voice = v; utt.lang = 'zh-TW'; }
+    else { const v = voices.find(v => v.lang === 'en-GB' && (v.name.includes('Male') || v.name.includes('Daniel'))) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')); if (v) utt.voice = v; utt.lang = 'en-GB'; }
+    utt.onend = () => setTtsState('idle'); utt.onerror = () => setTtsState('idle');
+    speechSynthesis.speak(utt); setTtsState('playing');
+  };
+
+  /* ---------- CSV ---------- */
+  const sanitizeStudentId = v => v.replace(/[^0-9]/g, '').slice(0, 12);
+  const sanitizeName = v => v.replace(/[<>"'&\\]/g, '').slice(0, 50);
+  const formReady = studentInfo.group && studentInfo.dept && studentInfo.id && studentInfo.nameEn && studentInfo.nameZh;
+  const qText = (mid, q) => typeof q === 'number' ? ((t[`m${mid}_q`] || [])[q] || {}).q || '' : String(q);
+  const exportCSV = () => {
+    if (!formReady) return;
+    const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = [t.csv_headers.map(esc).join(',')];
+    for (let i = 0; i < TOTAL; i++) {
+      const acc = analytics.quizTotal[i] ? Math.round(analytics.quizCorrect[i] / analytics.quizTotal[i] * 100) : '';
+      const wrong = (analytics.wrongTopics[i] || []).map(q => qText(i, q)).join(t.csv_sep);
+      rows.push([studentInfo.group, studentInfo.dept, studentInfo.id, studentInfo.nameEn, studentInfo.nameZh, modulesList[i].nav, analytics.time[i], analytics.clicks[i], analytics.visited[i] ? t.csv_yes : t.csv_no, analytics.quizCorrect[i], analytics.quizAnswered[i], analytics.quizTotal[i], acc, analytics.cardsRead[i], analytics.cardsTotal[i], wrong].map(esc).join(','));
+    }
+    const p2 = n => String(n).padStart(2, '0'), d = new Date();
+    const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}`;
+    const who = lang === 'zh' ? studentInfo.nameZh : studentInfo.nameEn;
+    const fname = `${t.brand} ${t.csv_title}_${studentInfo.group} ${who}_${stamp}.csv`;
+    const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const clearAll = () => { const b = blank(); setAnalytics(b); try { localStorage.removeItem(LS_KEY); localStorage.setItem(LS_VER, dict.en.date); } catch (e) {} setConfirmClear(false); };
+
+  /* ---------- views ---------- */
+  const NavBottom = () => (
+    <div className="mt-12 flex justify-between items-center pt-8 border-t border-slate-300 dark:border-slate-700">
+      <button onClick={() => go(Math.max(0, module - 1))} disabled={module === 0} className={`${btnGhost} disabled:opacity-0`}>{t.nav_prev}</button>
+      <button onClick={() => go(Math.min(TOTAL - 1, module + 1))} disabled={module === TOTAL - 1} className={`${btnPrimary} disabled:opacity-0`}>{t.nav_next}</button>
+    </div>
+  );
+
+  const M0 = () => (
+    <div className="space-y-10 animate-fade-in">
+      <section className="rounded-3xl bg-[#004030] text-[#F7F4EE] p-6 sm:p-10 relative overflow-hidden">
+        <div className="absolute -right-10 -bottom-16 font-serif font-black text-[180px] sm:text-[240px] leading-none text-white/5 select-none ui-decoration" aria-hidden="true">PM</div>
+        <p className="text-[#D8C3A5] text-sm font-semibold">{t.m0_kicker}</p>
+        <h1 className="font-serif font-black text-3xl sm:text-5xl mt-3 leading-tight text-[#F7F4EE]">{t.title}</h1>
+        <p className="mt-2 text-[#D8C3A5] text-lg">{t.subtitle}</p>
+        <div className="flex flex-wrap gap-2 mt-6">{t.m0_flow.map((f, i) => (
+          <span key={i} className="flex items-center gap-2 text-sm"><span className="px-3 py-1.5 rounded-full bg-white/10 border border-[#D8C3A5]/40">{f}</span>{i < t.m0_flow.length - 1 && <span className="text-[#D8C3A5]">→</span>}</span>))}
+          <span className="text-[#D8C3A5] text-sm self-center">↺</span></div>
+        <button onClick={() => go(1)} className="mt-8 px-6 py-3 bg-[#D8C3A5] text-[#004030] font-bold rounded-lg hover:bg-white transition">{t.m0_start}</button>
+      </section>
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {t.m0_stats.map((s, i) => <Card key={i}><p className="font-serif font-black text-3xl text-[#004030] dark:text-[#D8C3A5] tabular-nums whitespace-nowrap">{s.val}</p><p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{s.label}</p></Card>)}
+      </section>
+      <section className="grid lg:grid-cols-5 gap-8 items-start">
+        <div className="lg:col-span-3 space-y-5 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+          <H2 Icon={IconFlag} number={0}>{t.m0_title}</H2>
+          <p>{t.m0_intro}</p>
+          <div className="bg-[#004030]/5 dark:bg-[#D8C3A5]/5 rounded-xl p-5 border-l-4 border-[#D8C3A5]">
+            <h3 className="font-serif font-bold text-[#004030] dark:text-[#D8C3A5] mb-2">{t.m0_why}</h3>
+            <p className="text-base">{t.m0_why_desc}</p>
+          </div>
+        </div>
+        <div className="lg:col-span-2 space-y-3">
+          <Label>{t.m0_video_label}</Label>
+          <VideoBlock v={VIDEOS[0][0]} title={lang === 'zh' ? 'U01 從內容到產品：教師如何像產品經理與 AI 協作' : 'U01 From Content to Product: Teachers as Product Managers'} t={t} />
+        </div>
+      </section>
+      <section>
+        <Label>{t.m0_defs_label}</Label>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{t.m0_defs.map((d, i) => <Card key={i} className="!p-4"><p className="font-serif font-bold text-[#004030] dark:text-[#D8C3A5]">{d.k}</p><p className="text-sm mt-1 text-slate-600 dark:text-slate-300">{d.v}</p></Card>)}</div>
+      </section>
+      <section>
+        <Label>{t.nav_modules}</Label>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {t.m0_modules.map((m, i) => { const Ic = MOD_ICONS[i + 1]; return (
+            <button key={i} onClick={() => go(i + 1)} className="text-left bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 hover:border-[#004030] dark:hover:border-[#D8C3A5] hover:shadow-md transition group">
+              <div className="flex items-center gap-3 text-[#004030] dark:text-[#D8C3A5]"><Ic size={22} /><span className="font-serif font-black text-2xl">{m.num}</span></div>
+              <p className="font-serif font-bold mt-2 group-hover:underline">{m.title}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{m.desc}</p>
+            </button>); })}
+        </div>
+      </section>
+      <Infographic src={SVGS[0]} h={SVG_H[0]} alt="U00 overview" t={t} />
+    </div>
+  );
+
+  const Learn = () => {
+    const k = `m${module}`, M = modulesList[module];
+    return (
+      <div className="space-y-8 text-lg leading-relaxed text-slate-700 dark:text-slate-300 animate-fade-in">
+        <H2 Icon={M.Icon} number={module}>{t[`${k}_title`]}</H2>
+        <div className="bg-[#004030]/5 dark:bg-[#D8C3A5]/5 rounded-xl p-5 border-l-4 border-[#D8C3A5]">
+          <Label>{t.overview_label}</Label><p>{t[`${k}_overview`]}</p>
+        </div>
+        <div>
+          <Label>{t.highlights_label}</Label>
+          <div className="flex flex-wrap gap-2">{t[`${k}_highlights`].map((h, i) => <span key={i} className="px-3 py-1 bg-[#004030]/10 dark:bg-[#D8C3A5]/10 text-[#004030] dark:text-[#D8C3A5] rounded-full text-sm font-medium">{h}</span>)}</div>
+        </div>
+        <div className="space-y-5">
+          <Label>{t.deep_dive_label}</Label>
+          <p>{t[`${k}_p1`]}</p>
+          <p className="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg italic font-serif text-[#004030] dark:text-[#D8C3A5]">{t[`${k}_p2`]}</p>
+          <p>{t[`${k}_p3`]}</p>
+          {t[`${k}_p4`] && <p>{t[`${k}_p4`]}</p>}
+          {t[`${k}_p5`] && <p>{t[`${k}_p5`]}</p>}
+        </div>
+        <div>
+          <Label>{t.video_label}</Label>
+          <div className="grid md:grid-cols-2 gap-4">{VIDEOS[module].map((v, i) => <VideoBlock key={v.id} v={v} title={t[`${k}_video_titles`][i]} t={t} />)}</div>
+        </div>
+        <Infographic src={SVGS[module]} h={SVG_H[module]} alt={t[`${k}_title`]} t={t} />
+        <FlipCardDeck key={`cards-${module}`} terms={t[`${k}_terms`]} t={t} moduleId={module} onCardRead={handleCardRead} />
+        <div className="bg-slate-100 dark:bg-slate-800 rounded-xl p-5">
+          <Label>{t.wrapup_label}</Label><p className="italic">{t[`${k}_wrapup`]}</p>
+        </div>
+        <ModuleQuiz key={`quiz-${module}`} questions={t[`${k}_q`]} t={t} moduleId={module} onQuizSubmit={handleQuizSubmit} />
+      </div>
+    );
+  };
+
+  const Lab = () => (
+    <div className="space-y-8 animate-fade-in">
+      <H2 Icon={IconZapLab} number={IDX_LAB}>{t.mlab_title}</H2>
+      <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">{t.mlab_desc}</p>
+      {LABS.map((L, i) => (
+        <Card key={i}>
+          <div className="flex items-start gap-3 mb-5"><span className="font-serif font-black text-2xl text-[#D8C3A5] bg-[#004030] rounded-lg w-10 h-10 flex items-center justify-center shrink-0">{i + 1}</span>
+            <div><h3 className="font-serif font-bold text-xl text-[#004030] dark:text-[#D8C3A5]">{t.mlab_labs[i].title}</h3><p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t.mlab_labs[i].desc}</p></div></div>
+          <L t={t} />
+        </Card>
+      ))}
+    </div>
+  );
+
+  const Res = () => {
+    const all = Object.keys(VIDEOS).flatMap(m => VIDEOS[m].map((v, i) => ({ ...v, title: +m === 0 ? (lang === 'zh' ? 'U01 導論：從內容到產品' : 'U01 Introduction: From Content to Product') : t[`m${m}_video_titles`][i] })));
+    return (
+      <div className="space-y-10 animate-fade-in">
+        <H2 Icon={IconGlobe} number={IDX_RES}>{t.mres_title}</H2>
+        <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">{t.mres_desc}</p>
+        <a href={`https://www.youtube.com/playlist?list=${PLAYLIST}`} target="_blank" rel="noopener noreferrer" className="block rounded-2xl bg-[#004030] text-[#F7F4EE] p-6 hover:opacity-95">
+          <div className="flex items-center gap-4"><span className="w-14 h-14 rounded-full bg-[#D8C3A5] text-[#004030] flex items-center justify-center shrink-0"><IconPlay size={26} /></span>
+            <div><p className="font-serif font-black text-xl text-[#D8C3A5]">{t.mres_playlist}</p><p className="text-sm mt-1 opacity-90">{t.mres_playlist_desc}</p></div></div>
+        </a>
+        <section><Label>{t.mres_videos_label}</Label>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{all.map(v => <LinkCard key={v.id} label={v.title} url={`https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST}`} desc={`youtu.be/${v.id}`} />)}</div></section>
+        <section className="grid md:grid-cols-2 gap-6">
+          <div><Label>{t.mres_tools_label}</Label><div className="space-y-3">{t.mres_links.map((l, i) => <LinkCard key={i} {...l} />)}<LinkCard label={t.mres_quiz} url="quiz/" desc={t.mres_quiz_desc} /></div></div>
+          <div><Label>{t.mres_showcase_label}</Label><Card><ul className="space-y-2 text-sm list-disc pl-5">{t.mres_showcase.map((s, i) => <li key={i}>{s}</li>)}</ul></Card></div>
+        </section>
+        <section className="space-y-5">
+          <Label>{t.mres_map_label}</Label>
+          <p className="text-slate-700 dark:text-slate-300">{t.mres_map_desc}</p>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-[#FBFAF7] overflow-hidden" onContextMenu={e => { e.preventDefault(); window.showCopyrightToast(); }}><img src="img/U08.svg" alt="Knowledge map" width="1080" height="1536" className="w-full h-auto block" draggable="false" /></div>
+          <div className="grid lg:grid-cols-2 gap-6">
+            <Card><p className="font-bold mb-3">{t.mres_rel_label}</p><ul className="space-y-2 text-sm font-mono">{t.mres_relations.map((r, i) => <li key={i} className="border-l-2 border-[#D8C3A5] pl-3">{r}</li>)}</ul></Card>
+            <Card><p className="font-bold mb-3">{t.mres_tags_label}</p><div className="flex flex-wrap gap-1.5">{KB_TAGS.map(g => <span key={g} className="text-xs px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-900/60 font-mono">#{g}</span>)}</div></Card>
+          </div>
+        </section>
+        <section className="grid lg:grid-cols-2 gap-6">
+          <Card><p className="font-bold mb-3">{t.mres_sources_label}</p><dl className="space-y-2 text-sm">{t.mres_sources.map((s, i) => <div key={i} className="flex gap-3"><dt className="font-mono font-bold w-16 shrink-0 text-[#004030] dark:text-[#D8C3A5]">{s.k}</dt><dd>{s.v}</dd></div>)}</dl></Card>
+          <Card><p className="font-bold mb-3">{t.mres_notes_label}</p><ul className="space-y-2 text-sm list-disc pl-5">{t.mres_notes.map((s, i) => <li key={i}>{s}</li>)}</ul></Card>
+        </section>
+      </div>
+    );
+  };
+
+  const Ana = () => {
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    const tc = sum(analytics.quizCorrect), ta = sum(analytics.quizTotal), oa = ta ? Math.round(tc / ta * 100) : 0;
+    const cr = sum(analytics.cardsRead), ctot = [...Array(NUM_LEARN).keys()].reduce((s, i) => s + (t[`m${i + 1}_terms`] || []).length, 0);
+    const learnIdx = [...Array(NUM_LEARN).keys()].map(i => i + 1);
+    const visitedN = learnIdx.filter(i => analytics.visited[i]).length;
+    const weak = learnIdx.filter(i => analytics.quizTotal[i] > 0 && analytics.quizCorrect[i] / analytics.quizTotal[i] < 0.75).sort((a, b) => analytics.quizCorrect[a] / analytics.quizTotal[a] - analytics.quizCorrect[b] / analytics.quizTotal[b]);
+    const field = (key, label, ph, san, opts) => (
+      <label className="block text-sm"><span className="font-bold">{label}</span>
+        {opts ? <select value={studentInfo[key]} onChange={e => setStudentInfo(s => ({ ...s, [key]: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base"><option value="">{t.analytics_group_select}</option>{opts.map(o => <option key={o} value={o}>{o}</option>)}</select>
+          : <input value={studentInfo[key]} placeholder={ph} onChange={e => setStudentInfo(s => ({ ...s, [key]: san(e.target.value) }))} className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base" />}
+      </label>);
+    return (
+      <div className="space-y-8 animate-fade-in">
+        <H2 Icon={IconActivity} number={IDX_ANA}>{t.analytics_title}</H2>
+        <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">{t.analytics_desc}</p>
+        <p className="text-sm text-green-700 dark:text-green-400">{t.analytics_wp_saved}</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[[t.analytics_total_time, `${sum(analytics.time)} ${t.analytics_sec}`], [t.analytics_total_clicks, `${sum(analytics.clicks)} ${t.analytics_times}`], [t.analytics_overall_acc, `${oa}%`], [t.analytics_card_usage, `${ctot ? Math.round(cr / ctot * 100) : 0}%`]].map(([k, v], i) => (
+            <Card key={i}><p className="text-sm text-slate-500 dark:text-slate-400">{k}</p><p className="font-serif font-black text-3xl text-[#004030] dark:text-[#D8C3A5] mt-1 tabular-nums whitespace-nowrap">{v}</p></Card>))}
+        </div>
+        <Card>
+          <p className="font-bold mb-3">{t.analytics_progress_title} · {visitedN}/{NUM_LEARN}</p>
+          <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-4"><div className="h-full bg-[#004030] dark:bg-[#D8C3A5]" style={{ width: `${visitedN / NUM_LEARN * 100}%` }}></div></div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {learnIdx.map(i => (
+              <button key={i} onClick={() => go(i)} className="text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#004030] dark:hover:border-[#D8C3A5] text-sm">
+                <span className="font-semibold">{modulesList[i].nav}</span><br />
+                <span className={analytics.visited[i] ? 'text-green-700 dark:text-green-400' : 'text-slate-400'}>{analytics.visited[i] ? t.analytics_progress_visited : t.analytics_progress_not_visited}</span>
+                {analytics.quizTotal[i] > 0 && <span className="text-[#8A6B3E] dark:text-[#D8C3A5]"> · {t.analytics_progress_quiz_done}</span>}
+              </button>))}
+          </div>
+        </Card>
+        <Card>
+          <p className="font-bold mb-3 flex items-center gap-2"><IconAlertTriangle size={18} />{t.analytics_wp_title}</p>
+          {ta === 0 ? <p className="text-slate-500">{t.analytics_wp_none}</p> : weak.length === 0 ? <p className="text-green-700 dark:text-green-400">{t.analytics_wp_allpass}</p> : (
+            <div className="space-y-4">{weak.map(i => (
+              <div key={i} className="border-l-4 border-red-400 pl-4">
+                <p className="font-bold">{modulesList[i].nav} · {Math.round(analytics.quizCorrect[i] / analytics.quizTotal[i] * 100)}%</p>
+                <p className="text-sm text-slate-500 mt-1">{t.analytics_wp_incorrect}</p>
+                <ul className="text-sm list-disc pl-5">{(analytics.wrongTopics[i] || []).map((q, j) => <li key={j}>{qText(i, q)}</li>)}</ul>
+                <button onClick={() => go(i)} className="text-sm font-bold text-[#004030] dark:text-[#D8C3A5] mt-1 hover:underline">{t.analytics_wp_goto}</button>
+              </div>))}</div>)}
+        </Card>
+        <Card className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead><tr className="text-left border-b border-slate-200 dark:border-slate-700">{[t.analytics_module, t.analytics_time, t.analytics_clicks, t.analytics_cards_read_total, t.analytics_correct_ans_total, t.analytics_acc].map((h, i) => <th key={i} className={`py-2 pr-3 ${i ? 'text-right' : ''}`}>{h}</th>)}</tr></thead>
+            <tbody>{modulesList.map(m => { const i = m.id; return (
+              <tr key={i} className="border-b border-slate-100 dark:border-slate-700/50">
+                <td className="py-2 pr-3">{m.nav}</td>
+                <td className="py-2 pr-3 text-right tabular-nums whitespace-nowrap">{analytics.time[i]} {t.analytics_sec}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{analytics.clicks[i]}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{i >= 1 && i <= NUM_LEARN ? `${analytics.cardsRead[i]} / ${(t[`m${i}_terms`] || []).length}` : '—'}</td>
+                <td className="py-2 pr-3 text-right tabular-nums">{i >= 1 && i <= NUM_LEARN ? `${analytics.quizCorrect[i]} / ${analytics.quizAnswered[i]} / ${(t[`m${i}_q`] || []).length}` : '—'}</td>
+                <td className="py-2 text-right tabular-nums">{analytics.quizTotal[i] ? `${Math.round(analytics.quizCorrect[i] / analytics.quizTotal[i] * 100)}%` : (i >= 1 && i <= NUM_LEARN ? t.analytics_no_data : '—')}</td>
+              </tr>); })}</tbody>
+          </table>
+        </Card>
+        <Card>
+          <p className="font-bold mb-4">{t.analytics_form_title}</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {field('group', t.analytics_group, '', null, t.group_options)}
+            {field('dept', t.analytics_dept, t.analytics_dept_ph, v => sanitizeName(v).slice(0, 20))}
+            {field('id', t.analytics_id, t.analytics_id_ph, sanitizeStudentId)}
+            {field('nameEn', t.analytics_name_en, t.analytics_name_en_ph, sanitizeName)}
+            {field('nameZh', t.analytics_name_zh, t.analytics_name_zh_ph, sanitizeName)}
+          </div>
+          <div className="flex flex-wrap items-center gap-3 mt-5">
+            <button onClick={exportCSV} disabled={!formReady} className={btnPrimary}>{t.analytics_export_csv}</button>
+            {!formReady && <span className="text-sm text-slate-500">{t.analytics_fill_required}</span>}
+          </div>
+          <p className="text-xs text-slate-500 mt-2">{t.analytics_export_note}</p>
+        </Card>
+        <div className="flex flex-wrap items-center gap-3">
+          {!confirmClear ? <button onClick={() => setConfirmClear(true)} className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-bold hover:bg-red-700">{t.analytics_wp_clear}</button> : (
+            <div className="rounded-xl border border-red-300 bg-red-50 dark:bg-red-900/20 p-4 flex flex-wrap items-center gap-3">
+              <span className="text-sm text-red-700 dark:text-red-300">{t.analytics_wp_clear_confirm}</span>
+              <button onClick={clearAll} className="px-4 py-2 rounded-lg bg-red-600 text-white font-bold">{t.analytics_clear_yes}</button>
+              <button onClick={() => setConfirmClear(false)} className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600">{t.analytics_clear_no}</button>
+            </div>)}
+        </div>
+      </div>
+    );
+  };
+
+  const body = module === 0 ? M0() : module <= NUM_LEARN ? Learn() : module === IDX_LAB ? Lab() : module === IDX_RES ? Res() : Ana();
+
+  return (
+    <div className="min-h-screen flex flex-col pt-16" onClick={countClick}>
+      <header className="fixed top-0 left-0 right-0 h-16 bg-[#004030] dark:bg-slate-900 text-white z-50 shadow-lg border-b border-[#D8C3A5]/30">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+            <div className="relative" ref={menuRef}>
+              <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 hover:bg-white/10 rounded-lg" aria-label={t.nav_modules} aria-expanded={menuOpen}>{menuOpen ? <IconX /> : <IconMenu />}</button>
+              {menuOpen && (
+                <div className="absolute top-full left-0 mt-1 w-72 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-5rem)] overflow-y-auto bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 z-[100] py-1">
+                  {modulesList.map(m => (
+                    <button key={m.id} onClick={() => go(m.id)} className={`w-full flex items-center gap-3 px-4 py-3 text-sm text-left hover:bg-slate-100 dark:hover:bg-slate-700 ${module === m.id ? 'bg-[#004030]/10 dark:bg-[#D8C3A5]/10 font-bold text-[#004030] dark:text-[#D8C3A5]' : ''}`}>
+                      <m.Icon size={18} /><span className="truncate">{m.nav}</span>
+                    </button>))}
+                </div>)}
+            </div>
+            <button onClick={() => go(0)} className="p-2 hover:bg-white/10 rounded-lg" aria-label={t.nav_home}><IconHome size={18} /></button>
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 min-w-0">
+              <span className="font-serif font-black text-[#D8C3A5] text-lg tracking-widest">{t.brand}</span>
+              <span className="hidden sm:inline font-serif font-bold text-sm md:text-base truncate">{t.title}</span>
+            </button>
+          </div>
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            {ttsState === 'playing'
+              ? <button onClick={() => handleTTS('pause')} className="p-2 hover:bg-white/10 rounded-lg" aria-label={t.audio_pause} title={t.audio_pause}><IconPause size={18} /></button>
+              : <button onClick={() => handleTTS('play')} className="p-2 hover:bg-white/10 rounded-lg flex items-center gap-1" aria-label={t.audio_read} title={t.audio_read}><IconPlay size={18} /><span className="hidden md:inline text-xs">{t.audio_read}</span></button>}
+            {ttsState !== 'idle' && <button onClick={() => handleTTS('stop')} className="p-2 hover:bg-white/10 rounded-lg" aria-label={t.audio_stop}><IconSquare size={16} /></button>}
+            <button onClick={() => { try { speechSynthesis.cancel(); } catch (e) {} setTtsState('idle'); setLang(lang === 'en' ? 'zh' : 'en'); }} className="px-3 py-1.5 rounded-lg border border-[#D8C3A5]/50 text-sm font-bold hover:bg-white/10">{t.lang_switch}</button>
+            <button onClick={() => setIsDark(!isDark)} className="p-2 hover:bg-white/10 rounded-lg" aria-label={isDark ? t.theme_light : t.theme_dark}>{isDark ? <IconSun size={18} /> : <IconMoon size={18} />}</button>
+          </div>
+        </div>
+      </header>
+
+      {askRefresh && (
+        <div className="bg-[#D8C3A5] text-[#004030] px-4 py-3 flex flex-wrap items-center justify-center gap-3 text-sm">
+          <span className="font-semibold">{t.analytics_refresh_prompt}</span>
+          <button onClick={() => { clearAll(); setAskRefresh(false); }} className="px-3 py-1 rounded-md bg-[#004030] text-white font-bold">{t.analytics_refresh_yes}</button>
+          <button onClick={() => { try { localStorage.setItem(LS_VER, dict.en.date); } catch (e) {} setAskRefresh(false); }} className="px-3 py-1 rounded-md border border-[#004030] font-bold">{t.analytics_refresh_no}</button>
+        </div>)}
+
+      <div className="flex-1 max-w-7xl w-full mx-auto flex">
+        <aside className="hidden md:block w-64 shrink-0 border-r border-slate-200 dark:border-slate-800">
+          <nav className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-6 px-3 space-y-1" aria-label={t.nav_modules}>
+            <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">{t.nav_modules}</p>
+            {modulesList.map(m => (
+              <button key={m.id} onClick={() => go(m.id)} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left transition ${module === m.id ? 'bg-[#004030] text-white dark:bg-[#D8C3A5] dark:text-[#004030] font-bold' : 'hover:bg-slate-200/60 dark:hover:bg-slate-800'}`}>
+                <span className="shrink-0"><m.Icon size={18} /></span><span className="leading-snug">{m.nav}</span>
+                {analytics.visited[m.id] && module !== m.id && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#3F7D66] shrink-0" aria-hidden="true"></span>}
+              </button>))}
+          </nav>
+        </aside>
+        <main className="flex-1 min-w-0 px-4 sm:px-8 py-8 sm:py-10">
+          <div key={`m-${module}`}>{body}</div>
+          <NavBottom />
+          <p className="text-xs text-slate-400 mt-6 text-right">{t.kb_version}</p>
+        </main>
+      </div>
+
+      <footer className="h-8 bg-[#004030] flex items-center justify-between px-3 sm:px-4 shrink-0 gap-2">
+        <span className="text-[#D8C3A5]/70 text-[10px] sm:text-xs truncate">{t.date} · {t.copyright}</span>
+        <span className="text-[#D8C3A5]/70 text-[10px] sm:text-xs flex items-center gap-3 shrink-0">
+          <span>{t.architect_label} <a href={t.architect_url} target="_blank" rel="noopener noreferrer" className="text-[#D8C3A5] hover:text-white underline">{t.architect_name}</a></span>
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-[#D8C3A5] hover:text-white font-bold">Top ↑</button>
+        </span>
+      </footer>
+    </div>
+  );
+}
+
+if (!window.__BLOCKED) ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
